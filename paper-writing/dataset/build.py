@@ -132,7 +132,7 @@ def export_guide(cards,groups):
            '本组沿用原计划的 P1、P2 编号。P3 所用的 Prieto 流程分上下篇，Schimel 的书和配套练习也曾合读，均留到后续处理。编号不是排名。',
            ' · '.join(f'{g} {groups[g]}' for g in ['整稿候选','整稿待复核','局部优选','局部参考','暂缓','待补原文'])+'。整稿候选只表示符合本轮选择规则。首批优先保留出发点和组织方式不同、可独立追溯的方案。',
            '跨学科经验保留完整分值。P8 需要质性材料，P9 需要分析记录。缺少相应输入时切换方法，不以总分代替具体判断。']
-    (BASE/'README.md').write_text('\n\n'.join(text)+'\n',encoding='utf8')
+    (BASE/'README.md').write_text('\n\n'.join(text)+'\n',encoding='utf8',newline='\n')
 
 def export_html(cards):
     task=read(BASE/'任务-P.md')
@@ -163,7 +163,7 @@ def export_html(cards):
     for key,value in dict(CARDS=''.join(content),MENU=''.join(menu),OPTIONS=''.join(choices),TASK=md.render(task.split('\n\n',1)[1])).items():
         assert template.count('@@'+key+'@@')==1
         template=template.replace('@@'+key+'@@',value)
-    (BASE/'论文写作方法集.html').write_text(template,encoding='utf8')
+    (BASE/'论文写作方法集.html').write_text(template,encoding='utf8',newline='\n')
 
 if __name__=='__main__':
     rows=[json.loads(x) for x in read(POOL).splitlines()]

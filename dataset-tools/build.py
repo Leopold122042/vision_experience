@@ -112,12 +112,12 @@ def build(x):
         contents.append(f'<template id="card-{k}">{head}{intro_card}{body}{why}<div class="src">{ref}</div></template>'
                         f'<textarea hidden id="text-{k}">{escape(raw)}</textarea>')
     index += ["", "局部加分与主分分列，不能相加后排序。每张卡只提取一份原文，来源在卡内。阅读页允许并排比较，复制时只带当前任务和选中的一张卡。", ""]
-    (base/"README.md").write_text("\n".join(index), encoding="utf8")
+    (base/"README.md").write_text("\n".join(index), encoding="utf8", newline="\n")
     parts = dict(X=x, NAME=name, TITLE=title, SUMMARY=task_line, NMAIN=str(len(full)), NLOCAL=str(len(local)),
                  MENU="".join(menu), OPTIONS="".join(options), TASK=MD.render(task.split("\n\n",1)[1]), CARDS="".join(contents))
     page = re.sub(r"@@([A-Z]+)@@", lambda m:parts[m.group(1)], read(TOOLS/"reader.html.in"))
     assert "@@" not in page and "任务 P" not in page and "论文写作" not in page
-    (base/fname).write_text(page+"\n", encoding="utf8")
+    (base/fname).write_text(page+"\n", encoding="utf8", newline="\n")
     print(name, "候选",total, "已评分",scored, "完整",len(full),"局部",len(local))
 
 if __name__ == "__main__":
