@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "ans0",
+    "time": "2026-12-12T20:37:52+08:00",
+    "url": "https://api.stackexchange.com/2.3/questions/5277;45427;5553;43888;98306;209400/answers?site=academia&filter=withbody&pagesize=100&sort=votes&order=desc",
+    "status": 200,
+    "size": 30
+  },
+  {
+    "id": "ans12",
+    "time": "2026-12-12T20:37:58+08:00",
+    "url": "https://api.stackexchange.com/2.3/questions/2541;213171;75559;193340;122157;197968/answers?site=academia&filter=withbody&pagesize=100&sort=votes&order=desc",
+    "status": 200,
+    "size": 21
+  },
+  {
+    "id": "ans18",
+    "time": "2026-12-12T20:38:01+08:00",
+    "url": "https://api.stackexchange.com/2.3/questions/27408;55756;147652;220315;76843;111399/answers?site=academia&filter=withbody&pagesize=100&sort=votes&order=desc",
+    "status": 200,
+    "size": 11
+  },
+  {
+    "id": "ans6",
+    "time": "2026-12-12T20:37:55+08:00",
+    "url": "https://api.stackexchange.com/2.3/questions/30272;192061;142249;32118;112322;215507/answers?site=academia&filter=withbody&pagesize=100&sort=votes&order=desc",
+    "status": 200,
+    "size": 19
+  },
+  {
+    "id": "ask0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+a+paper&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 21
+  },
+  {
+    "id": "ask1",
+    "time": "2026-12-12T20:36:52+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=write+a+paper&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 27
+  },
+  {
+    "id": "ask10",
+    "time": "2026-12-12T20:37:17+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+my+first+paper&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 1
+  },
+  {
+    "id": "ask11",
+    "time": "2026-12-12T20:37:19+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+a+mathematics&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 1
+  },
+  {
+    "id": "ask12",
+    "time": "2026-12-12T20:37:21+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+a+manuscript&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 2
+  },
+  {
+    "id": "ask2",
+    "time": "2026-12-12T20:36:56+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+process&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 5
+  },
+  {
+    "id": "ask3",
+    "time": "2026-12-12T20:36:57+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+papers&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 16
+  },
+  {
+    "id": "ask4",
+    "time": "2026-12-12T20:37:00+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+a+research+paper&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 8
+  },
+  {
+    "id": "ask5",
+    "time": "2026-12-12T20:37:04+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+an+article&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 2
+  },
+  {
+    "id": "ask6",
+    "time": "2026-12-12T20:37:06+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+a+scientific+paper&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 2
+  },
+  {
+    "id": "ask7",
+    "time": "2026-12-12T20:37:08+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+research+papers&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 1
+  },
+  {
+    "id": "ask8",
+    "time": "2026-12-12T20:37:11+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=order+to+write&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 2
+  },
+  {
+    "id": "ask9",
+    "time": "2026-12-12T20:37:14+08:00",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?title=writing+a+journal&sort=votes&order=desc&answers=1&pagesize=65&site=academia",
+    "status": 200,
+    "size": 1
+  },
+  {
+    "id": "citing0",
+    "time": "2026-12-12T20:37:57+08:00",
+    "url": "https://api.openalex.org/works?filter=cites%3AW2951545764&per_page=80",
+    "status": 200,
+    "size": 80
+  },
+  {
+    "id": "citing1",
+    "time": "2026-12-12T20:38:07+08:00",
+    "url": "https://api.openalex.org/works?filter=cites%3AW2085999654&per_page=80",
+    "status": 200,
+    "size": 30
+  },
+  {
+    "id": "citing2",
+    "time": "2026-12-12T20:38:17+08:00",
+    "url": "https://api.openalex.org/works?filter=cites%3AW2106731966&per_page=80",
+    "status": 200,
+    "size": 80
+  },
+  {
+    "id": "cr0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://api.crossref.org/works?query.title=how+to+write+a+scientific+paper&rows=50&select=title%2CDOI%2Cauthor%2Cpublished%2Ccontainer-title%2Cis-referenced-by-count%2CURL%2Ctype%2Clink",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "cr1",
+    "time": "2026-12-12T20:36:52+08:00",
+    "url": "https://api.crossref.org/works?query.title=How+to+write+a+research+paper&rows=50&select=title%2CDOI%2Cauthor%2Cpublished%2Ccontainer-title%2Cis-referenced-by-count%2CURL%2Ctype%2Clink",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "cr2",
+    "time": "2026-12-12T20:36:56+08:00",
+    "url": "https://api.crossref.org/works?query.title=how+to+write+a+journal+article&rows=50&select=title%2CDOI%2Cauthor%2Cpublished%2Ccontainer-title%2Cis-referenced-by-count%2CURL%2Ctype%2Clink",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "cr3",
+    "time": "2026-12-12T20:37:00+08:00",
+    "url": "https://api.crossref.org/works?query.title=%E7%A7%91%E6%8A%80%E8%AE%BA%E6%96%87%E5%86%99%E4%BD%9C&rows=50&select=title%2CDOI%2Cauthor%2Cpublished%2Ccontainer-title%2Cis-referenced-by-count%2CURL%2Ctype%2Clink",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "cr4",
+    "time": "2026-12-12T20:37:04+08:00",
+    "url": "https://api.crossref.org/works?query.title=%E5%AD%A6%E6%9C%AF%E8%AE%BA%E6%96%87%E5%86%99%E4%BD%9C&rows=50&select=title%2CDOI%2Cauthor%2Cpublished%2Ccontainer-title%2Cis-referenced-by-count%2CURL%2Ctype%2Clink",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "cr5",
+    "time": "2026-12-12T20:37:08+08:00",
+    "url": "https://api.crossref.org/works?query.title=how+to+write+a+good+paper&rows=50&select=title%2CDOI%2Cauthor%2Cpublished%2Ccontainer-title%2Cis-referenced-by-count%2CURL%2Ctype%2Clink",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "cr6",
+    "time": "2026-12-12T20:37:12+08:00",
+    "url": "https://api.crossref.org/works?query.title=how+to+write+a+scientific+manuscript&rows=50&select=title%2CDOI%2Cauthor%2Cpublished%2Ccontainer-title%2Cis-referenced-by-count%2CURL%2Ctype%2Clink",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "extra0",
+    "time": "2026-12-12T20:37:52+08:00",
+    "url": "https://thesiswhisperer.com/sitemap-1.xml",
+    "status": 200,
+    "size": 645
+  },
+  {
+    "id": "extra1",
+    "time": "2026-12-12T20:37:54+08:00",
+    "url": "https://thesiswhisperer.com/sitemap-2.xml",
+    "status": 404
+  },
+  {
+    "id": "extra2",
+    "time": "2026-12-12T20:37:58+08:00",
+    "url": "https://thesiswhisperer.com/sitemap-3.xml",
+    "status": 404
+  },
+  {
+    "id": "gh0",
+    "time": "2026-12-12T20:37:02+08:00",
+    "url": "https://api.github.com/search/repositories?q=scientific+writing+papers&per_page=40",
+    "status": 200,
+    "size": 40
+  },
+  {
+    "id": "gh1",
+    "time": "2026-12-12T20:37:06+08:00",
+    "url": "https://api.github.com/search/repositories?q=academic+writing+tips&per_page=40",
+    "status": 200,
+    "size": 24
+  },
+  {
+    "id": "gh2",
+    "time": "2026-12-12T20:37:08+08:00",
+    "url": "https://api.github.com/search/repositories?q=how+to+write+a+paper+scientific&per_page=40",
+    "status": 200,
+    "size": 19
+  },
+  {
+    "id": "gh3",
+    "time": "2026-12-12T20:37:11+08:00",
+    "url": "https://api.github.com/search/repositories?q=%E8%AE%BA%E6%96%87%E5%86%99%E4%BD%9C+%E7%BB%8F%E9%AA%8C&per_page=40",
+    "status": 200,
+    "size": 7
+  },
+  {
+    "id": "gh4",
+    "time": "2026-12-12T20:37:15+08:00",
+    "url": "https://api.github.com/search/repositories?q=%E7%A7%91%E7%A0%94%E5%86%99%E4%BD%9C&per_page=40",
+    "status": 200,
+    "size": 40
+  },
+  {
+    "id": "gh5",
+    "time": "2026-12-12T20:37:18+08:00",
+    "url": "https://api.github.com/search/repositories?q=writing+research+papers&per_page=40",
+    "status": 200,
+    "size": 40
+  },
+  {
+    "id": "gh6",
+    "time": "2026-12-12T20:37:22+08:00",
+    "url": "https://api.github.com/search/repositories?q=paper+writing+guide&per_page=40",
+    "status": 200,
+    "size": 40
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10676260/fullTextXML",
+    "time": "2026-12-12T20:51:48+08:00",
+    "id": "headings_PMC10676260",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10960906/fullTextXML",
+    "time": "2026-12-12T20:54:47+08:00",
+    "id": "headings_PMC10960906",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11382559/fullTextXML",
+    "time": "2026-12-12T20:50:49+08:00",
+    "id": "headings_PMC11382559",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11836636/fullTextXML",
+    "time": "2026-12-12T20:52:50+08:00",
+    "id": "headings_PMC11836636",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12080860/fullTextXML",
+    "time": "2026-12-12T20:53:15+08:00",
+    "id": "headings_PMC12080860",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12459795/fullTextXML",
+    "time": "2026-12-12T20:55:25+08:00",
+    "id": "headings_PMC12459795",
+    "status": 200,
+    "size": 3
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12559591/fullTextXML",
+    "time": "2026-12-12T20:54:34+08:00",
+    "id": "headings_PMC12559591",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1511068/fullTextXML",
+    "time": "2026-12-12T20:53:28+08:00",
+    "id": "headings_PMC1511068",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3009394/fullTextXML",
+    "time": "2026-12-12T20:51:07+08:00",
+    "id": "headings_PMC3009394",
+    "status": 500
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3178846/fullTextXML",
+    "time": "2026-12-12T20:51:01+08:00",
+    "id": "headings_PMC3178846",
+    "status": 200,
+    "size": 9
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3385294/fullTextXML",
+    "time": "2026-12-12T20:53:03+08:00",
+    "id": "headings_PMC3385294",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3474301/fullTextXML",
+    "time": "2026-12-12T20:51:35+08:00",
+    "id": "headings_PMC3474301",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3528086/fullTextXML",
+    "time": "2026-12-12T20:51:22+08:00",
+    "id": "headings_PMC3528086",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3626472/fullTextXML",
+    "time": "2026-12-12T20:53:40+08:00",
+    "id": "headings_PMC3626472",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4299424/fullTextXML",
+    "time": "2026-12-12T20:51:16+08:00",
+    "id": "headings_PMC4299424",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4404856/fullTextXML",
+    "time": "2026-12-12T20:52:26+08:00",
+    "id": "headings_PMC4404856",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4548565/fullTextXML",
+    "time": "2026-12-12T20:53:52+08:00",
+    "id": "headings_PMC4548565",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4975199/fullTextXML",
+    "time": "2026-12-12T20:54:20+08:00",
+    "id": "headings_PMC4975199",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5544165/fullTextXML",
+    "time": "2026-12-12T20:52:13+08:00",
+    "id": "headings_PMC5544165",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5620115/fullTextXML",
+    "time": "2026-12-12T20:55:12+08:00",
+    "id": "headings_PMC5620115",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6055467/fullTextXML",
+    "time": "2026-12-12T20:55:00+08:00",
+    "id": "headings_PMC6055467",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6269172/fullTextXML",
+    "time": "2026-12-12T20:52:39+08:00",
+    "id": "headings_PMC6269172",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6377209/fullTextXML",
+    "time": "2026-12-12T20:50:25+08:00",
+    "id": "headings_PMC6377209",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6599681/fullTextXML",
+    "time": "2026-12-12T20:54:07+08:00",
+    "id": "headings_PMC6599681",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7653709/fullTextXML",
+    "time": "2026-12-12T20:50:37+08:00",
+    "id": "headings_PMC7653709",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7822385/fullTextXML",
+    "time": "2026-12-12T20:52:00+08:00",
+    "id": "headings_PMC7822385",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8520870/fullTextXML",
+    "time": "2026-12-12T20:49:59+08:00",
+    "id": "headings_PMC8520870",
+    "error": "ReadTimeout"
+  },
+  {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9458406/fullTextXML",
+    "time": "2026-12-12T20:50:13+08:00",
+    "id": "headings_PMC9458406",
+    "error": "ReadTimeout"
+  },
+  {
+    "id": "hn0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://hn.algolia.com/api/v1/search?query=how+to+write+a+research+paper&tags=story&hitsPerPage=50",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "hn1",
+    "time": "2026-12-12T20:36:52+08:00",
+    "url": "https://hn.algolia.com/api/v1/search?query=writing+papers&tags=story&hitsPerPage=50",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "hn2",
+    "time": "2026-12-12T20:36:55+08:00",
+    "url": "https://hn.algolia.com/api/v1/search?query=how+to+write+a+scientific+paper&tags=story&hitsPerPage=50",
+    "status": 200,
+    "size": 11
+  },
+  {
+    "id": "hn3",
+    "time": "2026-12-12T20:36:57+08:00",
+    "url": "https://hn.algolia.com/api/v1/search?query=how+to+write+a+paper&tags=story&hitsPerPage=50",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "hn4",
+    "time": "2026-12-12T20:37:00+08:00",
+    "url": "https://hn.algolia.com/api/v1/search?query=writing+a+paper&tags=story&hitsPerPage=50",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "hn5",
+    "time": "2026-12-12T20:37:05+08:00",
+    "url": "https://hn.algolia.com/api/v1/search?query=writing+academic+papers&tags=story&hitsPerPage=50",
+    "status": 200,
+    "size": 50
+  },
+  {
+    "id": "lib0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://openlibrary.org/search.json?title=how+to+write+a+scientific+paper&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 22
+  },
+  {
+    "id": "lib1",
+    "time": "2026-12-12T20:36:50+08:00",
+    "url": "https://openlibrary.org/search.json?title=how+to+write+and+publish+a+scientific+paper&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 8
+  },
+  {
+    "id": "lib2",
+    "time": "2026-12-12T20:36:54+08:00",
+    "url": "https://openlibrary.org/search.json?title=writing+your+journal+article&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 5
+  },
+  {
+    "id": "lib3",
+    "time": "2026-12-12T20:36:58+08:00",
+    "url": "https://openlibrary.org/search.json?title=writing+science+papers&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 25
+  },
+  {
+    "id": "lib4",
+    "time": "2026-12-12T20:37:05+08:00",
+    "url": "https://openlibrary.org/search.json?title=writing+research+papers&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 25
+  },
+  {
+    "id": "lib5",
+    "time": "2026-12-12T20:37:10+08:00",
+    "url": "https://openlibrary.org/search.json?title=scientific+writing&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 25
+  },
+  {
+    "id": "lib6",
+    "time": "2026-12-12T20:37:14+08:00",
+    "url": "https://openlibrary.org/search.json?title=writing+for+academic+journals&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 5
+  },
+  {
+    "id": "lib7",
+    "time": "2026-12-12T20:37:18+08:00",
+    "url": "https://openlibrary.org/search.json?title=how+to+write+a+paper&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 25
+  },
+  {
+    "id": "lib8",
+    "time": "2026-12-12T20:37:20+08:00",
+    "url": "https://openlibrary.org/search.json?title=research+papers+writing&limit=25&fields=title%2Ckey%2Cauthor_name%2Cedition_count%2Cfirst_publish_year%2Csubtitle%2Clanguage%2Cia%2Cisbn",
+    "status": 200,
+    "size": 25
+  },
+  {
+    "id": "map0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://patthomson.net/sitemap.xml",
+    "status": 200,
+    "size": 1942
+  },
+  {
+    "id": "map1",
+    "time": "2026-12-12T20:36:50+08:00",
+    "url": "https://thesiswhisperer.com/sitemap.xml",
+    "status": 200,
+    "size": 3
+  },
+  {
+    "id": "map2",
+    "time": "2026-12-12T20:36:51+08:00",
+    "url": "https://ahappyphd.org/sitemap.xml",
+    "status": 200,
+    "size": 291
+  },
+  {
+    "id": "map3",
+    "time": "2026-12-12T20:36:53+08:00",
+    "url": "https://doctoralwriting.wordpress.com/sitemap.xml",
+    "status": 200,
+    "size": 589
+  },
+  {
+    "id": "map4",
+    "time": "2026-12-12T20:36:58+08:00",
+    "url": "https://explorationsofstyle.com/sitemap.xml",
+    "status": 200,
+    "size": 207
+  },
+  {
+    "id": "map5",
+    "time": "2026-12-12T20:36:59+08:00",
+    "url": "https://scientistseessquirrel.wordpress.com/sitemap.xml",
+    "status": 200,
+    "size": 1932
+  },
+  {
+    "id": "oa0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Awriting+a+scientific+paper&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 65
+  },
+  {
+    "id": "oa1",
+    "time": "2026-12-12T20:36:52+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Ahow+to+write+a+research+paper&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 65
+  },
+  {
+    "id": "oa2",
+    "time": "2026-12-12T20:36:54+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Awriting+a+scientific+article&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 65
+  },
+  {
+    "id": "oa3",
+    "time": "2026-12-12T20:36:57+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Ahow+to+write+a+good+scientific+paper&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 25
+  },
+  {
+    "id": "oa4",
+    "time": "2026-12-12T20:37:00+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Awriting+a+research+article&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 65
+  },
+  {
+    "id": "oa5",
+    "time": "2026-12-12T20:37:04+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Ascientific+writing&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 65
+  },
+  {
+    "id": "oa6",
+    "time": "2026-12-12T20:37:06+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Awriting+a+manuscript&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 65
+  },
+  {
+    "id": "oa7",
+    "time": "2026-12-12T20:37:09+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Awriting+a+scientific+manuscript&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 65
+  },
+  {
+    "id": "oa8",
+    "time": "2026-12-12T20:37:13+08:00",
+    "url": "https://api.openalex.org/works?filter=title.search%3Ahow+to+write+and+publish&per_page=65&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ccited_by_count%2Cauthorships%2Cprimary_location%2Copen_access%2Ctype%2Cids%2Creferenced_works",
+    "status": 200,
+    "size": 65
+  },
+  {
+    "id": "pmc0",
+    "time": "2026-12-12T20:37:05+08:00",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22writing+a+scientific+paper%22&format=json&pageSize=45&resultType=core",
+    "status": 200
+  },
+  {
+    "id": "pmc1",
+    "time": "2026-12-12T20:37:08+08:00",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22how+to+write+a+research+paper%22&format=json&pageSize=45&resultType=core",
+    "status": 200
+  },
+  {
+    "id": "pmc2",
+    "time": "2026-12-12T20:37:11+08:00",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE%3A%22how+to+write+a+scientific+article%22&format=json&pageSize=45&resultType=core",
+    "status": 200
+  },
+  {
+    "id": "pod0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://itunes.apple.com/search?term=writing+a+research+paper&entity=podcastEpisode&limit=30&country=us",
+    "status": 200,
+    "size": 30
+  },
+  {
+    "id": "pod1",
+    "time": "2026-12-12T20:36:51+08:00",
+    "url": "https://itunes.apple.com/search?term=writing+a+journal+article&entity=podcastEpisode&limit=30&country=us",
+    "status": 200,
+    "size": 30
+  },
+  {
+    "id": "pod2",
+    "time": "2026-12-12T20:36:53+08:00",
+    "url": "https://itunes.apple.com/search?term=write+a+scientific+paper&entity=podcastEpisode&limit=30&country=us",
+    "status": 200,
+    "size": 29
+  },
+  {
+    "id": "pod3",
+    "time": "2026-12-12T20:36:56+08:00",
+    "url": "https://itunes.apple.com/search?term=scientific+writing+podcast&entity=podcastEpisode&limit=30&country=us",
+    "status": 200,
+    "size": 30
+  },
+  {
+    "id": "pod4",
+    "time": "2026-12-12T20:37:00+08:00",
+    "url": "https://itunes.apple.com/search?term=%E8%AE%BA%E6%96%87%E5%86%99%E4%BD%9C&entity=podcastEpisode&limit=30&country=cn",
+    "status": 200,
+    "size": 16
+  },
+  {
+    "id": "pod5",
+    "time": "2026-12-12T20:37:03+08:00",
+    "url": "https://itunes.apple.com/search?term=%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C&entity=podcastEpisode&limit=30&country=cn",
+    "status": 200,
+    "size": 8
+  },
+  {
+    "id": "pub0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22how+to+write%22%5Bti%5D+OR+%22tips+for+writing%22%5Bti%5D%29+AND+%28%22scientific+paper%22%5Bti%5D+OR+%22research+paper%22%5Bti%5D+OR+%22scientific+article%22%5Bti%5D+OR+%22research+article%22%5Bti%5D+OR+%22manuscript%22%5Bti%5D%29&retmax=90&sort=relevance&retmode=json",
+    "status": 200,
+    "size": 81
+  },
+  {
+    "id": "pub0meta0",
+    "time": "2026-12-12T20:36:50+08:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=32356250%2C21966034%2C37643870%2C32648422%2C28811981%2C25918483%2C30930709%2C36626024%2C17918043%2C40991585%2C23452724%2C30519299%2C24723655%2C39967554%2C21821389%2C22783499%2C40386756%2C7903348%2C21549677%2C21772657%2C12561646%2C21680136%2C33232064%2C26142381%2C7741582%2C19443082%2C26461410%2C29275572%2C34510870%2C30086984%2C250746%2C15210725%2C19716113%2C26069240%2C10358285%2C28370929%2C22862751%2C26328129%2C17966370%2C15218279&retmode=json",
+    "status": 200,
+    "size": 40
+  },
+  {
+    "id": "pub0meta40",
+    "time": "2026-12-12T20:36:56+08:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=23356975%2C8263459%2C26328128%2C15447808%2C34521104%2C16633745%2C28616726%2C15341346%2C32533633%2C22363390%2C27870269%2C18597978%2C24739567%2C23091783%2C27905185%2C24517952%2C25423893%2C6959711%2C6954011%2C24016450%2C24257182%2C17523254%2C1294911%2C9050287%2C15278961%2C15902941%2C22550763%2C9448343%2C12442630%2C27683473%2C5269497%2C16526311%2C5673484%2C28100390%2C3460851%2C8327166%2C9340288%2C8581802%2C27451596%2C16892095&retmode=json",
+    "status": 200,
+    "size": 40
+  },
+  {
+    "id": "pub0meta80",
+    "time": "2026-12-12T20:37:00+08:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=24331974&retmode=json",
+    "status": 200,
+    "size": 1
+  },
+  {
+    "id": "pub1",
+    "time": "2026-12-12T20:37:02+08:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22writing+a+paper%22%5Bti%5D+OR+%22writing+a+scientific+paper%22%5Bti%5D+OR+%22writing+a+manuscript%22%5Bti%5D+OR+%22writing+a+research+paper%22%5Bti%5D&retmax=90&sort=relevance&retmode=json",
+    "status": 200,
+    "size": 12
+  },
+  {
+    "id": "pub1meta0",
+    "time": "2026-12-12T20:37:04+08:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41163861%2C38430339%2C38332208%2C26346697%2C30078889%2C28031145%2C39168280%2C30548697%2C26328127%2C19263925%2C3380675%2C3380661&retmode=json",
+    "status": 200,
+    "size": 12
+  },
+  {
+    "id": "ref0",
+    "time": "2026-12-12T20:37:53+08:00",
+    "url": "https://api.openalex.org/works?filter=ids.openalex%3AW96664533%7CW363158995%7CW1485345236%7CW1642165138%7CW1786586176%7CW1964055810%7CW1968900087%7CW2128438887%7CW2128799201%7CW3135346706%7CW4290619234&per_page=50",
+    "status": 200,
+    "size": 11
+  },
+  {
+    "id": "ref1",
+    "time": "2026-12-12T20:38:06+08:00",
+    "url": "https://api.openalex.org/works?filter=ids.openalex%3AW1542708116%7CW1984827926%7CW2019698558%7CW2070071316%7CW2126466006%7CW2138314036%7CW2141291860%7CW2159520166&per_page=50",
+    "status": 200,
+    "size": 8
+  },
+  {
+    "id": "repo0",
+    "time": "2026-12-12T20:37:52+08:00",
+    "url": "https://raw.githubusercontent.com/timueh/how-to-write-a-paper/master/README.md",
+    "status": 404
+  },
+  {
+    "id": "repo1",
+    "time": "2026-12-12T20:37:54+08:00",
+    "url": "https://raw.githubusercontent.com/JieyingJiao/Writing-Style-Tips/master/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo10",
+    "time": "2026-12-12T20:38:30+08:00",
+    "url": "https://raw.githubusercontent.com/vinhphunguyen/how-to-write-a-paper/master/README.md",
+    "status": 404
+  },
+  {
+    "id": "repo11",
+    "time": "2026-12-12T20:38:31+08:00",
+    "url": "https://raw.githubusercontent.com/leissa/scientific_writing/main/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo12",
+    "time": "2026-12-12T20:38:35+08:00",
+    "url": "https://raw.githubusercontent.com/rameshbalan/write_paper/master/README.md",
+    "status": 404
+  },
+  {
+    "id": "repo13",
+    "time": "2026-12-12T20:38:36+08:00",
+    "url": "https://raw.githubusercontent.com/annascanu/Paper_Example/main/README.md",
+    "status": 404
+  },
+  {
+    "id": "repo14",
+    "time": "2026-12-12T20:38:38+08:00",
+    "url": "https://raw.githubusercontent.com/sergiorico/Writing-Tips/main/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo15",
+    "time": "2026-12-12T20:38:41+08:00",
+    "url": "https://raw.githubusercontent.com/CP-bee-git/science-cn-journal/main/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo16",
+    "time": "2026-12-12T20:38:43+08:00",
+    "url": "https://raw.githubusercontent.com/wovenarchbridge/ly-academic-paper-editor/main/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo2",
+    "time": "2026-12-12T20:37:56+08:00",
+    "url": "https://raw.githubusercontent.com/CapraLab/lab-manuscript-template/main/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo3",
+    "time": "2026-12-12T20:37:59+08:00",
+    "url": "https://raw.githubusercontent.com/lukereding/writing_tips/master/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo4",
+    "time": "2026-12-12T20:38:02+08:00",
+    "url": "https://raw.githubusercontent.com/pyChengZi/AcademicWriting/master/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo5",
+    "time": "2026-12-12T20:38:04+08:00",
+    "url": "https://raw.githubusercontent.com/cooelf/PaperWritingTips/master/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo6",
+    "time": "2026-12-12T20:38:06+08:00",
+    "url": "https://raw.githubusercontent.com/minghchen/cs_research_guide/main/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo7",
+    "time": "2026-12-12T20:38:09+08:00",
+    "url": "https://raw.githubusercontent.com/liangliangzhuang/Research_writing_tips/main/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo8",
+    "time": "2026-12-12T20:38:26+08:00",
+    "url": "https://raw.githubusercontent.com/Uehwan/how-to-write-research-papers/master/README.md",
+    "status": 200
+  },
+  {
+    "id": "repo9",
+    "time": "2026-12-12T20:38:28+08:00",
+    "url": "https://raw.githubusercontent.com/IDEA-NTHU-Taiwan/research_paper_writing_tips/master/README.md",
+    "status": 200
+  },
+  {
+    "id": "rss0",
+    "time": "2026-12-12T20:36:47+08:00",
+    "url": "https://thesiswhisperer.com/category/writing/feed/",
+    "status": 200,
+    "size": 0
+  },
+  {
+    "id": "rss1",
+    "time": "2026-12-12T20:36:50+08:00",
+    "url": "https://patthomson.net/category/journal-article/feed/",
+    "status": 200,
+    "size": 10
+  },
+  {
+    "id": "rss10",
+    "time": "2026-12-12T20:37:15+08:00",
+    "url": "https://patthomson.net/category/academic-writing/feed/",
+    "status": 200,
+    "size": 10
+  },
+  {
+    "id": "rss11",
+    "time": "2026-12-12T20:37:18+08:00",
+    "url": "https://doctoralwriting.wordpress.com/?s=journal+article&feed=rss2",
+    "status": 200,
+    "size": 10
+  },
+  {
+    "id": "rss12",
+    "time": "2026-12-12T20:37:21+08:00",
+    "url": "https://scientistseessquirrel.wordpress.com/?s=writing+a+paper&feed=rss2",
+    "status": 200,
+    "size": 10
+  },
+  {
+    "id": "rss2",
+    "time": "2026-12-12T20:36:53+08:00",
+    "url": "https://patthomson.net/tag/journal-article/feed/",
+    "status": 200,
+    "size": 10
+  },
+  {
+    "id": "rss3",
+    "time": "2026-12-12T20:36:56+08:00",
+    "url": "https://thesiswhisperer.com/?s=journal+article&feed=rss2",
+    "status": 200,
+    "size": 0
+  },
+  {
+    "id": "rss4",
+    "time": "2026-12-12T20:36:58+08:00",
+    "url": "https://patthomson.net/?s=writing+a+paper&feed=rss2",
+    "status": 200,
+    "size": 10
+  },
+  {
+    "id": "rss5",
+    "time": "2026-12-12T20:37:01+08:00",
+    "url": "https://blogs.lse.ac.uk/impactofsocialsciences/?s=academic+writing&feed=rss2",
+    "status": 405
+  },
+  {
+    "id": "rss6",
+    "time": "2026-12-12T20:37:05+08:00",
+    "url": "https://explorationsofstyle.com/feed/",
+    "status": 200,
+    "size": 5
+  },
+  {
+    "id": "rss7",
+    "time": "2026-12-12T20:37:07+08:00",
+    "url": "https://ahappyphd.org/index.xml",
+    "status": 200,
+    "size": 101
+  },
+  {
+    "id": "rss8",
+    "time": "2026-12-12T20:37:09+08:00",
+    "url": "https://www.ithinkwell.com.au/feed/",
+    "status": 404
+  },
+  {
+    "id": "rss9",
+    "time": "2026-12-12T20:37:13+08:00",
+    "url": "https://thesiswhisperer.com/tag/publishing/feed/",
+    "status": 200,
+    "size": 3
+  },
+  {
+    "id": "seed0",
+    "time": "2026-12-12T20:37:52+08:00",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1371/journal.pcbi.1005619",
+    "status": 200
+  },
+  {
+    "id": "seed1",
+    "time": "2026-12-12T20:38:04+08:00",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1371/journal.pcbi.1003453",
+    "status": 200
+  },
+  {
+    "id": "seed2",
+    "time": "2026-12-12T20:38:12+08:00",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1002/adma.200400767",
+    "status": 200
+  },
+  {
+    "id": "thread19833483",
+    "time": "2026-12-12T20:37:58+08:00",
+    "url": "https://hn.algolia.com/api/v1/items/19833483",
+    "status": 200
+  },
+  {
+    "id": "thread24704495",
+    "time": "2026-12-12T20:38:11+08:00",
+    "url": "https://hn.algolia.com/api/v1/items/24704495",
+    "status": 200
+  },
+  {
+    "id": "thread30504663",
+    "time": "2026-12-12T20:38:01+08:00",
+    "url": "https://hn.algolia.com/api/v1/items/30504663",
+    "status": 200
+  },
+  {
+    "id": "thread31081568",
+    "time": "2026-12-12T20:38:06+08:00",
+    "url": "https://hn.algolia.com/api/v1/items/31081568",
+    "status": 200
+  },
+  {
+    "id": "thread40291448",
+    "time": "2026-12-12T20:38:09+08:00",
+    "url": "https://hn.algolia.com/api/v1/items/40291448",
+    "status": 200
+  },
+  {
+    "id": "thread41529590",
+    "time": "2026-12-12T20:38:04+08:00",
+    "url": "https://hn.algolia.com/api/v1/items/41529590",
+    "status": 200
+  },
+  {
+    "id": "thread6989806",
+    "time": "2026-12-12T20:37:52+08:00",
+    "url": "https://hn.algolia.com/api/v1/items/6989806",
+    "status": 200
+  },
+  {
+    "id": "thread817997",
+    "time": "2026-12-12T20:37:55+08:00",
+    "url": "https://hn.algolia.com/api/v1/items/817997",
+    "status": 200
+  }
+]

@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>论文写作 · 11 套整稿方法</title>
+<style>
+:root{--ink:#17332e;--muted:#526b65;--green:#0d614f;--line:#d6e2da;--pale:#e6f2eb;--cream:#f6f7f2}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font:16px/1.8 "Segoe UI","Microsoft Yahei",system-ui,sans-serif;margin:0}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:.02em;line-height:1.4}p{margin:.62em 0}
+main{max-width:1140px;margin:auto;padding:30px 30px 65px}main.wide{max-width:1560px}
+button,select,textarea{font:inherit;color:inherit;border:1px solid #bdcec3;border-radius:7px;background:white;font-size:14px;padding:7px 13px;line-height:1.6;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{border-color:var(--green);background:var(--pale)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c28823;outline-offset:3px}
+button.filled,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}a{color:var(--green);text-underline-offset:4px}
+.tb,.tools,.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tb,.meta{justify-content:space-between}
+small,.small{font-size:13px;color:var(--muted);font-weight:400}.sup{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.07em;margin-bottom:3px}
+header{margin-bottom:15px}header p{margin:5px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 18px;font-size:14px;margin:13px 0 20px}summary{font-size:15px;font-weight:600}
+blockquote{margin:14px 0;border-left:3px solid #81bc9f;padding-left:15px}
+#workspace{display:grid;grid-template-columns:186px minmax(0,1fr);gap:22px;align-items:start}
+nav h3{font-size:13px;font-weight:500;color:var(--muted);margin:15px 0 5px;padding:0 10px}nav h3:first-child{margin-top:0}
+nav button{display:flex;align-items:center;width:100%;gap:6px;background:transparent;border-color:transparent;padding:7px 12px;margin:2px 0;font-size:15px;text-align:left}
+nav button b{display:inline-block;font-size:13px;min-width:33px;font-variant-numeric:tabular-nums;color:#497168}
+nav button[aria-pressed=true] b{color:white}
+#panes{display:grid;align-items:start;gap:16px;grid-template-columns:minmax(0,1fr)}.wide #panes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pane{background:#fff;border-radius:13px;box-shadow:0 2px 5px #193c2310;border:1px solid var(--line);min-width:0}
+article{padding:24px 32px 19px;font-size:16px;overflow-wrap:anywhere}.wide article{padding:21px 23px;font-size:15px}
+.meta{font-size:13px;color:var(--green);font-weight:650}.meta span:last-child{color:var(--muted);font-weight:400}
+article h2{font-size:18px;line-height:1.45;margin:20px 0 6px}
+article .name{font-size:25px;margin:7px 0}article .lead{margin:6px 0 19px;color:var(--muted)}
+article .lead+h2{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}
+article p{margin:6px 0 10px}ol,ul{padding-left:1.38em;margin:6px 0}li{padding-left:5px;margin:10px 0}li::marker{font-weight:650;color:var(--green)}
+article strong{font-weight:650;color:#114e42}
+article h2 small{background:var(--pale);font-size:12px;border-radius:5px;padding:3px 7px;color:var(--green);vertical-align:middle}
+.src{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:13px;color:var(--muted)}.src code{font-size:12px}
+section .tools{margin-bottom:12px}.right{margin-left:auto}select{max-width:200px}
+footer{margin:22px auto 5px;font-size:13px;color:var(--muted)}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:var(--ink);padding:10px 16px;border-radius:8px;font-size:14px;z-index:4;box-shadow:0 3px 19px #1234}
+dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(--ink)}dialog::backdrop{background:#122b26aa}dialog textarea{width:100%;margin-top:15px;height:54vh}
+[hidden]{display:none!important}
+@media(max-width:1050px){.wide #panes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:770px){
+ main{padding:19px 13px 40px}h1{font-size:24px}#workspace{grid-template-columns:minmax(0,1fr);gap:13px}
+ nav{display:flex;gap:6px;overflow:auto}nav h3{display:none}nav button{width:auto;border-color:var(--line);white-space:nowrap;gap:5px;font-size:14px}nav button b{min-width:0}
+ article,.wide article{font-size:15px;padding:16px}.name,article .name{font-size:21px}.tools{gap:6px}button,select{font-size:13px;padding:6px 8px}
+ details{margin:10px 0 15px;padding:9px 13px}summary{font-size:14px}summary small{display:block;padding-left:17px}.right{margin-left:0}#second{max-width:150px}
+}
+@media print{body{background:white}nav,.tools,details,.tb .small,footer{display:none}#workspace,.wide #panes{display:block}main,article{padding:0}.pane{box-shadow:none;border:none;break-after:page}li,h2{break-inside:avoid}}
+</style>
+</head>
+<body><main id="main">
+<header class="tb"><div><div class="sup">任务 P　 /　论文写作　 ·　 P-0.2</div><h1>从实验材料到论文初稿</h1></div><div class="small">11 套整稿方法　·　2 项局部补充　·　每份只用一个来源</div></header>
+<details><summary>一周内交导师初稿，已有图表，主线还没理清　 <small>查看共同任务与选择建议</small></summary><blockquote>
+<p>我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。</p>
+</blockquote>
+<p><strong>任务性质</strong>　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。</p>
+<p><strong>可用材料</strong>　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。</p>
+<p><strong>交付标准</strong>　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。</p>
+<p><strong>当前选择</strong>　主线没有确定时，先试 P2。若已经能把主结论说成一句话，接下来最难的是逐条处理异议，可以改用 P7。若主线和证据已经稳定，只是面对空白文档不知如何动笔，先试 P4。</p>
+<p><strong>使用边界</strong>　以上判断来自方法与任务的匹配分析，尚未用真实实验材料试写。首轮只选一份整稿方法。局部方法用于已有草稿的专项检查。</p>
+</details>
+<div id="workspace">
+<nav id="menu" aria-label="按写作难点选择"><h3>先比较这三份</h3><button data-key="P2"><b>P2</b><span>主线未定</span></button><button data-key="P7"><b>P7</b><span>解释不稳</span></button><button data-key="P4"><b>P4</b><span>难以下笔</span></button><h3>更多整稿方法</h3><button data-key="P11"><b>P11</b><span>素材零散</span></button><button data-key="P5"><b>P5</b><span>需导师把关</span></button><button data-key="P6"><b>P6</b><span>时间紧</span></button><button data-key="P1"><b>P1</b><span>顺序不清</span></button><button data-key="P10"><b>P10</b><span>卡在引言</span></button><button data-key="P12"><b>P12</b><span>指标很多</span></button><button data-key="P9"><b>P9</b><span>需要追溯</span></button><button data-key="P8"><b>P8</b><span>另有质性材料</span></button><h3>已有草稿时</h3><button data-key="L2"><b>L2</b><span>草稿结构</span></button><button data-key="L1"><b>L1</b><span>句段表达</span></button></nav>
+<section>
+<div class="tools">
+<button id="compare" aria-pressed="false">并排比较</button>
+<select id="second" aria-label="比较对象" hidden><option value="P2">P2 · 主线未定</option><option value="P7">P7 · 解释不稳</option><option value="P4">P4 · 难以下笔</option><option value="P11">P11 · 素材零散</option><option value="P5">P5 · 需导师把关</option><option value="P6">P6 · 时间紧</option><option value="P1">P1 · 顺序不清</option><option value="P10">P10 · 卡在引言</option><option value="P12">P12 · 指标很多</option><option value="P9">P9 · 需要追溯</option><option value="P8">P8 · 另有质性材料</option><option value="L2">L2 · 草稿结构</option><option value="L1">L1 · 句段表达</option></select>
+<button id="copy" class="filled right">复制任务与方法</button><button id="copySecond" hidden>复制对照方法</button>
+<button id="md">看 Markdown</button>
+</div>
+<div id="panes"><div class="pane"><article id="one"></article></div><div class="pane" id="other" hidden><article id="two"></article></div></div>
+<footer>结构与做法来自各自原文。中文简称、应用建议和分数由项目整理，尚未用真实稿件验证。主分满分 10，局部工具主分上限 5，另计加分。跨学科只说明使用条件。</footer>
+</section></div>
+</main>
+<dialog id="raw"><div class="tb"><b>任务与当前方法</b><button id="done">关闭</button></div><textarea aria-label="Markdown 文本" readonly id="out"></textarea></dialog>
+<div id="notice" role="status" hidden></div>
+<template id="card-P2"><div class="meta"><span>P2　·　论证关系</span><span>主分 9 / 10</span></div><h2 class="name">用一个核心贡献组织全文</h2><p class="lead">有好几张结果图，却说不清它们合在一起说明了什么。</p><h2>结构</h2>
+<p><strong>论证关系。</strong> 图表支持结果判断，若干判断按逻辑相连，共同支持一个贡献。引言提出缺口，讨论回应缺口，摘要缩写整条论证。背景、内容、结论的组织方式也可以在段落内部复用。原文十条规则分属原则、篇章和写作过程，三组规则共同起作用。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>用标题试验主张。</strong> 先用一句话写出读者读完应当记住的贡献。假定读者不了解本项目，检查他还要知道哪些前提才能理解这句话。（规则 1–2）</li>
+<li><strong>把结果写成判断。</strong> 为每项关键分析写下它能说明什么，让图题表达发现，图例交代如何得到它。按论证依赖排出结果小节，检查后一项是否有理由接在前一项之后。（规则 7、9）</li>
+<li><strong>让读者跟得上。</strong> 每次先说明为何要看接下来的材料，再给内容和含义。相似的比较用相似句式，减少话题来回切换。（规则 3–4）</li>
+<li><strong>让首尾回答同一个问题。</strong> 引言交代已知与未知，讨论说明填补了多少、解释有什么限制、意义何在。摘要单独读也应有问题、发现和答案。（规则 5–6、8）</li>
+<li><strong>复述并修订。</strong> 让同事听一遍提纲，几分钟说不清时重新提炼故事。对照表 1 的失误征兆，必要时整段重写。（规则 9–10、表 1）</li>
+</ul>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一个临时标题和一列“图号 → 可支持的判断 → 对主张的作用”。拿掉某图时，指出受影响的是哪一句。若两图冲突，先缩小主张范围。</p>
+<p><strong>迁移与限制</strong>　把实验条件、任务和指标写入方法记录。原文重在组织与论证，没有逐项规定用户实验的报告格式。保留反例、零结果与探索性解释，交稿前查清每项主要比较的依据。</p>
+<div class="src"><p><strong>来源</strong>　Brett Mensh、Konrad Kording（2017） · <a rel="noopener noreferrer" target="_blank" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619">Ten simple rules for structuring papers</a> · PLOS Computational Biology　·　材料 <code>7AD825AF</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P2"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P2 · 用一个核心贡献组织全文
+
+&gt; 有好几张结果图，却说不清它们合在一起说明了什么。
+
+**来源**　Brett Mensh、Konrad Kording（2017） · [Ten simple rules for structuring papers](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619) · PLOS Computational Biology　·　材料 `7AD825AF`　·　核对日期 2026-12-12
+
+## 结构
+
+**论证关系。** 图表支持结果判断，若干判断按逻辑相连，共同支持一个贡献。引言提出缺口，讨论回应缺口，摘要缩写整条论证。背景、内容、结论的组织方式也可以在段落内部复用。原文十条规则分属原则、篇章和写作过程，三组规则共同起作用。
+
+## 做法
+
+- **用标题试验主张。** 先用一句话写出读者读完应当记住的贡献。假定读者不了解本项目，检查他还要知道哪些前提才能理解这句话。（规则 1–2）
+- **把结果写成判断。** 为每项关键分析写下它能说明什么，让图题表达发现，图例交代如何得到它。按论证依赖排出结果小节，检查后一项是否有理由接在前一项之后。（规则 7、9）
+- **让读者跟得上。** 每次先说明为何要看接下来的材料，再给内容和含义。相似的比较用相似句式，减少话题来回切换。（规则 3–4）
+- **让首尾回答同一个问题。** 引言交代已知与未知，讨论说明填补了多少、解释有什么限制、意义何在。摘要单独读也应有问题、发现和答案。（规则 5–6、8）
+- **复述并修订。** 让同事听一遍提纲，几分钟说不清时重新提炼故事。对照表 1 的失误征兆，必要时整段重写。（规则 9–10、表 1）
+
+## 用于任务 P
+
+**先留下**　一个临时标题和一列“图号 → 可支持的判断 → 对主张的作用”。拿掉某图时，指出受影响的是哪一句。若两图冲突，先缩小主张范围。
+
+**迁移与限制**　把实验条件、任务和指标写入方法记录。原文重在组织与论证，没有逐项规定用户实验的报告格式。保留反例、零结果与探索性解释，交稿前查清每项主要比较的依据。</textarea><template id="card-P7"><div class="meta"><span>P7　·　两组配对</span><span>主分 9 / 10</span></div><h2 class="name">从方法与结果配对到逐段成稿</h2><p class="lead">知道大致结论，但结果、解释和可能遭到的质疑混在一起。</p><h2>结构</h2>
+<p><strong>两组配对，再展开为段落。</strong> 第一组连接研究目的、做法和结果。第二组连接发现、疑点和回应。两组都围绕同一主张，最终落到段落。以下按原文 15 步的依赖关系归成五段。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>限定主张。</strong> 把研究要点写成短陈述兼临时标题。依次写出想知道什么、为何值得知道、做了什么、现在知道了什么，画出从问题到答案的路径。（步骤 1–2）</li>
+<li><strong>先列清单。</strong> 给方法编号，在每项前补上目的，再写实际得到的结果。双向查漏，结果应当能追溯到做法，写入的做法也要有相应结果。（步骤 3–5）</li>
+<li><strong>区分结果与发现。</strong> 引言按研究领域、尚存缺口、本研究切入点展开。把结果放回该问题下，另列它们共同支持的发现。这个环节开始做解释。（步骤 6–7）</li>
+<li><strong>预先回应异议。</strong> 列出矛盾、假设、限制和读者可能提出的反对意见。为每个问题配一个回答、限定条件或综合解释。单列结尾段最想留下的判断。（步骤 8–10）</li>
+<li><strong>从段落骨架写到正文。</strong> 把清单分组，写明每段在全文中的作用，为图表确定位置。先写主题句和收束句，再补支撑两句之间推理所需的事实与论据。（步骤 11–15）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　两份可以逐行核对的清单。一份是“比较目的｜操作与指标｜图号与观察”，一份是“发现｜可能的替代解释｜回应或限制”。</p>
+<p><strong>迁移与限制</strong>　把原文的科学研究例子换成用户任务、指标与实验条件。如果一项分析没有完成，应说明缺失及原因，不能为凑齐配对虚构结果。仍说不清主张时先停在第一组问题。</p>
+<div class="src"><p><strong>来源</strong>　John M. Drake、Barbara A. Han（2025） · <a rel="noopener noreferrer" target="_blank" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013505">How to write a scientific paper in fifteen steps</a> · PLOS Computational Biology　·　材料 <code>4EC1433B</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P7"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P7 · 从方法与结果配对到逐段成稿
+
+&gt; 知道大致结论，但结果、解释和可能遭到的质疑混在一起。
+
+**来源**　John M. Drake、Barbara A. Han（2025） · [How to write a scientific paper in fifteen steps](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013505) · PLOS Computational Biology　·　材料 `4EC1433B`　·　核对日期 2026-12-12
+
+## 结构
+
+**两组配对，再展开为段落。** 第一组连接研究目的、做法和结果。第二组连接发现、疑点和回应。两组都围绕同一主张，最终落到段落。以下按原文 15 步的依赖关系归成五段。
+
+## 做法
+
+1. **限定主张。** 把研究要点写成短陈述兼临时标题。依次写出想知道什么、为何值得知道、做了什么、现在知道了什么，画出从问题到答案的路径。（步骤 1–2）
+2. **先列清单。** 给方法编号，在每项前补上目的，再写实际得到的结果。双向查漏，结果应当能追溯到做法，写入的做法也要有相应结果。（步骤 3–5）
+3. **区分结果与发现。** 引言按研究领域、尚存缺口、本研究切入点展开。把结果放回该问题下，另列它们共同支持的发现。这个环节开始做解释。（步骤 6–7）
+4. **预先回应异议。** 列出矛盾、假设、限制和读者可能提出的反对意见。为每个问题配一个回答、限定条件或综合解释。单列结尾段最想留下的判断。（步骤 8–10）
+5. **从段落骨架写到正文。** 把清单分组，写明每段在全文中的作用，为图表确定位置。先写主题句和收束句，再补支撑两句之间推理所需的事实与论据。（步骤 11–15）
+
+## 用于任务 P
+
+**先留下**　两份可以逐行核对的清单。一份是“比较目的｜操作与指标｜图号与观察”，一份是“发现｜可能的替代解释｜回应或限制”。
+
+**迁移与限制**　把原文的科学研究例子换成用户任务、指标与实验条件。如果一项分析没有完成，应说明缺失及原因，不能为凑齐配对虚构结果。仍说不清主张时先停在第一组问题。</textarea><template id="card-P4"><div class="meta"><span>P4　·　提纲展开</span><span>主分 10 / 10</span></div><h2 class="name">把笔记写成两级提纲，再从方法节起稿</h2><p class="lead">想交第一篇完整稿，记录很齐，却总卡在第一段。</p><h2>结构</h2>
+<p><strong>两次展开与两层修订。</strong> 先把散乱想法整理为章节提纲，再把提纲展开为初稿。先写方法和结果，依据写出的内容修订提纲，之后处理引言、讨论。修订从整篇结构走向句子。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>给写作留出固定时段。</strong> 预先在日历中安排写作，让起稿成为可以重复的工作。第一层提纲只列研究主题、重要性、假设、主要结果和核心发现。（第 1–2 节、表 1）</li>
+<li><strong>把问题放回各节。</strong> 将材料归到引言、方法、结果、讨论与结论，补上各节要回答的问题。与同伴或导师讨论后，复制一份提纲作为草稿文件。（表 2、规则 2）</li>
+<li><strong>先写最容易核实的事实。</strong> 按记录写方法，让熟悉研究的同伴检查遗漏。每个结果单元交代实验目的、做法、数据与观察，删除没有增加信息的强调词。（第 3.1–3.2 节）</li>
+<li><strong>回头更新提纲。</strong> 看已经写出的结果改变了哪些预设。引言从领域缩到空缺和本文切入点，讨论从主要发现扩展到相关工作、解释与研究意义。（第 3.3–3.4 节、表 3–4）</li>
+<li><strong>分开两种修改。</strong> 先看全文、段落顺序和论证有没有缺口，再逐句检查准确性与表达。不要让措辞修改占掉结构修订的时间。（第 4 节、规则 7）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一页两级提纲，附一段可由实验记录逐句核实的方法正文。若记录没有说明某个条件如何分配，先标明缺口。</p>
+<p><strong>迁移与限制</strong>　用参与者、任务、分组、测量和分析替换生物医学实验细节。方法先写有利于起步，但不能自动解决多条主线竞争。交稿前仍需确认最重要的发现究竟回答了哪个问题。</p>
+<div class="src"><p><strong>来源</strong>　Elena D. Kallestinova（2011） · <a rel="noopener noreferrer" target="_blank" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3178846/">How to Write Your First Research Paper</a> · Yale Journal of Biology and Medicine　·　材料 <code>8C542186</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P4"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P4 · 把笔记写成两级提纲，再从方法节起稿
+
+&gt; 想交第一篇完整稿，记录很齐，却总卡在第一段。
+
+**来源**　Elena D. Kallestinova（2011） · [How to Write Your First Research Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3178846/) · Yale Journal of Biology and Medicine　·　材料 `8C542186`　·　核对日期 2026-12-12
+
+## 结构
+
+**两次展开与两层修订。** 先把散乱想法整理为章节提纲，再把提纲展开为初稿。先写方法和结果，依据写出的内容修订提纲，之后处理引言、讨论。修订从整篇结构走向句子。
+
+## 做法
+
+1. **给写作留出固定时段。** 预先在日历中安排写作，让起稿成为可以重复的工作。第一层提纲只列研究主题、重要性、假设、主要结果和核心发现。（第 1–2 节、表 1）
+2. **把问题放回各节。** 将材料归到引言、方法、结果、讨论与结论，补上各节要回答的问题。与同伴或导师讨论后，复制一份提纲作为草稿文件。（表 2、规则 2）
+3. **先写最容易核实的事实。** 按记录写方法，让熟悉研究的同伴检查遗漏。每个结果单元交代实验目的、做法、数据与观察，删除没有增加信息的强调词。（第 3.1–3.2 节）
+4. **回头更新提纲。** 看已经写出的结果改变了哪些预设。引言从领域缩到空缺和本文切入点，讨论从主要发现扩展到相关工作、解释与研究意义。（第 3.3–3.4 节、表 3–4）
+5. **分开两种修改。** 先看全文、段落顺序和论证有没有缺口，再逐句检查准确性与表达。不要让措辞修改占掉结构修订的时间。（第 4 节、规则 7）
+
+## 用于任务 P
+
+**先留下**　一页两级提纲，附一段可由实验记录逐句核实的方法正文。若记录没有说明某个条件如何分配，先标明缺口。
+
+**迁移与限制**　用参与者、任务、分组、测量和分析替换生物医学实验细节。方法先写有利于起步，但不能自动解决多条主线竞争。交稿前仍需确认最重要的发现究竟回答了哪个问题。</textarea><template id="card-P11"><div class="meta"><span>P11　·　文字块重排</span><span>主分 8 / 10</span></div><h2 class="name">把零散笔记拼成初稿的十二步法</h2><p class="lead">有文献摘记、零星分析和几段文字，还提炼不出一句稳定的主张。</p><h2>结构</h2>
+<p><strong>由片段归组，反复重排。</strong> 笔记先形成能独立阅读的文字块，再通过移动、补写与复读形成全文。主旨和目标读者可以在草稿出现后再明确。以下五组覆盖原文十二步。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>收集并归组。</strong> 把零散笔记、阅读回应、已处理的数据、问题和想法放入同一份工作文档。先列成长清单，再把讲同件事的项目放到一组。（步骤 1–3）</li>
+<li><strong>写成可移动的文字块。</strong> 将每组内容扩成完整的句子，确保单独读也能理解。移动这些文字块，试出一个暂时讲得通的次序。（步骤 4–5）</li>
+<li><strong>先标出缺口。</strong> 通读时把缺少的解释、承接或暂定论点写进方括号。短暂离开后再检查这些提示，逐一扩成正文，顺序可以灵活选择。（步骤 6–8）</li>
+<li><strong>重新判断全篇在说什么。</strong> 多读几次，隔一段时间再看。判断中心意思是否清楚、论证是否足够、面向哪类读者，必要时重新排列并补引文。（步骤 9–10）</li>
+<li><strong>让开头与结尾相接。</strong> 加入缺失的引言或结论，让两者回应同一问题。另存一份带日期的初稿，保留工作文档供后续追溯。（步骤 11–12）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一份按问题分组的工作稿，每组保留原图号或文献出处。分清“缺一句过渡”和“缺真实证据”，后者不能靠扩写解决。</p>
+<p><strong>迁移与限制</strong>　原文处理一般学术草稿。用于实证论文时还要检查方法、结果、解释、局限是否齐全。七天内可将原文建议的数日间隔缩为隔夜复读，实际是否够用仍需试写。</p>
+<div class="src"><p><strong>来源</strong>　Pat Thomson（2020-12-14） · <a rel="noopener noreferrer" target="_blank" href="https://patthomson.net/2020/12/14/working-up-a-first-draft-a-twelve-step-strategy/">working up a first draft: a twelve step strategy</a> · patter　·　材料 <code>C9BA9E02</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P11"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P11 · 把零散笔记拼成初稿的十二步法
+
+&gt; 有文献摘记、零星分析和几段文字，还提炼不出一句稳定的主张。
+
+**来源**　Pat Thomson（2020-12-14） · [working up a first draft: a twelve step strategy](https://patthomson.net/2020/12/14/working-up-a-first-draft-a-twelve-step-strategy/) · patter　·　材料 `C9BA9E02`　·　核对日期 2026-12-12
+
+## 结构
+
+**由片段归组，反复重排。** 笔记先形成能独立阅读的文字块，再通过移动、补写与复读形成全文。主旨和目标读者可以在草稿出现后再明确。以下五组覆盖原文十二步。
+
+## 做法
+
+1. **收集并归组。** 把零散笔记、阅读回应、已处理的数据、问题和想法放入同一份工作文档。先列成长清单，再把讲同件事的项目放到一组。（步骤 1–3）
+2. **写成可移动的文字块。** 将每组内容扩成完整的句子，确保单独读也能理解。移动这些文字块，试出一个暂时讲得通的次序。（步骤 4–5）
+3. **先标出缺口。** 通读时把缺少的解释、承接或暂定论点写进方括号。短暂离开后再检查这些提示，逐一扩成正文，顺序可以灵活选择。（步骤 6–8）
+4. **重新判断全篇在说什么。** 多读几次，隔一段时间再看。判断中心意思是否清楚、论证是否足够、面向哪类读者，必要时重新排列并补引文。（步骤 9–10）
+5. **让开头与结尾相接。** 加入缺失的引言或结论，让两者回应同一问题。另存一份带日期的初稿，保留工作文档供后续追溯。（步骤 11–12）
+
+## 用于任务 P
+
+**先留下**　一份按问题分组的工作稿，每组保留原图号或文献出处。分清“缺一句过渡”和“缺真实证据”，后者不能靠扩写解决。
+
+**迁移与限制**　原文处理一般学术草稿。用于实证论文时还要检查方法、结果、解释、局限是否齐全。七天内可将原文建议的数日间隔缩为隔夜复读，实际是否够用仍需试写。</textarea><template id="card-P5"><div class="meta"><span>P5　·　提纲反馈</span><span>主分 10 / 10</span></div><h2 class="name">先让导师审图表提纲，再扩写正文</h2><p class="lead">最担心写完才发现导师不同意整篇论文的组织方式。</p><h2>结构</h2>
+<p><strong>以提纲为中心的反馈循环。</strong> 研究目标、假设、结果和意义先在提纲里结合。图表和小标题组成可以评阅的版本，经过讨论、补缺和重排后再写成连续正文。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>先把问题摊开。</strong> 分别列出起初想验证什么、实际检查了什么、获得了哪些数据、由此学到了什么。暂不要求按章节排列。（第 2.2 节）</li>
+<li><strong>把散点归成三组。</strong> 引言解释动机和假设，结果与讨论承接做法和观察，结论提炼更高一层的意义。按论证重要性而非实验发生时间细分。（第 2.2、2.4 节）</li>
+<li><strong>让图表承担主要信息。</strong> 为每小节拟能说明发现的标题，放入带说明的图、表或示意图。用短语标注要写的内容，明确缺失数据的位置。方法分节与结果的次序相互对应。（第 2.2–2.3 节）</li>
+<li><strong>先交换提纲。</strong> 导师在提纲上提出修改意见，作者调整图表、次序或需要补做的工作，再交回讨论。作者描述的组内惯例通常需要四五轮。（第 2.2 节）</li>
+<li><strong>最后展开成文。</strong> 把已有图表和短语连成论述，结论说明意义，检查比较是否写清基准与对象。（第 2.3–2.4 节及末页写作建议）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一份包含标题、图表、结论短句和证据缺口的提纲。若只能约到导师一次，优先请他判断“哪些结论成立，哪项比较缺依据”。</p>
+<p><strong>迁移与限制</strong>　原文出自化学课题组。用实验条件和行为指标替换材料表征。严格区分预设假设与事后解释，缺失数据只标记，不写成观察。导师无法及时反馈时，原流程的优势会减弱。</p>
+<div class="src"><p><strong>来源</strong>　George M. Whitesides（2004） · <a rel="noopener noreferrer" target="_blank" href="https://faculty.lsu.edu/mgartia/files/resources/writing_paper_whitesides.pdf">Whitesides’ Group: Writing a Paper</a> · Advanced Materials 16，1375–1377 页　·　材料 <code>C8913D1D</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P5"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P5 · 先让导师审图表提纲，再扩写正文
+
+&gt; 最担心写完才发现导师不同意整篇论文的组织方式。
+
+**来源**　George M. Whitesides（2004） · [Whitesides’ Group: Writing a Paper](https://faculty.lsu.edu/mgartia/files/resources/writing_paper_whitesides.pdf) · Advanced Materials 16，1375–1377 页　·　材料 `C8913D1D`　·　核对日期 2026-12-12
+
+## 结构
+
+**以提纲为中心的反馈循环。** 研究目标、假设、结果和意义先在提纲里结合。图表和小标题组成可以评阅的版本，经过讨论、补缺和重排后再写成连续正文。
+
+## 做法
+
+1. **先把问题摊开。** 分别列出起初想验证什么、实际检查了什么、获得了哪些数据、由此学到了什么。暂不要求按章节排列。（第 2.2 节）
+2. **把散点归成三组。** 引言解释动机和假设，结果与讨论承接做法和观察，结论提炼更高一层的意义。按论证重要性而非实验发生时间细分。（第 2.2、2.4 节）
+3. **让图表承担主要信息。** 为每小节拟能说明发现的标题，放入带说明的图、表或示意图。用短语标注要写的内容，明确缺失数据的位置。方法分节与结果的次序相互对应。（第 2.2–2.3 节）
+4. **先交换提纲。** 导师在提纲上提出修改意见，作者调整图表、次序或需要补做的工作，再交回讨论。作者描述的组内惯例通常需要四五轮。（第 2.2 节）
+5. **最后展开成文。** 把已有图表和短语连成论述，结论说明意义，检查比较是否写清基准与对象。（第 2.3–2.4 节及末页写作建议）
+
+## 用于任务 P
+
+**先留下**　一份包含标题、图表、结论短句和证据缺口的提纲。若只能约到导师一次，优先请他判断“哪些结论成立，哪项比较缺依据”。
+
+**迁移与限制**　原文出自化学课题组。用实验条件和行为指标替换材料表征。严格区分预设假设与事后解释，缺失数据只标记，不写成观察。导师无法及时反馈时，原流程的优势会减弱。</textarea><template id="card-P6"><div class="meta"><span>P6　·　时间分配</span><span>主分 8 / 10</span></div><h2 class="name">准备、快写、修改的 7∶1∶2 时间分配</h2><p class="lead">总在第一段反复润色，真正支撑全文的材料仍然散着。</p><h2>结构</h2>
+<p><strong>按工作重心分配时间。</strong> 准备素材约占七份，连贯起草约占一份，集中修改约占两份。快写遇到信息缺口时可以退回准备阶段。这个比例来自作者个人实践。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>准备到能讲清楚。</strong> 对照最终发现重新梳理研究动机，补读紧密相关的文献并记下出处。围绕主要结论安排章节，先拼出粗图，让图表显示文章将怎样推进。试着在组会中讲一遍，或自己复述。把讲不清的地方和临时想到的解释记下来。（第一阶段）</li>
+<li><strong>优先写出连贯草稿。</strong> 把熟悉的材料连续写出来，先照顾叙事、衔接与意思的完整性。材料很多时可以分节、分段推进。若总因资料不足停笔，回去补资料，暂缓句子润色。（第二阶段）</li>
+<li><strong>集中修订。</strong> 核对逻辑、句式和错漏，尝试删去不影响意义的句子。出声读一遍，再请同伴指出哪些地方没有看懂，依据反馈继续修改。（第三阶段）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一份可口头讲述的图表顺序和一张待补材料清单。能说清楚主要发现与依据时，立即进入起草。</p>
+<p><strong>迁移与限制</strong>　已有图表和分析算作已经完成的准备工作。七天期限内先预留完整起草和复读时间，不机械地把七成剩余时间再分给准备。重新解释动机时要如实保留原研究问题和未被支持的预期。</p>
+<div class="src"><p><strong>来源</strong>　陈耀（2023-12-05） · <a rel="noopener noreferrer" target="_blank" href="https://blog.sciencenet.cn/home.php?do=blog&amp;id=1412507&amp;mod=space&amp;uid=685476">科研论文写作中的7-1-2时间配比</a> · 科学网博客　·　材料 <code>D793F26B</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P6"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P6 · 准备、快写、修改的 7∶1∶2 时间分配
+
+&gt; 总在第一段反复润色，真正支撑全文的材料仍然散着。
+
+**来源**　陈耀（2023-12-05） · [科研论文写作中的7-1-2时间配比](https://blog.sciencenet.cn/home.php?do=blog&amp;id=1412507&amp;mod=space&amp;uid=685476) · 科学网博客　·　材料 `D793F26B`　·　核对日期 2026-12-12
+
+## 结构
+
+**按工作重心分配时间。** 准备素材约占七份，连贯起草约占一份，集中修改约占两份。快写遇到信息缺口时可以退回准备阶段。这个比例来自作者个人实践。
+
+## 做法
+
+1. **准备到能讲清楚。** 对照最终发现重新梳理研究动机，补读紧密相关的文献并记下出处。围绕主要结论安排章节，先拼出粗图，让图表显示文章将怎样推进。试着在组会中讲一遍，或自己复述。把讲不清的地方和临时想到的解释记下来。（第一阶段）
+2. **优先写出连贯草稿。** 把熟悉的材料连续写出来，先照顾叙事、衔接与意思的完整性。材料很多时可以分节、分段推进。若总因资料不足停笔，回去补资料，暂缓句子润色。（第二阶段）
+3. **集中修订。** 核对逻辑、句式和错漏，尝试删去不影响意义的句子。出声读一遍，再请同伴指出哪些地方没有看懂，依据反馈继续修改。（第三阶段）
+
+## 用于任务 P
+
+**先留下**　一份可口头讲述的图表顺序和一张待补材料清单。能说清楚主要发现与依据时，立即进入起草。
+
+**迁移与限制**　已有图表和分析算作已经完成的准备工作。七天期限内先预留完整起草和复读时间，不机械地把七成剩余时间再分给准备。重新解释动机时要如实保留原研究问题和未被支持的预期。</textarea><template id="card-P1"><div class="meta"><span>P1　·　图表起笔</span><span>主分 8 / 10</span></div><h2 class="name">从图表起笔的论文写作十一步</h2><p class="lead">证据已稳定，希望按信息依赖决定先写哪一节。</p><h2>结构</h2>
+<p><strong>按动笔顺序推进。</strong> 图表 → 方法 → 结果 → 讨论 → 结论 → 引言 → 摘要 → 标题 → 关键词 → 致谢 → 参考文献。成文后再按读者阅读的顺序呈现。原文还包括投稿准备。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>先排证据。</strong> 为关键数据选择图或表，判断读者需要看精确数值还是关系和趋势。检查图例、单位与标注，减少图表和文字的重复。（步骤 1）</li>
+<li><strong>交代做法，再陈述观察。</strong> 方法写到同行可以理解和复核分析的程度。结果按重要发现组织，正文指出关键比较，让读者知道该看哪张图。（步骤 2–3）</li>
+<li><strong>解释并收束。</strong> 在讨论里同已有研究比较，解释吻合或不一致之处，限制无数据支持的推断。结论说明工作推进了什么，避免简单重列结果。（步骤 4–5）</li>
+<li><strong>回写读者入口。</strong> 用已有研究的不足引出目标，检查引言和讨论之间的呼应。压缩目的、方法、主要结果与意义写成摘要，再写能准确描述工作的短标题。（步骤 6–8）</li>
+<li><strong>完善文末信息。</strong> 选择检索词，确认需致谢的贡献和支持来源，逐项查对引文与参考文献。（步骤 9–11）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一组按拟展示次序排列的结果图表。每张图旁标明比较对象、分析方法与主要观察，据此起草方法和结果。</p>
+<p><strong>迁移与限制</strong>　把学科专用的测量说明换成用户实验的招募、任务、界面条件与指标定义。交导师时先保证图表、正文和引用可以核对，投稿专用格式可以后置。主张仍在摇摆时，这套顺序本身不能替作者选主线。</p>
+<div class="src"><p><strong>来源</strong>　Angel Borja（2014） · <a rel="noopener noreferrer" target="_blank" href="https://www.elsevier.com/en-gb/connect/11-steps-to-structuring-a-science-paper-editors-will-take-seriously">11 steps to structuring a science paper editors will take seriously</a> · Elsevier Connect　·　材料 <code>D68B1428</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P1"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P1 · 从图表起笔的论文写作十一步
+
+&gt; 证据已稳定，希望按信息依赖决定先写哪一节。
+
+**来源**　Angel Borja（2014） · [11 steps to structuring a science paper editors will take seriously](https://www.elsevier.com/en-gb/connect/11-steps-to-structuring-a-science-paper-editors-will-take-seriously) · Elsevier Connect　·　材料 `D68B1428`　·　核对日期 2026-12-12
+
+## 结构
+
+**按动笔顺序推进。** 图表 → 方法 → 结果 → 讨论 → 结论 → 引言 → 摘要 → 标题 → 关键词 → 致谢 → 参考文献。成文后再按读者阅读的顺序呈现。原文还包括投稿准备。
+
+## 做法
+
+1. **先排证据。** 为关键数据选择图或表，判断读者需要看精确数值还是关系和趋势。检查图例、单位与标注，减少图表和文字的重复。（步骤 1）
+2. **交代做法，再陈述观察。** 方法写到同行可以理解和复核分析的程度。结果按重要发现组织，正文指出关键比较，让读者知道该看哪张图。（步骤 2–3）
+3. **解释并收束。** 在讨论里同已有研究比较，解释吻合或不一致之处，限制无数据支持的推断。结论说明工作推进了什么，避免简单重列结果。（步骤 4–5）
+4. **回写读者入口。** 用已有研究的不足引出目标，检查引言和讨论之间的呼应。压缩目的、方法、主要结果与意义写成摘要，再写能准确描述工作的短标题。（步骤 6–8）
+5. **完善文末信息。** 选择检索词，确认需致谢的贡献和支持来源，逐项查对引文与参考文献。（步骤 9–11）
+
+## 用于任务 P
+
+**先留下**　一组按拟展示次序排列的结果图表。每张图旁标明比较对象、分析方法与主要观察，据此起草方法和结果。
+
+**迁移与限制**　把学科专用的测量说明换成用户实验的招募、任务、界面条件与指标定义。交导师时先保证图表、正文和引用可以核对，投稿专用格式可以后置。主张仍在摇摆时，这套顺序本身不能替作者选主线。</textarea><template id="card-P10"><div class="meta"><span>P10　·　从观察倒推</span><span>主分 8 / 10</span></div><h2 class="name">先写图中观察，再倒推引言的七步法</h2><p class="lead">一写引言就卡住，但能够逐张解释结果图。</p><h2>结构</h2>
+<p><strong>从观察倒推背景。</strong> 核心图 → 结果 → 方法 → 讨论 → 引言 → 摘要 → 标题。与先写方法的流程相比，这条路线先把每张图能支持的观察写成句子。遇到信息尚未齐备的段落，可以先写其余部分再回来补。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>让图先确定要说的内容。</strong> 从已有结果中选出关键比较，排成图组。逐图写可见差异，给出比较对象和数值，暂时不解释原因。（主帖第 1–2 步）</li>
+<li><strong>补上研究做法。</strong> 趁细节仍然清晰，写出得到图中结果所用的方法。用其他人能否据此重做来检查缺失条件。（第 3 步）</li>
+<li><strong>把意义与背景分开写。</strong> 讨论解释结果、比较已有研究并说明局限。再反推引言，从领域问题、现有进展、剩余缺口写到本文做了什么。（第 4–5 步）</li>
+<li><strong>压缩全文。</strong> 摘要依次交代背景、问题、方法、结果与结论，最后从正文中提炼标题。某段迟迟写不出时，先推进材料齐备的段落。（第 6–7 步、末尾提醒）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　按图排列的观察句。可以先写“图〔编号〕比较〔条件〕下的〔指标〕，观察到〔实际数据〕”，再从记录补上条件分配和测量方法。</p>
+<p><strong>迁移与限制</strong>　原帖把摘要称为四句，却列出五项内容。这里保留五项检查内容，句数和图数不作硬性要求。作者的顺序属于个人建议，结果段与讨论段是否合并要看论文体例。</p>
+<div class="src"><p><strong>来源</strong>　小书虫lq刘 · <a rel="noopener noreferrer" target="_blank" href="https://muchong.com/t-16816599-1">论文写作顺序：先写哪部分不卡壳</a> · 小木虫论坛主帖，日期待核　·　材料 <code>602F85E4</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P10"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P10 · 先写图中观察，再倒推引言的七步法
+
+&gt; 一写引言就卡住，但能够逐张解释结果图。
+
+**来源**　小书虫lq刘 · [论文写作顺序：先写哪部分不卡壳](https://muchong.com/t-16816599-1) · 小木虫论坛主帖，日期待核　·　材料 `602F85E4`　·　核对日期 2026-12-12
+
+## 结构
+
+**从观察倒推背景。** 核心图 → 结果 → 方法 → 讨论 → 引言 → 摘要 → 标题。与先写方法的流程相比，这条路线先把每张图能支持的观察写成句子。遇到信息尚未齐备的段落，可以先写其余部分再回来补。
+
+## 做法
+
+1. **让图先确定要说的内容。** 从已有结果中选出关键比较，排成图组。逐图写可见差异，给出比较对象和数值，暂时不解释原因。（主帖第 1–2 步）
+2. **补上研究做法。** 趁细节仍然清晰，写出得到图中结果所用的方法。用其他人能否据此重做来检查缺失条件。（第 3 步）
+3. **把意义与背景分开写。** 讨论解释结果、比较已有研究并说明局限。再反推引言，从领域问题、现有进展、剩余缺口写到本文做了什么。（第 4–5 步）
+4. **压缩全文。** 摘要依次交代背景、问题、方法、结果与结论，最后从正文中提炼标题。某段迟迟写不出时，先推进材料齐备的段落。（第 6–7 步、末尾提醒）
+
+## 用于任务 P
+
+**先留下**　按图排列的观察句。可以先写“图〔编号〕比较〔条件〕下的〔指标〕，观察到〔实际数据〕”，再从记录补上条件分配和测量方法。
+
+**迁移与限制**　原帖把摘要称为四句，却列出五项内容。这里保留五项检查内容，句数和图数不作硬性要求。作者的顺序属于个人建议，结果段与讨论段是否合并要看论文体例。</textarea><template id="card-P12"><div class="meta"><span>P12　·　跨章节对应</span><span>主分 9 / 10</span></div><h2 class="name">让研究目标、方法和结果逐项对齐</h2><p class="lead">实验涉及多个指标或多组比较，担心研究问题和实际报告的结果对不上。</p><h2>结构</h2>
+<p><strong>同一个问题贯穿四节。</strong> 引言把问题缩到可研究的目标，方法交代如何测量，结果按同一顺序报告观察，讨论再用相同的核心表述回答目标。摘要和标题从这条对应关系中提炼。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>先确认对象和用途。</strong> 整理已有研究、研究方案及结果，确认读者熟悉多少背景、目标刊物有什么篇章要求。（第 2 节）</li>
+<li><strong>把引言写到可核对的目标。</strong> 从已有认识进入争议或空白，最后说明研究对象、主要研究目标和拟考察的指标。将次要目标单独交代。（第 3 节，引言、表 1）</li>
+<li><strong>让方法和结果成对出现。</strong> 写明设计、对象、测量和分析。结果尽可能沿用方法中的次序和小标题，每段先提示所做分析，再说观察到了什么，指向相应图表。（方法、表 3、结果）</li>
+<li><strong>让讨论回答最初的问题。</strong> 用与主要目标相呼应的说法概括发现，解释它与既有工作的异同、可能解释、优势与局限，收束到可支持的结论。（讨论）</li>
+<li><strong>压缩并交给共同作者。</strong> 从各节挑出摘要所需的关键信息，核对数值与表述，再拟含关键对象和问题的标题，送交合作者或导师复读。（摘要、标题、表 4–5）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一张“研究目标｜测量指标｜方法小节｜结果图表｜讨论回应”对应表。某行的结果缺失时标明原因，某个结果找不到原目标时检查是否属于探索性分析。</p>
+<p><strong>迁移与限制</strong>　原文以临床研究为背景。对应到用户实验时改用参与者、界面版本、任务和体验指标。只借用章节之间的核对方法，临床终点及专科要求不照搬。</p>
+<div class="src"><p><strong>来源</strong>　F. Ecarnot、M.-F. Seronde、R. Chopard、F. Schiele、N. Meneveau（2015） · <a rel="noopener noreferrer" target="_blank" href="https://raymondltremblay.github.io/Lab_Botanica_Humacao/PDF/Ecarnot_EGM_HowToWrite.pdf">Writing a scientific article: A step-by-step guide for beginners</a> · European Geriatric Medicine　·　材料 <code>DF0DAD9A</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P12"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P12 · 让研究目标、方法和结果逐项对齐
+
+&gt; 实验涉及多个指标或多组比较，担心研究问题和实际报告的结果对不上。
+
+**来源**　F. Ecarnot、M.-F. Seronde、R. Chopard、F. Schiele、N. Meneveau（2015） · [Writing a scientific article: A step-by-step guide for beginners](https://raymondltremblay.github.io/Lab_Botanica_Humacao/PDF/Ecarnot_EGM_HowToWrite.pdf) · European Geriatric Medicine　·　材料 `DF0DAD9A`　·　核对日期 2026-12-12
+
+## 结构
+
+**同一个问题贯穿四节。** 引言把问题缩到可研究的目标，方法交代如何测量，结果按同一顺序报告观察，讨论再用相同的核心表述回答目标。摘要和标题从这条对应关系中提炼。
+
+## 做法
+
+1. **先确认对象和用途。** 整理已有研究、研究方案及结果，确认读者熟悉多少背景、目标刊物有什么篇章要求。（第 2 节）
+2. **把引言写到可核对的目标。** 从已有认识进入争议或空白，最后说明研究对象、主要研究目标和拟考察的指标。将次要目标单独交代。（第 3 节，引言、表 1）
+3. **让方法和结果成对出现。** 写明设计、对象、测量和分析。结果尽可能沿用方法中的次序和小标题，每段先提示所做分析，再说观察到了什么，指向相应图表。（方法、表 3、结果）
+4. **让讨论回答最初的问题。** 用与主要目标相呼应的说法概括发现，解释它与既有工作的异同、可能解释、优势与局限，收束到可支持的结论。（讨论）
+5. **压缩并交给共同作者。** 从各节挑出摘要所需的关键信息，核对数值与表述，再拟含关键对象和问题的标题，送交合作者或导师复读。（摘要、标题、表 4–5）
+
+## 用于任务 P
+
+**先留下**　一张“研究目标｜测量指标｜方法小节｜结果图表｜讨论回应”对应表。某行的结果缺失时标明原因，某个结果找不到原目标时检查是否属于探索性分析。
+
+**迁移与限制**　原文以临床研究为背景。对应到用户实验时改用参与者、界面版本、任务和体验指标。只借用章节之间的核对方法，临床终点及专科要求不照搬。</textarea><template id="card-P9"><div class="meta"><span>P9　·　并行整理</span><span>主分 8 / 10</span></div><h2 class="name">图表、正文和分析记录同步推进</h2><p class="lead">手上已有结果图，导师还需要核对每项发现是怎样算出来的。</p><h2>结构</h2>
+<p><strong>三类材料并行，最后合稿。</strong> 图表草案持续接受反馈。读文献时同步积累引言和讨论所需的解释。写方法时同步整理代码、数据与结果。三者在全文审阅时相互核对。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>先审图表讲的故事。</strong> 与负责人确认主题，草拟主图表和补充图表，写出每张图的详细说明。把整组图交给同伴审读，再据反馈调整。（D.1、D.1.1）</li>
+<li><strong>为开头和讨论积累材料。</strong> 按篇记录文献标题、链接和将来要用它说明的观点。结合阅读与项目讨论确认目标读者和期刊。（D.1.2）</li>
+<li><strong>检查图表的依据。</strong> 完成主图与补充图，拟陈述性图题，做必要的对照和合理性检查。需要时补分析并准备代码审查。（D.1.3）</li>
+<li><strong>同步写方法与整理记录。</strong> 每写一个方法小节，就把涉及的代码、数据和结果整理在一起。再按图写结果，和同伴核对文字与图意。（D.1.4–D.1.5）</li>
+<li><strong>合成完整稿。</strong> 用引言引向研究问题和结果，在讨论中与已有工作比较，写清新增认识、影响和下一步。补齐引文、标题与摘要，请合作者读全稿。（D.1.6–D.1.7）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一张对照表，每行记下图号、对应任务与指标、方法小节、分析文件位置和正文中的判断。导师应能沿任一行反查结果来源。</p>
+<p><strong>迁移与限制</strong>　适合留有分析记录且有人可以复核的实验。原手册 D.1.8 延伸到公开仓库和投稿，此次交付止于导师审阅。只记录获准使用的文件位置，不上传参与者原始记录。</p>
+<div class="src"><p><strong>来源</strong>　JRaviLab · <a rel="noopener noreferrer" target="_blank" href="https://jravilab.github.io/lab_docs/howto_write_paper.html">Appendix D — Writing papers</a> · 实验室工作手册，网页未标日期　·　材料 <code>EBB6FEB0</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P9"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P9 · 图表、正文和分析记录同步推进
+
+&gt; 手上已有结果图，导师还需要核对每项发现是怎样算出来的。
+
+**来源**　JRaviLab · [Appendix D — Writing papers](https://jravilab.github.io/lab_docs/howto_write_paper.html) · 实验室工作手册，网页未标日期　·　材料 `EBB6FEB0`　·　核对日期 2026-12-12
+
+## 结构
+
+**三类材料并行，最后合稿。** 图表草案持续接受反馈。读文献时同步积累引言和讨论所需的解释。写方法时同步整理代码、数据与结果。三者在全文审阅时相互核对。
+
+## 做法
+
+1. **先审图表讲的故事。** 与负责人确认主题，草拟主图表和补充图表，写出每张图的详细说明。把整组图交给同伴审读，再据反馈调整。（D.1、D.1.1）
+2. **为开头和讨论积累材料。** 按篇记录文献标题、链接和将来要用它说明的观点。结合阅读与项目讨论确认目标读者和期刊。（D.1.2）
+3. **检查图表的依据。** 完成主图与补充图，拟陈述性图题，做必要的对照和合理性检查。需要时补分析并准备代码审查。（D.1.3）
+4. **同步写方法与整理记录。** 每写一个方法小节，就把涉及的代码、数据和结果整理在一起。再按图写结果，和同伴核对文字与图意。（D.1.4–D.1.5）
+5. **合成完整稿。** 用引言引向研究问题和结果，在讨论中与已有工作比较，写清新增认识、影响和下一步。补齐引文、标题与摘要，请合作者读全稿。（D.1.6–D.1.7）
+
+## 用于任务 P
+
+**先留下**　一张对照表，每行记下图号、对应任务与指标、方法小节、分析文件位置和正文中的判断。导师应能沿任一行反查结果来源。
+
+**迁移与限制**　适合留有分析记录且有人可以复核的实验。原手册 D.1.8 延伸到公开仓库和投稿，此次交付止于导师审阅。只记录获准使用的文件位置，不上传参与者原始记录。</textarea><template id="card-P8"><div class="meta"><span>P8　·　问题与发现呼应</span><span>主分 10 / 10</span></div><h2 class="name">让质性发现与研究问题前后呼应</h2><p class="lead">实验之外还掌握访谈或观察记录，需要解释用户为何出现某种行为。</p><h2>结构</h2>
+<p><strong>首尾对应，发现内部嵌入证据。</strong> 前文提出理论问题，方法说明如何得到材料，发现用材料建立解释，讨论回到最初承诺的贡献。单项发现内部也有“提出解释 → 展示材料 → 解释材料为何支持判断”的结构。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>说明值得解释的现象。</strong> 从具体社会现象切入，交代文献目前怎样解释、哪里还不足。把缺口转为研究问题，并说明选择哪种理论视角来理解它。（The frontend）</li>
+<li><strong>交代研究情境与材料。</strong> 写清为什么选择该场景、获得了哪些材料、怎么收集与分析。说明方法为何适合该问题，让读者理解发现从何而来。（The methods）</li>
+<li><strong>让证据参与论证。</strong> 按概念或关系组织发现。用引语展现关键经验、用表格对照多个实例、用图呈现概念关系。展示材料前先说明所要论证的判断，随后解释材料与判断之间的联系。（The findings，Theorizing）</li>
+<li><strong>区分贡献的层次。</strong> 突出证据最强且直接回应前文的理论贡献，另交代次要发现、实践启示、限制和后续研究。（The backend）</li>
+<li><strong>前后对读。</strong> 逐项核对方法、发现、贡献能否回到原问题，所声称使用的数据是否真正进入发现。分批请同行试读，尤其关注不同读者重复指出的疑点。（Finishing touches）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一条“研究问题 → 可用的观察或访谈片段 → 暂定解释 → 可能的其他解释”。只用可合法使用、已经去标识的材料。</p>
+<p><strong>迁移与限制</strong>　原文面向社会科学质性论文。若只有行为指标，不能假定用户动机或编造引语，本次应换用其他整稿方案。若两类证据兼有，明确区分观察到的表现与受访者的自述。</p>
+<div class="src"><p><strong>来源</strong>　Ahir Gopaldas（2016） · <a rel="noopener noreferrer" target="_blank" href="https://www.unitec.ac.nz/epress/wp-content/uploads/2011/10/A_Front-to-Back_Guide_to_Writing_a_Qualitative_Research_Article.pdf">A front-to-back guide to writing a qualitative research article</a> · Qualitative Market Research　·　材料 <code>DDD53621</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-P8"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# P8 · 让质性发现与研究问题前后呼应
+
+&gt; 实验之外还掌握访谈或观察记录，需要解释用户为何出现某种行为。
+
+**来源**　Ahir Gopaldas（2016） · [A front-to-back guide to writing a qualitative research article](https://www.unitec.ac.nz/epress/wp-content/uploads/2011/10/A_Front-to-Back_Guide_to_Writing_a_Qualitative_Research_Article.pdf) · Qualitative Market Research　·　材料 `DDD53621`　·　核对日期 2026-12-12
+
+## 结构
+
+**首尾对应，发现内部嵌入证据。** 前文提出理论问题，方法说明如何得到材料，发现用材料建立解释，讨论回到最初承诺的贡献。单项发现内部也有“提出解释 → 展示材料 → 解释材料为何支持判断”的结构。
+
+## 做法
+
+1. **说明值得解释的现象。** 从具体社会现象切入，交代文献目前怎样解释、哪里还不足。把缺口转为研究问题，并说明选择哪种理论视角来理解它。（The frontend）
+2. **交代研究情境与材料。** 写清为什么选择该场景、获得了哪些材料、怎么收集与分析。说明方法为何适合该问题，让读者理解发现从何而来。（The methods）
+3. **让证据参与论证。** 按概念或关系组织发现。用引语展现关键经验、用表格对照多个实例、用图呈现概念关系。展示材料前先说明所要论证的判断，随后解释材料与判断之间的联系。（The findings，Theorizing）
+4. **区分贡献的层次。** 突出证据最强且直接回应前文的理论贡献，另交代次要发现、实践启示、限制和后续研究。（The backend）
+5. **前后对读。** 逐项核对方法、发现、贡献能否回到原问题，所声称使用的数据是否真正进入发现。分批请同行试读，尤其关注不同读者重复指出的疑点。（Finishing touches）
+
+## 用于任务 P
+
+**先留下**　一条“研究问题 → 可用的观察或访谈片段 → 暂定解释 → 可能的其他解释”。只用可合法使用、已经去标识的材料。
+
+**迁移与限制**　原文面向社会科学质性论文。若只有行为指标，不能假定用户动机或编造引语，本次应换用其他整稿方案。若两类证据兼有，明确区分观察到的表现与受访者的自述。</textarea><template id="card-L2"><div class="meta"><span>L2　·　反向提纲</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">用反向提纲检查已有草稿</h2><p class="lead">全文已经写出来了，读者觉得重复、跳跃或某几段偏离主线。</p><h2>结构</h2>
+<p><strong>从正文抽取提纲，再把修改带回正文。</strong> 段落与提纲条目按原顺序对应。用提纲检查全篇，再据此决定哪些段落应移动、合并、拆开或重写。</p>
+<h2>做法</h2>
+<ol>
+<li><strong>保留现有顺序。</strong> 打开已有草稿，另建文档，逐段摘出主题句。没有现成主题句时，自己用一句话写下这段实际说了什么。（How to Create a Reverse Outline）</li>
+<li><strong>区分主题和作用。</strong> 需要更仔细时，再写一句它对文章做了什么，例如提出问题、说明比较或提供证据。为条目编号，便于定位回原文。（Construct the outline、Number your list）</li>
+<li><strong>先在提纲上检查。</strong> 找出和主旨无关、放错位置、重复或塞入多个主题的段落。通过调整次序、合并或拆分重新试读，再回正文落实。（Use Your Reverse Outline to Answer Questions、Revising Your Paper）</li>
+</ol>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一份“段号｜本段讲什么｜为哪个问题服务”的清单。先请作者判断最难解释作用的段落，再决定改法。</p>
+<p><strong>迁移与限制</strong>　适合已有连续文字的作者。用于实验稿时保留图表与引用编号，移动段落后检查交叉引用。只有原始图表时无法直接开展这项检查。</p>
+<div class="src"><p><strong>来源</strong>　University of Wisconsin–Madison Writing Center · <a rel="noopener noreferrer" target="_blank" href="https://writing.wisc.edu/handbook/processandstructure/reverseoutlines/">Creating a Reverse Outline</a> · 写作中心指南，网页未标日期　·　材料 <code>A2FDAC24</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-L2"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# L2 · 用反向提纲检查已有草稿
+
+&gt; 全文已经写出来了，读者觉得重复、跳跃或某几段偏离主线。
+
+**来源**　University of Wisconsin–Madison Writing Center · [Creating a Reverse Outline](https://writing.wisc.edu/handbook/processandstructure/reverseoutlines/) · 写作中心指南，网页未标日期　·　材料 `A2FDAC24`　·　核对日期 2026-12-12
+
+## 结构
+
+**从正文抽取提纲，再把修改带回正文。** 段落与提纲条目按原顺序对应。用提纲检查全篇，再据此决定哪些段落应移动、合并、拆开或重写。
+
+## 做法
+
+1. **保留现有顺序。** 打开已有草稿，另建文档，逐段摘出主题句。没有现成主题句时，自己用一句话写下这段实际说了什么。（How to Create a Reverse Outline）
+2. **区分主题和作用。** 需要更仔细时，再写一句它对文章做了什么，例如提出问题、说明比较或提供证据。为条目编号，便于定位回原文。（Construct the outline、Number your list）
+3. **先在提纲上检查。** 找出和主旨无关、放错位置、重复或塞入多个主题的段落。通过调整次序、合并或拆分重新试读，再回正文落实。（Use Your Reverse Outline to Answer Questions、Revising Your Paper）
+
+## 用于任务 P
+
+**先留下**　一份“段号｜本段讲什么｜为哪个问题服务”的清单。先请作者判断最难解释作用的段落，再决定改法。
+
+**迁移与限制**　适合已有连续文字的作者。用于实验稿时保留图表与引用编号，移动段落后检查交叉引用。只有原始图表时无法直接开展这项检查。</textarea><template id="card-L1"><div class="meta"><span>L1　·　信息位置</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">按读者预期改写句段</h2><p class="lead">已有一段结果或讨论，读者却反复读才明白重点。</p><h2>结构</h2>
+<p><strong>句内重点和句间衔接。</strong> 句首交代正在谈什么，主语和动词建立动作，语法收束的位置承接重点。下一句用熟悉的信息把读者接回来。几个位置可以一起检查。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>先找主干。</strong> 标出主语和主要动作。两者之间若挤进很长的解释，尝试把插入部分移开，看看动作是否更清楚。（Reader Expectations for the Structure of Prose）</li>
+<li><strong>确定强调位置。</strong> 找出作者希望读者记住的新信息，观察它是否落在分句或句子的收束处。将次要条件移开后，对照两版实际突出的意思。（The Stress Position）</li>
+<li><strong>恢复上下句的联系。</strong> 检查句首能否接住上一句的已知信息。如果必须凭空补一个关系才能接上，回头检查论证缺口。（The Topic Position、文末修订反思）</li>
+</ul>
+<h2>用于任务 P　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一组原段、改写段和一条“读者应记住什么”。由作者确认改写未改变条件、效应方向或不确定性。</p>
+<p><strong>迁移与限制</strong>　原文讨论英语科学写作。中文可借用衔接与重点检查，按实际语序试读。它能修复表达，不能决定整篇该保留哪组实验。</p>
+<div class="src"><p><strong>来源</strong>　George D. Gopen、Judith A. Swan（1990） · <a rel="noopener noreferrer" target="_blank" href="https://www.cs.tufts.edu/comp/105-2016s/readings/sci.html">The Science of Scientific Writing</a> · American Scientist 78，同文教学存档　·　材料 <code>F2624942</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-L1"># P · 从用户实验到可交导师的论文初稿
+
+&gt; 我做完了一项用户实验，分析和图表都有了，但主线还没想清楚。一周后要把完整的实证论文初稿交给导师。
+
+**任务性质**　项目拟定的共同情景。研究问题、实验条件、样本、图表和统计结果均未提供原件。下列输入描述用于选择方法，不代表已经审阅真实实验。
+
+**可用材料**　实验方法记录、已有分析和图表、相关文献笔记。默认作者能查阅并标注这些材料。是否还有访谈逐字稿、分析代码或可多次反馈的合作者，需要单独确认。
+
+**交付标准**　七天内交一份可从头读到尾的实证论文初稿。读者能定位研究问题、方法、结果、解释与局限，能从主要结论回查图表或材料。对未证实的推断、矛盾结果和缺失记录，应当显式标明。
+
+---
+
+方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。
+
+# L1 · 按读者预期改写句段
+
+&gt; 已有一段结果或讨论，读者却反复读才明白重点。
+
+**来源**　George D. Gopen、Judith A. Swan（1990） · [The Science of Scientific Writing](https://www.cs.tufts.edu/comp/105-2016s/readings/sci.html) · American Scientist 78，同文教学存档　·　材料 `F2624942`　·　核对日期 2026-12-12
+
+## 结构
+
+**句内重点和句间衔接。** 句首交代正在谈什么，主语和动词建立动作，语法收束的位置承接重点。下一句用熟悉的信息把读者接回来。几个位置可以一起检查。
+
+## 做法
+
+- **先找主干。** 标出主语和主要动作。两者之间若挤进很长的解释，尝试把插入部分移开，看看动作是否更清楚。（Reader Expectations for the Structure of Prose）
+- **确定强调位置。** 找出作者希望读者记住的新信息，观察它是否落在分句或句子的收束处。将次要条件移开后，对照两版实际突出的意思。（The Stress Position）
+- **恢复上下句的联系。** 检查句首能否接住上一句的已知信息。如果必须凭空补一个关系才能接上，回头检查论证缺口。（The Topic Position、文末修订反思）
+
+## 用于任务 P
+
+**先留下**　一组原段、改写段和一条“读者应记住什么”。由作者确认改写未改变条件、效应方向或不确定性。
+
+**迁移与限制**　原文讨论英语科学写作。中文可借用衔接与重点检查，按实际语序试读。它能修复表达，不能决定整篇该保留哪组实验。</textarea>
+<script>
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-key]')],keys=buttons.map(b=>b.dataset.key);
+let primary=keys.includes(location.hash.slice(1))?location.hash.slice(1):'P2',secondary=primary==='P7'?'P4':'P7',dual=false,timer;
+const show=(id,key)=>$(id).replaceChildren($('card-'+key).content.cloneNode(true));
+function draw(){
+ if(primary===secondary)secondary=primary==='P2'?'P7':'P2';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===primary)));
+ const active=buttons.find(b=>b.dataset.key===primary);
+ $('menu').scrollLeft=active.offsetLeft-$('menu').offsetLeft;
+ $('main').classList.toggle('wide',dual);
+ $('compare').setAttribute('aria-pressed',String(dual));$('compare').textContent=dual?'结束比较':'并排比较';
+ $('second').hidden=$('other').hidden=$('copySecond').hidden=!dual;
+ $('second').value=secondary;
+ for(const op of $('second').options)op.disabled=op.value===primary;
+ $('copy').textContent='复制任务与 '+primary;
+ $('copySecond').textContent='复制任务与 '+secondary;
+ show('one',primary);if(dual)show('two',secondary);
+}
+function raw(key){$('out').value=$('text-'+key).value;$('raw').showModal();$('out').select()}
+async function copy(key){
+ try{await navigator.clipboard.writeText($('text-'+key).value);$('notice').textContent='已复制任务与 '+key+' 的 Markdown';$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,1800)}
+ catch{raw(key)}
+}
+buttons.forEach(b=>b.onclick=()=>{if(secondary===b.dataset.key)secondary=primary;primary=b.dataset.key;draw()});
+$('second').onchange=()=>{secondary=$('second').value;draw()};
+$('compare').onclick=()=>{dual=!dual;draw()};$('copy').onclick=()=>copy(primary);$('copySecond').onclick=()=>copy(secondary);
+$('md').onclick=()=>raw(primary);$('done').onclick=()=>$('raw').close();draw()
+</script></body></html>

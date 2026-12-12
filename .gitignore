@@ -1,0 +1,16 @@
+# Local-only drafts and duplicate exports
+/docs/visiontree-agent-brief.md
+/docs/visiontree-pitch-source.md
+/*.zip
+!/vision-experience-0.2.zip
+
+# Local tools and secrets
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.zip binary
+*.csv text eol=crlf
+handoff/dataset.json linguist-generated=true
+**/dataset/*.html linguist-generated=true
+paper-writing/calibration/评分复核.html linguist-generated=true
+paper-writing/论文写作经验评审.html linguist-generated=true

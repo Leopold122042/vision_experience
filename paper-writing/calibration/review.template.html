@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>论文写作 · 评分复核</title>
+<style>
+:root{--ink:#16332f;--sub:#506963;--bg:#f5f6f1;--edge:#d9e1dc;--accent:#08604f;--pale:#e8f4ee;--amber:#86500b;--warm:#fff4df;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.68}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}main{max-width:1170px;padding:26px 30px 80px;margin:auto}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #c6d4cc;border-radius:7px;padding:7px 13px;max-width:100%}button,select,summary{cursor:pointer}button{line-height:1.45}button:hover{background:var(--pale);border-color:#65a18c}button[aria-pressed=true],button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d49527;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button.text{border:0;text-decoration:underline;background:transparent;color:var(--sub);text-underline-offset:3px}small,.mini{font-size:13px;color:var(--sub)}
+.row,.bar,.wrap,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:space-between}.tools{gap:7px}.tools button{font-size:13px;padding:7px 11px}.eyebrow{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.07em}h1{font-size:29px;letter-spacing:.01em;line-height:1.4;margin:6px 0}h2{font-size:23px;line-height:1.4;margin:6px 0}h3{font-size:16px;margin:12px 0 7px}.task{margin:10px 0 14px;max-width:980px}.tip{background:var(--warm);padding:11px 14px;color:#714506;border-radius:6px;font-size:14px;margin-top:12px}.card,.box,.tile{background:#fff;border-radius:12px;border:1px solid var(--edge)}
+.rules{padding:9px 16px}.rules summary{color:var(--accent);font-weight:600}.rules p{margin:10px 0}.scroll{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;font-size:14px}th,td{padding:10px 9px;border-bottom:1px solid var(--edge);vertical-align:top}th{background:#f2f6f3;color:var(--sub);white-space:nowrap;font-weight:600}td:first-child{font-weight:600}td a{overflow-wrap:anywhere}
+nav{display:flex;gap:22px;border-bottom:1px solid #cad8ce;margin:13px 0 19px;overflow:auto}nav button,nav button[aria-pressed=true]{border:none;border-radius:0;white-space:nowrap;padding:10px 2px 11px;background:transparent;color:var(--sub);border-bottom:3px solid transparent}nav button[aria-pressed=true]{font-weight:700;color:var(--accent);border-bottom-color:var(--accent)}
+.layout{display:grid;grid-template-columns:249px minmax(0,1fr);gap:23px;align-items:start}.rail{display:grid;gap:9px}.rail .mini{padding:0 2px 4px}.tile{display:grid;grid-template-columns:24px 1fr;gap:9px;text-align:left;width:100%;padding:13px 12px;border-radius:9px;font-weight:600}.tile[aria-pressed=true]{background:#e4f1e9;color:var(--ink);box-shadow:inset 3px 0 var(--accent)}.num{color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums;font-weight:650}.tile span small{display:block;font-weight:400;margin-top:3px}.card{padding:23px 27px;min-width:0}.summary{font-size:16px;margin:14px 0 10px;line-height:1.85}.links{font-size:14px;display:flex;gap:14px;flex-wrap:wrap;margin-top:9px}.divider{border-top:1px solid var(--edge);margin-top:18px;padding-top:6px}.badge{display:inline-block;padding:3px 10px;font-size:13px;line-height:1.65;font-weight:600;background:var(--pale);color:var(--accent);border-radius:5px}.badge.pending{background:var(--warm);color:var(--amber)}.mark{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#edf5ef;padding:13px 15px;margin:18px 0 9px;border-radius:8px}.big{font-size:25px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}.scoreline{display:grid;grid-template-columns:116px minmax(0,1fr) 89px;gap:10px;align-items:start;border-bottom:1px solid var(--edge);padding:11px 0;font-size:14px}.scoreline .pts{font-weight:700;color:var(--accent);margin-right:5px;font-size:16px}.scoreline select{font-size:13px;padding:4px 6px;width:100%}textarea{display:block;width:100%;min-height:70px;resize:vertical;margin:5px 0 11px}footer{margin-top:24px;color:var(--sub);font-size:13px}.box{padding:20px 22px}.box>p{margin:8px 0}.data{min-width:875px}.data td{padding-top:14px;padding-bottom:14px}.data td:nth-child(1){width:31%}.data td:nth-child(2){width:15%}.data td:nth-child(3){width:15%}.data td:nth-child(4){width:39%}.data td small{display:block;margin-top:5px;font-weight:400}.data strong{font-variant-numeric:tabular-nums}#filter{flex:1 1 230px;min-width:170px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stats>div{padding:12px 16px;background:#f0f5ef;border-radius:9px}.stats strong{display:block;font-size:25px}#saved{display:inline-block;font-size:12px;color:var(--sub)}#override{font-size:14px;color:var(--accent);min-height:1.5em}.sticky{position:sticky;top:0}.no{margin:12px 0}.rules table{min-width:660px}.rules td:first-child{white-space:nowrap}
+@media(max-width:800px){main{padding:18px 15px 70px}h1{font-size:24px}h2{font-size:20px}.layout{grid-template-columns:1fr;gap:13px}.card,.box{padding:15px}.rail{display:flex;overflow:auto;gap:6px}.rail .mini{display:none}.tile{min-width:174px;max-width:210px;font-size:14px;padding:9px 10px;gap:3px}.tile small{font-size:12px}nav{gap:12px;margin-bottom:13px;font-size:13px;flex-wrap:wrap}nav button{min-width:0;padding-inline:0}.stats{gap:5px}.stats>div{padding:9px;font-size:13px}.scoreline{grid-template-columns:1fr 89px;gap:7px}.scoreline .why{grid-column:1/-1;grid-row:2}.tools{gap:5px}.tools button{padding:6px 7px}.rules{font-size:14px}.row{gap:7px}.row button{padding:7px 10px}.bar{gap:7px}.big{font-size:22px}.mark{gap:7px}.summary{font-size:15px}}
+</style>
+</head>
+<body><main>
+<header class="bar"><div><div class="eyebrow">论文写作　/　经验材料初评　·　P-0.1</div><h1>这套评分标准选得准吗？</h1></div>
+<div class="tools"><span id="saved" role="status"></span><button id="export">导出我的复核</button><button id="import">导入</button><input hidden id="file" type="file" accept=".json,application/json"></div></header>
+<p class="task" id="task"></p>
+<details class="rules card"><summary>看评分标准　<span class="mini">5 项各 0–2 分 · 缺证据单列</span></summary><div id="rubric"></div></details>
+<nav id="nav" aria-label="复核范围"></nav>
+<section id="panel"></section>
+<footer>复核意见仅保存在当前浏览器，换设备前请导出。原评审页的人工判断不变。　<a href="./全部评分.csv" download>全部评分 CSV</a>　<a href="./评分标准与经典复核.md">文字版</a>　<a href="../论文写作经验评审.html">原评审页</a></footer>
+</main>
+<script type="application/json" id="records">__DATA__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),data=JSON.parse(el('records').textContent),pool=data.rows,
+map=new Map(pool.map(r=>[r.id,r])),order=data.order,keys=data.labels,rule=data.rules;
+const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const e=escapeHTML,link=(url,txt)=>'<a href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+e(txt)+'</a>';
+const btn=(t,action,x,active=false,cls='')=>'<button class="'+cls+'" data-a="'+action+'" data-v="'+e(x)+'" aria-pressed="'+active+'">'+e(t)+'</button>';
+const options=(a,cur)=>a.map((x,i)=>'<option value="'+i+'" '+(cur===i?'selected':'')+'>'+e(x)+'</option>').join('');
+const tabs=['先看 3 份','经典 7 份','对照 5 份','全部 346 条','我的裁决'],lists=[order.slice(0,3),order.slice(0,7),order.slice(7)];
+let tab=0,current=order[0],q='',f=0,c=0,sort=0;
+const storageKey='vision.experience.paper.calibration.P-0.1';
+let state={version:data.version,answers:{},threshold:7,gates:true,decision:'',comment:''};
+const get=id=>state.answers[id]||{}, edit=id=>state.answers[id]??=( {scores:{}} );
+const valid=x=>x&&x.version===data.version&&x.answers&&typeof x.answers==='object'&&[6,7,8].includes(x.threshold)&&typeof x.gates==='boolean'&&Object.entries(x.answers).every(([id,a])=>order.includes(id)&&a&&typeof a==='object'&&(!a.vote||keys.includes(a.vote))&&a.scores&&Object.entries(a.scores).every(([i,p])=>/^[0-4]$/.test(i)&&['0','1','2','?'].includes(p)));
+try{const prev=JSON.parse(localStorage.getItem(storageKey));if(valid(prev))state=prev}catch{}
+function progress(){el('saved').textContent='已判 '+order.filter(id=>get(id).vote).length+' / 12 份'}
+function save(){progress();try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{el('saved').textContent='本地存储不可用，请导出'}}
+function pick(d,t=7,g=true){
+ if(d.includes(null))return keys[3];
+ const s=d.reduce((a,b)=>a+b,0);
+ if(s>=t&&(!g||(d[0]===2&&d[1]===2&&d[2]>0&&d[3]>0)))return keys[0];
+ return s>=4&&d[0]>0?keys[1]:keys[2]
+}
+function pickedScores(id){const a=get(id);return map.get(id).scores.map((p,i)=>a.scores?.[i]===undefined?p:a.scores[i]==='?'?null:Number(a.scores[i]))}
+function number(r){return r.level==='A'?r.total+' / 10':'已见 '+r.known+' 分'}
+function fullMeta(r){return e([r.channel,r.platform,r.date||'年份待核',r.id].join(' · '))}
+function entry(r){
+ const from=r.level==='C'?'查看入口':r.scope.includes('PDF')?'核对 PDF':r.level==='A'?'核对原文':'核对可见内容';
+ return link(r.source,from)+(r.supplement?link(r.supplement,r.id==='87C77A1F'?'书中选段':'下篇'):'')+(r.source!==r.url?link(r.url,'原始记录'):'')
+}
+const badge=(t,warm=false)=>'<span class="badge '+(warm?'pending':'')+'">'+e(t)+'</span>';
+el('task').textContent=data.task;
+el('rubric').innerHTML='<p>按当前任务评用途。作者、热度和语言均不加分。只看所核对的部分，0 代表没有观察到该特征，问号代表证据不足。</p><div class="scroll"><table><tr><th>维度</th><th>0 分</th><th>1 分</th><th>2 分</th></tr>'+rule.map(r=>'<tr>'+r.map(x=>'<td>'+e(x)+'</td>').join('')+'</tr>').join('')+'</table></div><p>A 级按原文选段评分。整稿候选须达到 7 分，前两项均为 2，论证和检查至少各 1 分。其余达到 4 分且适配非零的作局部参考。B 级只有部分内容，C 级多为题名，两者只记已见分数，等补齐再比。</p><p>经典候选从 58 条同口径记录中独立选出，条件为发表年不晚于 2017 年且原池 OpenAlex 被引至少 100 次。这会偏向英文材料。社交媒体和播客共 62 条，目前均待补原文，不能据此断定这些渠道质量差。计数取自 2026 年 12 月 12 日的材料池。</p>';
+function render(){
+ el('nav').innerHTML=tabs.map((t,i)=>btn(t,'tab',i,tab===i)).join('');
+ if(tab<3)cases();else if(tab===3)allRows();else summary()
+}
+function cases(){
+ const ids=lists[tab],i=ids.indexOf(current),r=map.get(current),x=r.review_case,a=get(current),seen=!!a.shown;
+ const rail=ids.map((id,j)=>'<button data-a="case" data-v="'+id+'" aria-pressed="'+(id===current)+'" class="tile"><span class="num">'+(get(id).vote?'✓':String(j+1).padStart(2,'0'))+'</span><span>'+e(map.get(id).review_case.who)+'<small>'+e(map.get(id).review_case.focus)+'</small></span></button>').join('');
+ const info=['先独立判断用途，再对照分数。看完这三份即可去“我的裁决”。','前三份与快速复核相同。引用数在展开后显示。','两份中文经验、开源笔记、工作簿与一篇百篇论文回顾。'][tab];
+ const panel='<div class="bar"><span class="eyebrow">'+(i+1)+' / '+ids.length+'　'+e(r.panel)+'　·　'+e(x.focus)+'</span>'+badge(r.level+' · '+r.scope,r.level!=='A')+'</div><h2>'+e(x.who)+'</h2><p>'+e(r.title)+'</p><p class="mini">'+fullMeta(r)+'</p><p class="summary">'+e(x.summary)+'</p><p class="mini">定位　'+e(x.find)+'</p><div class="links">'+entry(r)+'</div>';
+ const vote='<div class="divider"><h3>你会把它用于什么？</h3><div class="row">'+keys.map(t=>btn(t,'vote',t,a.vote===t)).join('')+'</div><div class="bar" style="margin-top:10px"><small>'+(a.vote?(a.blind?'首次选择在展开前记录。':'首次选择在展开后记录。'):'可以先读原文，也可以直接展开初评。')+'</small>'+btn(seen?'收起评分':'直接看评分与理由','show','',false,'text')+'</div></div>';
+ const notes='<div id="explain">'+(seen&&a.shown!==false?explain(r,x,a):'')+'</div><label for="note"><h3>你的复核意见 <small>选填</small></h3></label><textarea id="note" placeholder="例如，适配只给 1 分太严，原因是……">'+e(a.note)+'</textarea><div class="bar">'+(i>0?btn('上一份','case',ids[i-1]):'<small>选择与备注自动保存在本机</small>')+(i+1<ids.length?btn('下一份 →','case',ids[i+1],false,'primary'):btn('去裁决标准 →','tab',4,false,'primary'))+'</div>';
+ el('panel').innerHTML='<div class="layout"><aside class="rail"><p class="mini">'+info+'</p>'+rail+'</aside><article class="card">'+panel+vote+notes+'</article></div>';
+ const chosen=document.querySelector('.tile[aria-pressed=true]');if(chosen)chosen.parentElement.scrollLeft=chosen.offsetLeft-chosen.parentElement.offsetLeft;
+ if(el('override'))override()
+}
+function explain(r,x,a){
+ const comparison=a.vote?(a.vote===r.decision?'用途一致':'用途有分歧'):'';
+ const metric=r.metric?r.metric+' '+r.count:'未记录传播数';
+ const rows=rule.map(([name],i)=>'<div class="scoreline"><div><b class="pts">'+(r.scores[i]??'?')+'</b> '+name+'</div><div class="why">'+e(x.dims[i])+'</div><select aria-label="重判'+name+'" data-score="'+i+'">'+['','0','1','2','?'].map(s=>'<option value="'+s+'" '+(a.scores?.[i]===s?'selected':'')+'>'+(s===''?'未改分':s==='?'?'待核':s+' 分')+'</option>').join('')+'</select></div>').join('');
+ return '<div class="mark"><span>初评</span><span class="big">'+number(r)+'</span><b>'+r.decision+'</b>'+e(comparison)+'<small>'+e(metric)+' · 不计分</small></div>'+rows+'<div class="tip"><b>'+e(x.question)+'</b><br>'+e(x.verdict)+'</div><div id="override" role="status"></div>'
+}
+function override(){
+ const d=pickedScores(current),r=map.get(current);
+ el('override').textContent=Object.keys(get(current).scores||{}).length?'按你的改分和原门槛　'+(d.includes(null)||r.level!=='A'?'待补原文':d.reduce((a,b)=>a+b,0)+' 分 · '+pick(d)):''
+}
+const filters=['全部材料','整稿候选','局部参考','暂不采用','待补原文','只看总分会新增的 16 条','A · 核过原文选段','B · 部分内容','C · 题名或索引','仅经典与对照'];
+const channels=['全部渠道',...new Set(pool.map(r=>r.channel))];
+function allRows(){
+ el('panel').innerHTML='<div class="box"><h2>逐条初评</h2><p>共 158 条有正式分，另 188 条待补证，含全部 62 条社交媒体和播客。分项依次为适配、执行、论证、检查、示例。问号是未知项。点击标题核对材料。</p><div class="row"><input type="search" id="filter" aria-label="检索" placeholder="标题、作者、来源、理由或原 ID" value="'+e(q)+'"><select id="which" aria-label="筛选">'+options(filters,f)+'</select><select id="channel" aria-label="渠道">'+options(channels,c)+'</select><select id="sort" aria-label="排序">'+options(['原池顺序','正式分从高到低'],sort)+'</select></div><div id="list"></div></div>';filterRows()
+}
+function filterRows(){
+ const rows=pool.filter(r=>(!c||r.channel===channels[c])&&(!q||[r.title,r.author,r.id,r.platform,r.reason,r.locator].join(' ').toLowerCase().includes(q.toLowerCase()))&&(!f||(f<=4?r.decision===filters[f]:f===5?r.excluded:f===9?r.panel:r.level==='ABC'[f-6])));
+ if(sort)rows.sort((a,b)=>(b.total??-1)-(a.total??-1));
+ el('list').innerHTML='<p class="mini no" role="status">共 '+rows.length+' 条　·　'+rows.filter(r=>r.level==='A').length+' 条有正式分</p><div class="scroll"><table class="data"><thead><tr><th>材料 / 核对入口</th><th>用途</th><th>初评 / 分项</th><th>原文定位与理由</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+link(r.source,r.title)+'<small>'+e(r.author)+' · '+e(r.platform)+' · '+r.id+'</small>'+(r.supplement?link(r.supplement,'补充材料'):'')+(r.panel?btn('看复核卡','card',r.id,false,'text'):'')+'</td><td>'+badge(r.decision,r.level!=='A')+'<small>'+r.level+' · '+e(r.scope)+'</small></td><td><strong>'+number(r)+'</strong><small>'+r.scores.map(p=>p??'?').join(' / ')+'</small></td><td><b>'+e(r.locator)+'</b><br>'+e(r.reason)+'</td></tr>').join('')+'</tbody></table></div>'
+}
+function summary(){
+ const done=order.filter(id=>get(id).vote),blind=done.filter(id=>get(id).blind),same=blind.filter(id=>get(id).initial===map.get(id).decision);
+ const agreed=done.filter(id=>get(id).vote===map.get(id).decision);
+ const choices=['认可，先按此版试用','需要修改','证据不足，暂缓判断'];
+ const votes=done.map(id=>{const a=get(id),r=map.get(id);return '<tr><td>'+btn(r.review_case.who,'card',id,false,'text')+'</td><td>'+e(r.decision)+'</td><td>'+e(a.vote)+'</td><td>'+e(Object.keys(a.scores).map(i=>rule[i][0]+' '+a.scores[i]).join('，')||'—')+'</td></tr>'}).join('');
+ el('panel').innerHTML='<div class="box"><h2>你与初评的判断</h2><div class="stats"><div>已判用途<strong>'+done.length+' / 12</strong></div><div>当前一致<strong>'+agreed.length+' / '+done.length+'</strong></div><div>先判后看一致<strong>'+same.length+' / '+blind.length+'</strong></div></div><p class="mini">最后一项仅比较本站首次展开卡片前的选择。若你已从文字版等处看过分数，就不算独立判断。样本有意挑选，不能据此证明可靠性。</p>'+(done.length?'<div class="scroll"><table><tr><th>回看材料</th><th>初评</th><th>你选择的用途</th><th>你改动的分项</th></tr>'+votes+'</table></div>':'<p>'+btn('从前三份开始','tab',0)+'</p>')+'<h3>试调规则</h3><div class="row"><label>最低分　<select id="min">'+[6,7,8].map(t=>'<option '+(state.threshold===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label><input type="checkbox" id="gates" '+(state.gates?'checked':'')+'> 保留分项门槛</label></div><div id="change"></div><p class="mini">只模拟改变规则，固定 158 条原始分项。不会改写初评或你的意见。</p><div class="divider"><h3>你对这版标准的裁决</h3><div class="row">'+choices.map(t=>btn(t,'decide',t,state.decision===t)).join('')+'</div><h3><label for="comment">希望保留或改动的地方</label></h3><textarea id="comment" placeholder="例如，保留整稿门槛，示例满分必须覆盖两个章节。">'+e(state.comment)+'</textarea><button class="primary" data-a="export">导出复核意见 JSON</button></div></div>';
+ sensitivity()
+}
+function sensitivity(){
+ const res=pool.filter(r=>r.level==='A'&&pick(r.scores,state.threshold,state.gates)===keys[0]);
+ const added=res.filter(r=>r.decision!==keys[0]),drop=pool.filter(r=>r.decision===keys[0]&&!res.includes(r)),diff=added.concat(drop);
+ el('change').innerHTML='<div class="mark">整稿候选 <b class="big">'+res.length+'</b> 条　比原规则新增 '+added.length+' 条，移出 '+drop.length+' 条</div>'+(diff.length?'<details><summary>查看变动材料</summary>'+diff.map(x=>'<div class="mini">'+(added.includes(x)?'新增':'移出')+'　'+x.total+' 分　'+link(x.source,x.title)+'</div>').join('')+'</details>':'')
+}
+function download(){
+ const payload={...state,exported:new Date().toISOString(),records:order.filter(id=>state.answers[id]).map(id=>({id,title:map.get(id).title,model:map.get(id).decision,modelScores:map.get(id).scores,revisedScores:pickedScores(id),...get(id)}))};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='论文写作-复核意见-P01.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function showCase(id){current=id;render();el('nav').scrollIntoView({block:'start'})}
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-a]');if(!t)return;
+ const x=t.dataset.v;
+ switch(t.dataset.a){
+ case 'tab':tab=Number(x);if(tab<3&&!lists[tab].includes(current))current=lists[tab][0];render();el('nav').scrollIntoView({block:'start'});break;
+ case 'case':showCase(x);break;
+ case 'card':tab=map.get(x).classic?1:2;showCase(x);break;
+ case 'vote':{const a=edit(current);if(!a.initial){a.blind=!a.ever;a.initial=x}a.vote=x;a.ever=a.shown=true;save();cases();break}
+ case 'show':{const a=edit(current);a.shown=!a.shown;a.ever=true;save();cases();break}
+ case 'decide':state.decision=x;save();summary();break;
+ case 'export':download();break
+ }
+});
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='note'){edit(current).note=t.value;save()}
+ if(t.id==='comment'){state.comment=t.value;save()}
+ if(t.id==='filter'){q=t.value;filterRows()}
+});
+document.addEventListener('change',ev=>{
+ const t=ev.target,id=t.id;
+ if(t.hasAttribute('data-score')){const s=edit(current).scores;if(t.value==='')delete s[t.dataset.score];else s[t.dataset.score]=t.value;save();override()}
+ if(['channel','which','sort'].includes(id)){c=+el('channel').value;f=+el('which').value;sort=+el('sort').value;filterRows()}
+ if(id==='min'||id==='gates'){state.threshold=+el('min').value;state.gates=el('gates').checked;save();sensitivity()}
+});
+el('export').onclick=download;
+el('import').onclick=()=>el('file').click();
+el('file').onchange=async ev=>{
+ const input=ev.target,file=input.files[0];if(!file)return;
+ try{const x=JSON.parse(await file.text());if(!valid(x))throw Error();
+ if((Object.keys(state.answers).length||state.comment||state.decision)&&!confirm('导入会替换本页已有复核意见。是否继续？'))return;
+ state={version:x.version,answers:x.answers,decision:x.decision||'',comment:x.comment||'',gates:x.gates,threshold:x.threshold};save();render()}catch{alert('未能读取文件，请使用本页导出的 P-0.1 复核意见 JSON。')}finally{input.value=''}
+};
+progress();render()
+</script>
+</body></html>

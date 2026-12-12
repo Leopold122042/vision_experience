@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>论文写作 · 11 套整稿方法</title>
+<style>
+:root{--ink:#17332e;--muted:#526b65;--green:#0d614f;--line:#d6e2da;--pale:#e6f2eb;--cream:#f6f7f2}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font:16px/1.8 "Segoe UI","Microsoft Yahei",system-ui,sans-serif;margin:0}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:.02em;line-height:1.4}p{margin:.62em 0}
+main{max-width:1140px;margin:auto;padding:30px 30px 65px}main.wide{max-width:1560px}
+button,select,textarea{font:inherit;color:inherit;border:1px solid #bdcec3;border-radius:7px;background:white;font-size:14px;padding:7px 13px;line-height:1.6;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{border-color:var(--green);background:var(--pale)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c28823;outline-offset:3px}
+button.filled,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}a{color:var(--green);text-underline-offset:4px}
+.tb,.tools,.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tb,.meta{justify-content:space-between}
+small,.small{font-size:13px;color:var(--muted);font-weight:400}.sup{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.07em;margin-bottom:3px}
+header{margin-bottom:15px}header p{margin:5px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 18px;font-size:14px;margin:13px 0 20px}summary{font-size:15px;font-weight:600}
+blockquote{margin:14px 0;border-left:3px solid #81bc9f;padding-left:15px}
+#workspace{display:grid;grid-template-columns:186px minmax(0,1fr);gap:22px;align-items:start}
+nav h3{font-size:13px;font-weight:500;color:var(--muted);margin:15px 0 5px;padding:0 10px}nav h3:first-child{margin-top:0}
+nav button{display:flex;align-items:center;width:100%;gap:6px;background:transparent;border-color:transparent;padding:7px 12px;margin:2px 0;font-size:15px;text-align:left}
+nav button b{display:inline-block;font-size:13px;min-width:33px;font-variant-numeric:tabular-nums;color:#497168}
+nav button[aria-pressed=true] b{color:white}
+#panes{display:grid;align-items:start;gap:16px;grid-template-columns:minmax(0,1fr)}.wide #panes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pane{background:#fff;border-radius:13px;box-shadow:0 2px 5px #193c2310;border:1px solid var(--line);min-width:0}
+article{padding:24px 32px 19px;font-size:16px;overflow-wrap:anywhere}.wide article{padding:21px 23px;font-size:15px}
+.meta{font-size:13px;color:var(--green);font-weight:650}.meta span:last-child{color:var(--muted);font-weight:400}
+article h2{font-size:18px;line-height:1.45;margin:20px 0 6px}
+article .name{font-size:25px;margin:7px 0}article .lead{margin:6px 0 19px;color:var(--muted)}
+article .lead+h2{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}
+article p{margin:6px 0 10px}ol,ul{padding-left:1.38em;margin:6px 0}li{padding-left:5px;margin:10px 0}li::marker{font-weight:650;color:var(--green)}
+article strong{font-weight:650;color:#114e42}
+article h2 small{background:var(--pale);font-size:12px;border-radius:5px;padding:3px 7px;color:var(--green);vertical-align:middle}
+.src{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:13px;color:var(--muted)}.src code{font-size:12px}
+section .tools{margin-bottom:12px}.right{margin-left:auto}select{max-width:200px}
+footer{margin:22px auto 5px;font-size:13px;color:var(--muted)}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:var(--ink);padding:10px 16px;border-radius:8px;font-size:14px;z-index:4;box-shadow:0 3px 19px #1234}
+dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(--ink)}dialog::backdrop{background:#122b26aa}dialog textarea{width:100%;margin-top:15px;height:54vh}
+[hidden]{display:none!important}
+@media(max-width:1050px){.wide #panes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:770px){
+ main{padding:19px 13px 40px}h1{font-size:24px}#workspace{grid-template-columns:minmax(0,1fr);gap:13px}
+ nav{display:flex;gap:6px;overflow:auto}nav h3{display:none}nav button{width:auto;border-color:var(--line);white-space:nowrap;gap:5px;font-size:14px}nav button b{min-width:0}
+ article,.wide article{font-size:15px;padding:16px}.name,article .name{font-size:21px}.tools{gap:6px}button,select{font-size:13px;padding:6px 8px}
+ details{margin:10px 0 15px;padding:9px 13px}summary{font-size:14px}summary small{display:block;padding-left:17px}.right{margin-left:0}#second{max-width:150px}
+}
+@media print{body{background:white}nav,.tools,details,.tb .small,footer{display:none}#workspace,.wide #panes{display:block}main,article{padding:0}.pane{box-shadow:none;border:none;break-after:page}li,h2{break-inside:avoid}}
+</style>
+</head>
+<body><main id="main">
+<header class="tb"><div><div class="sup">任务 P　 /　论文写作　 ·　 P-0.2</div><h1>从实验材料到论文初稿</h1></div><div class="small">11 套整稿方法　·　2 项局部补充　·　每份只用一个来源</div></header>
+<details><summary>一周内交导师初稿，已有图表，主线还没理清　 <small>查看共同任务与选择建议</small></summary>@@TASK@@</details>
+<div id="workspace">
+<nav id="menu" aria-label="按写作难点选择">@@MENU@@</nav>
+<section>
+<div class="tools">
+<button id="compare" aria-pressed="false">并排比较</button>
+<select id="second" aria-label="比较对象" hidden>@@OPTIONS@@</select>
+<button id="copy" class="filled right">复制任务与方法</button><button id="copySecond" hidden>复制对照方法</button>
+<button id="md">看 Markdown</button>
+</div>
+<div id="panes"><div class="pane"><article id="one"></article></div><div class="pane" id="other" hidden><article id="two"></article></div></div>
+<footer>结构与做法来自各自原文。中文简称、应用建议和分数由项目整理，尚未用真实稿件验证。主分满分 10，局部工具主分上限 5，另计加分。跨学科只说明使用条件。</footer>
+</section></div>
+</main>
+<dialog id="raw"><div class="tb"><b>任务与当前方法</b><button id="done">关闭</button></div><textarea aria-label="Markdown 文本" readonly id="out"></textarea></dialog>
+<div id="notice" role="status" hidden></div>
+@@CARDS@@
+<script>
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-key]')],keys=buttons.map(b=>b.dataset.key);
+let primary=keys.includes(location.hash.slice(1))?location.hash.slice(1):'P2',secondary=primary==='P7'?'P4':'P7',dual=false,timer;
+const show=(id,key)=>$(id).replaceChildren($('card-'+key).content.cloneNode(true));
+function draw(){
+ if(primary===secondary)secondary=primary==='P2'?'P7':'P2';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===primary)));
+ const active=buttons.find(b=>b.dataset.key===primary);
+ $('menu').scrollLeft=active.offsetLeft-$('menu').offsetLeft;
+ $('main').classList.toggle('wide',dual);
+ $('compare').setAttribute('aria-pressed',String(dual));$('compare').textContent=dual?'结束比较':'并排比较';
+ $('second').hidden=$('other').hidden=$('copySecond').hidden=!dual;
+ $('second').value=secondary;
+ for(const op of $('second').options)op.disabled=op.value===primary;
+ $('copy').textContent='复制任务与 '+primary;
+ $('copySecond').textContent='复制任务与 '+secondary;
+ show('one',primary);if(dual)show('two',secondary);
+}
+function raw(key){$('out').value=$('text-'+key).value;$('raw').showModal();$('out').select()}
+async function copy(key){
+ try{await navigator.clipboard.writeText($('text-'+key).value);$('notice').textContent='已复制任务与 '+key+' 的 Markdown';$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,1800)}
+ catch{raw(key)}
+}
+buttons.forEach(b=>b.onclick=()=>{if(secondary===b.dataset.key)secondary=primary;primary=b.dataset.key;draw()});
+$('second').onchange=()=>{secondary=$('second').value;draw()};
+$('compare').onclick=()=>{dual=!dual;draw()};$('copy').onclick=()=>copy(primary);$('copySecond').onclick=()=>copy(secondary);
+$('md').onclick=()=>raw(primary);$('done').onclick=()=>$('raw').close();draw()
+</script></body></html>

@@ -1,0 +1,2 @@
+# Only for regenerating offline HTML. Integration and packaging use the standard library.
+markdown-it-py==4.0.0

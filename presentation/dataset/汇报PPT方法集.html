@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>汇报 PPT · 11 套完整方法</title>
+<style>
+:root{--ink:#17332e;--muted:#526b65;--green:#0d614f;--line:#d6e2da;--pale:#e6f2eb;--cream:#f6f7f2}
+*{box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font:16px/1.8 "Segoe UI","Microsoft Yahei",system-ui,sans-serif;margin:0}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:.02em;line-height:1.4}p{margin:.62em 0}
+main{max-width:1190px;margin:auto;padding:30px 30px 65px}main.wide{max-width:1560px}
+button,select,textarea{font:inherit;color:inherit;border:1px solid #bdcec3;border-radius:7px;background:white;font-size:14px;padding:7px 13px;line-height:1.6;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{border-color:var(--green);background:var(--pale)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c28823;outline-offset:3px}
+button.filled,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}a{color:var(--green);text-underline-offset:4px}
+.tb,.tools,.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tb,.meta{justify-content:space-between}
+small,.small{font-size:13px;color:var(--muted);font-weight:400}.sup{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.07em;margin-bottom:3px}
+header{margin-bottom:15px}header p{margin:5px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 18px;font-size:14px;margin:13px 0 20px}summary{font-size:15px;font-weight:600}
+blockquote{margin:14px 0;border-left:3px solid #81bc9f;padding-left:15px}
+#workspace{display:grid;grid-template-columns:202px minmax(0,1fr);gap:22px;align-items:start}
+nav h3{font-size:13px;font-weight:500;color:var(--muted);margin:15px 0 5px;padding:0 10px}nav h3:first-child{margin-top:0}
+nav button{display:flex;align-items:center;width:100%;gap:6px;background:transparent;border-color:transparent;padding:7px 12px;margin:2px 0;font-size:15px;text-align:left}
+nav button b{display:inline-block;font-size:13px;min-width:33px;font-variant-numeric:tabular-nums;color:#497168}
+nav button[aria-pressed=true] b{color:white}
+#panes{display:grid;align-items:start;gap:16px;grid-template-columns:minmax(0,1fr)}.wide #panes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pane{background:#fff;border-radius:13px;box-shadow:0 2px 5px #193c2310;border:1px solid var(--line);min-width:0}
+article{padding:22px 32px 19px;font-size:16px;overflow-wrap:anywhere}.wide article{padding:21px 23px;font-size:15px}
+.meta{font-size:13px;color:var(--green);font-weight:650}.meta span:last-child{color:var(--muted);font-weight:400}
+article h2{font-size:18px;line-height:1.45;margin:20px 0 6px}
+article .name{font-size:25px;margin:7px 0}article .lead{margin:6px 0 19px;color:var(--muted)}
+article .lead+h2{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}
+article p{margin:6px 0 10px}ol,ul{padding-left:1.38em;margin:6px 0}li{padding-left:5px;margin:10px 0}li::marker{font-weight:650;color:var(--green)}
+article strong{font-weight:650;color:#114e42}
+article h2 small{background:var(--pale);font-size:12px;border-radius:5px;padding:3px 7px;color:var(--green);vertical-align:middle}
+.src{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:13px;color:var(--muted)}.src code{font-size:12px}
+section .tools{margin-bottom:12px}.right{margin-left:auto}select{max-width:200px}
+footer{margin:22px auto 5px;font-size:13px;color:var(--muted)}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;background:var(--ink);padding:10px 16px;border-radius:8px;font-size:14px;z-index:4;box-shadow:0 3px 19px #1234}
+dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(--ink)}dialog::backdrop{background:#122b26aa}dialog textarea{width:100%;margin-top:15px;height:54vh}
+[hidden]{display:none!important}
+@media(max-width:1050px){.wide #panes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:770px){
+ main{padding:19px 13px 40px}h1{font-size:24px}#workspace{grid-template-columns:minmax(0,1fr);gap:13px}
+ nav{display:flex;gap:6px;overflow:auto}nav h3{display:none}nav button{width:auto;border-color:var(--line);white-space:nowrap;gap:5px;font-size:14px}nav button b{min-width:0}
+ article,.wide article{font-size:15px;padding:16px}.name,article .name{font-size:21px}.tools{gap:6px}button,select{font-size:13px;padding:6px 8px}
+ details{margin:10px 0 15px;padding:9px 13px}summary{font-size:14px}.right{margin-left:0}#second{max-width:150px}
+}
+@media print{body{background:white}nav,.tools,details,.tb .small,footer{display:none}#workspace,.wide #panes{display:block}main,article{padding:0}.pane{box-shadow:none;border:none;break-after:page}li,h2{break-inside:avoid}}
+article .grade{background:#f5f8f6;padding:9px 14px;margin:14px 0;border:1px solid var(--line);border-radius:7px;font-size:14px}
+article .grade summary{font-size:14px;color:var(--green)}
+article .grade small{display:block;margin-top:6px}
+nav button span{line-height:1.5}
+select option:disabled{color:#70867f}
+@media(max-width:770px){nav button{flex:none}nav{scrollbar-width:thin}nav button[data-local]{border-style:dashed}}
+</style>
+</head>
+<body><main id="main">
+<header class="tb"><div><div class="sup">任务 S　 /　汇报 PPT　 ·　 S-0.2</div><h1>八分钟讲清两套原型先试哪套</h1></div><div class="small">11 套完整方法　·　3 项局部补充　·　每份只用一个来源</div></header>
+<details><summary>两套原型的测试与访谈已备，八分钟内请团队决定试点　 <small>查看共同任务与选择建议</small></summary><blockquote>
+<p>我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。</p>
+</blockquote>
+<p><strong>任务性质</strong>　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。</p>
+<p><strong>可用材料</strong>　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。</p>
+<p><strong>交付标准</strong>　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。</p>
+<p><strong>当前选择</strong>　人工已确认，若行为指标和访谈偏好指向不同方向，测试条件还未核清，先用 S2 逐句核证，确认可比后再组织试点建议。材料刚汇总、听众和目标还不清楚时建议先看 S1。已有建议却讲不完时建议看 S6。后两项为整理建议。</p>
+<p><strong>使用边界</strong>　首轮只选一套完整方法。人工已确认 S7 按交付物归为局部补充，适合在已有比较内容后组织讨论。尚未对真实数据试讲，不能承诺八分钟内一定形成决定。</p>
+</details>
+<div id="workspace">
+<nav id="menu" aria-label="按当前难点选择方法"><h3>先比较这三份</h3><button data-key="S1"><b>S1</b><span>材料太多，主旨未定</span></button><button data-key="S2"><b>S2</b><span>图表能支持结论吗</span></button><button data-key="S6"><b>S6</b><span>八分钟讲不完</span></button><h3>更多完整方法</h3><button data-key="S4"><b>S4</b><span>有判断，缺决策请求</span></button><button data-key="S12"><b>S12</b><span>担心建议被当成个人偏好</span></button><button data-key="S3"><b>S3</b><span>产品与研发背景不同</span></button><button data-key="S5"><b>S5</b><span>会后还要转发</span></button><button data-key="S9"><b>S9</b><span>访谈和指标各讲各的</span></button><button data-key="S10"><b>S10</b><span>不知道该做报告还是提案</span></button><button data-key="S11"><b>S11</b><span>评审会随时追问细节</span></button><button data-key="S8"><b>S8</b><span>排练总超时</span></button><h3>局部补充</h3><button data-key="S7" data-local><b>S7</b><span>研发担心实现代价</span></button><button data-key="SL1" data-local><b>SL1</b><span>准备接受质疑</span></button><button data-key="SL2" data-local><b>SL2</b><span>演示时容易卡住</span></button></nav>
+<section>
+<div class="tools">
+<button id="compare" aria-pressed="false">并排比较</button>
+<select id="second" aria-label="比较对象" hidden><option value="S1">S1 · 材料太多，主旨未定</option><option value="S2">S2 · 图表能支持结论吗</option><option value="S6">S6 · 八分钟讲不完</option><option value="S4">S4 · 有判断，缺决策请求</option><option value="S12">S12 · 担心建议被当成个人偏好</option><option value="S3">S3 · 产品与研发背景不同</option><option value="S5">S5 · 会后还要转发</option><option value="S9">S9 · 访谈和指标各讲各的</option><option value="S10">S10 · 不知道该做报告还是提案</option><option value="S11">S11 · 评审会随时追问细节</option><option value="S8">S8 · 排练总超时</option><option value="S7">S7 · 研发担心实现代价</option><option value="SL1">SL1 · 准备接受质疑</option><option value="SL2">SL2 · 演示时容易卡住</option></select>
+<button id="copy" class="filled right">复制任务与方法</button><button id="copySecond" hidden>复制对照方法</button>
+<button id="md">看 Markdown</button>
+</div>
+<div id="panes"><div class="pane"><article id="one"></article></div><div class="pane" id="other" hidden><article id="two"></article></div></div>
+<footer>结构与做法来自各自原文。中文简称、应用建议和分数由项目整理，尚未用真实材料实测。主分满分 10，局部工具主分上限 5，另计加分。跨领域只说明使用条件。</footer>
+</section></div>
+</main>
+<dialog id="raw"><div class="tb"><b>任务与当前方法</b><button id="done">关闭</button></div><textarea aria-label="Markdown 文本" readonly id="out"></textarea></dialog>
+<div id="notice" role="status" hidden></div>
+<template id="card-S1"><div class="meta"><span>S1　·　完整方法　·　筹划、制作与试讲三组问题</span><span>主分 9 / 10</span></div><h2 class="name">用 AI 反问听众、内容和讲法</h2><p class="lead">测试表格和访谈摘录堆了一屏，既想让 AI 帮忙，又担心它替自己把结论定了。</p><h2>结构</h2>
+<p><strong>筹划、制作与试讲三组问题。</strong> 原页把提示分为筹划、制作、交付三组。每组都给 AI 一份现有材料和一个具体的检查任务，讲者根据反馈修改，再带进下一组。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>交代听众和决定。</strong> 列出谁在听、他们关心什么、听完希望他们做什么，让 AI 指出遗漏的利害关系、阻力和含糊请求。（Use AI to plan，Context、Big Idea）</li>
+<li><strong>审查叙事顺序。</strong> 给出已有顺序，检查它是否沿着听众需要回答的问题展开，找出跳跃和可以后移的段落。（Use AI to plan，故事与顺序）</li>
+<li><strong>拿图页找问题。</strong> 提供图表或页面，检查读者先看到什么，标题能否传达重点，哪些视觉元素可以简化。（Use AI to create）</li>
+<li><strong>缩时并准备追问。</strong> 用讲者备注检查是否只是在念屏幕，缩短内容后补足衔接，再把最难回答的问题练一遍。（Use AI to deliver）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　两行“产品关心［用户影响］，研发关心［实施风险］”，再写一句共同请求，并标出还没有证据支持的词。</p>
+<p><strong>迁移与限制</strong>　只给获准使用且已脱敏的材料。把 AI 的每个建议回查到测试记录或访谈位置，缺失的成本和工期留给团队确认。提示库本身不提供 A、B 的选择结果。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>提示模板覆盖开题、图表、讲述与反馈，要求提供上下文。没有同一项目的完整成稿。</p></details><div class="src"><p><strong>来源</strong>　storytelling with data · 工作坊提示库 · <a rel="noopener noreferrer" target="_blank" href="https://www.storytellingwithdata.com/enhancewithaiprompts">Enhance with AI: prompt library</a>　·　材料 <code>ED6F02E1</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S1"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S1 · 用 AI 反问听众、内容和讲法
+
+&gt; 测试表格和访谈摘录堆了一屏，既想让 AI 帮忙，又担心它替自己把结论定了。
+
+**来源**　storytelling with data · 工作坊提示库 · [Enhance with AI: prompt library](https://www.storytellingwithdata.com/enhancewithaiprompts)　·　材料 `ED6F02E1`　·　核对日期 2026-12-12
+
+## 结构
+
+**筹划、制作与试讲三组问题。** 原页把提示分为筹划、制作、交付三组。每组都给 AI 一份现有材料和一个具体的检查任务，讲者根据反馈修改，再带进下一组。
+
+## 做法
+
+- **交代听众和决定。** 列出谁在听、他们关心什么、听完希望他们做什么，让 AI 指出遗漏的利害关系、阻力和含糊请求。（Use AI to plan，Context、Big Idea）
+- **审查叙事顺序。** 给出已有顺序，检查它是否沿着听众需要回答的问题展开，找出跳跃和可以后移的段落。（Use AI to plan，故事与顺序）
+- **拿图页找问题。** 提供图表或页面，检查读者先看到什么，标题能否传达重点，哪些视觉元素可以简化。（Use AI to create）
+- **缩时并准备追问。** 用讲者备注检查是否只是在念屏幕，缩短内容后补足衔接，再把最难回答的问题练一遍。（Use AI to deliver）
+
+## 用于任务 S
+
+**先留下**　两行“产品关心［用户影响］，研发关心［实施风险］”，再写一句共同请求，并标出还没有证据支持的词。
+
+**迁移与限制**　只给获准使用且已脱敏的材料。把 AI 的每个建议回查到测试记录或访谈位置，缺失的成本和工期留给团队确认。提示库本身不提供 A、B 的选择结果。</textarea><template id="card-S2"><div class="meta"><span>S2　·　完整方法　·　主张与证据对应关系</span><span>主分 7 / 10</span></div><h2 class="name">先连成一串判断句，再逐页配证据</h2><p class="lead">“测试结果”“用户反馈”这些标题都对，却说不清它们为何指向同一个建议。</p><h2>结构</h2>
+<p><strong>主张与证据对应关系。</strong> 完整判断句按顺序构成整场汇报。每页标题表达其中一句，视觉证据支撑这句话，次要细节放备注。讲者负责把证据与判断之间的关系讲出来。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>找出只有主题的页。</strong> 检查页面告诉听众的是一个话题，还是讲者希望他们理解的具体信息。先把要传递的信息说成一句完整的话。（Step 1–2）</li>
+<li><strong>合上幻灯片软件排句子。</strong> 先列主要判断，再把这些句子连起来读。顺序应当能讲出连贯的故事，缺少连接的地方要重新组织。（Step 3）</li>
+<li><strong>把句子变成页标题。</strong> 为每句挑能直接支持它的图、表或其他视觉材料。把不需要观众同时阅读的说明放到讲者备注。（Step 3）</li>
+<li><strong>对着证据讲。</strong> 事先规划并练习，看着图用自己的话解释，再用教程的自测环节核对掌握情况。（Step 4–5）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　写一行“在［测试任务和条件］下，［观察到的差异］｜［表格行或图号］｜不能据此推出［更宽的结论］”。让同伴指出图中哪部分支持标题。</p>
+<p><strong>迁移与限制</strong>　比较前核对分母、任务和参与者条件。行为表现与访谈偏好分开表述，无法比较时把标题改成各自观察。原教程关注科研表达，结尾请求试点是项目加上的要求。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 0</small><p>完整覆盖串讲、配图和练习，有自测要求。仅按教程页文字，外链视频和模板示例未计入。</p></details><div class="src"><p><strong>来源</strong>　Craft of Scientific Communication · Michael Alley 主编 · <a rel="noopener noreferrer" target="_blank" href="https://www.craftscicom.org/ae_tutorial.html">Tutorial: Creating an Assertion-Evidence Presentation</a>　·　材料 <code>BFDE2D8E</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S2"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S2 · 先连成一串判断句，再逐页配证据
+
+&gt; “测试结果”“用户反馈”这些标题都对，却说不清它们为何指向同一个建议。
+
+**来源**　Craft of Scientific Communication · Michael Alley 主编 · [Tutorial: Creating an Assertion-Evidence Presentation](https://www.craftscicom.org/ae_tutorial.html)　·　材料 `BFDE2D8E`　·　核对日期 2026-12-12
+
+## 结构
+
+**主张与证据对应关系。** 完整判断句按顺序构成整场汇报。每页标题表达其中一句，视觉证据支撑这句话，次要细节放备注。讲者负责把证据与判断之间的关系讲出来。
+
+## 做法
+
+- **找出只有主题的页。** 检查页面告诉听众的是一个话题，还是讲者希望他们理解的具体信息。先把要传递的信息说成一句完整的话。（Step 1–2）
+- **合上幻灯片软件排句子。** 先列主要判断，再把这些句子连起来读。顺序应当能讲出连贯的故事，缺少连接的地方要重新组织。（Step 3）
+- **把句子变成页标题。** 为每句挑能直接支持它的图、表或其他视觉材料。把不需要观众同时阅读的说明放到讲者备注。（Step 3）
+- **对着证据讲。** 事先规划并练习，看着图用自己的话解释，再用教程的自测环节核对掌握情况。（Step 4–5）
+
+## 用于任务 S
+
+**先留下**　写一行“在［测试任务和条件］下，［观察到的差异］｜［表格行或图号］｜不能据此推出［更宽的结论］”。让同伴指出图中哪部分支持标题。
+
+**迁移与限制**　比较前核对分母、任务和参与者条件。行为表现与访谈偏好分开表述，无法比较时把标题改成各自观察。原教程关注科研表达，结尾请求试点是项目加上的要求。</textarea><template id="card-S6"><div class="meta"><span>S6　·　完整方法　·　限时分段与复述回改</span><span>主分 10 / 10</span></div><h2 class="name">按决定倒排时间，用复述检验首尾</h2><p class="lead">素材足够，也有一个暂定建议。试讲时总是开头太长，最后没时间说请大家决定什么。</p><h2>结构</h2>
+<p><strong>限时分段与复述回改。</strong> 先用一句话回答决策问题，再选支撑它的发现。用时间表限制展开程度，计时和同伴复述决定是否回改首尾。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>先写答案。</strong> 写下学到了什么、建议采取什么行动，明确它服务于哪项决定和日期。原例挑三项最影响决定的发现，各配一件核过的证据。（第 1–2 节）</li>
+<li><strong>按原版十分钟排练。</strong> 第 0–1 分钟给答案，1–2 分钟交代研究，2–7 分钟讲发现，7–9 分钟讲建议，9–10 分钟重申请求。原例另留问答时间。（第 3 节）</li>
+<li><strong>让建议有人接。</strong> 为每项建议标出谁能负责，尽量事前沟通。其余发现进附录，原话回到记录中核对。（第 2、4 节）</li>
+<li><strong>让别人复述。</strong> 先独自计时，再请同事说回听到的答案和需要采取的行动。复述不出就改首尾，超时继续删减，会后留下结论和依据。（第 5–7 节）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　本项目八分钟试排，开场 45 秒、研究边界 45 秒、关键证据 240 秒、建议与风险 90 秒、决策请求 60 秒。合计 480 秒，试讲争取留出机动时间。</p>
+<p><strong>迁移与限制</strong>　假设八分钟只计主讲。若含问答先扣出答疑时间。证据不足时不要为凑满三项硬找支持材料，请求可以改成补测或有停止条件的小范围试点。该文借用了 GOV.UK 的发现页思路。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>原文有十分钟分配、示例和明确的返工条件。发现页引用 GOV.UK，与 S5 有依赖。</p></details><div class="src"><p><strong>来源</strong>　Marcus Andrey · UX Research · <a rel="noopener noreferrer" target="_blank" href="https://marcusandrey.com/study/research/present-findings-in-ten-minutes.html">Present findings in ten minutes</a>　·　材料 <code>33D76F66</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S6"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S6 · 按决定倒排时间，用复述检验首尾
+
+&gt; 素材足够，也有一个暂定建议。试讲时总是开头太长，最后没时间说请大家决定什么。
+
+**来源**　Marcus Andrey · UX Research · [Present findings in ten minutes](https://marcusandrey.com/study/research/present-findings-in-ten-minutes.html)　·　材料 `33D76F66`　·　核对日期 2026-12-12
+
+## 结构
+
+**限时分段与复述回改。** 先用一句话回答决策问题，再选支撑它的发现。用时间表限制展开程度，计时和同伴复述决定是否回改首尾。
+
+## 做法
+
+- **先写答案。** 写下学到了什么、建议采取什么行动，明确它服务于哪项决定和日期。原例挑三项最影响决定的发现，各配一件核过的证据。（第 1–2 节）
+- **按原版十分钟排练。** 第 0–1 分钟给答案，1–2 分钟交代研究，2–7 分钟讲发现，7–9 分钟讲建议，9–10 分钟重申请求。原例另留问答时间。（第 3 节）
+- **让建议有人接。** 为每项建议标出谁能负责，尽量事前沟通。其余发现进附录，原话回到记录中核对。（第 2、4 节）
+- **让别人复述。** 先独自计时，再请同事说回听到的答案和需要采取的行动。复述不出就改首尾，超时继续删减，会后留下结论和依据。（第 5–7 节）
+
+## 用于任务 S
+
+**先留下**　本项目八分钟试排，开场 45 秒、研究边界 45 秒、关键证据 240 秒、建议与风险 90 秒、决策请求 60 秒。合计 480 秒，试讲争取留出机动时间。
+
+**迁移与限制**　假设八分钟只计主讲。若含问答先扣出答疑时间。证据不足时不要为凑满三项硬找支持材料，请求可以改成补测或有停止条件的小范围试点。该文借用了 GOV.UK 的发现页思路。</textarea><template id="card-S4"><div class="meta"><span>S4　·　完整方法　·　发现、证据、影响与行动</span><span>主分 9 / 10</span></div><h2 class="name">先说发现对决定有什么影响</h2><p class="lead">研究讲完了，团队觉得有意思，却不知道现在要批准什么。</p><h2>结构</h2>
+<p><strong>发现、证据、影响与行动。</strong> 每个重要发现都写成一个四段单元。按对决策的影响排序，关键含义先出现，方法细节留在随时可查的附录。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>先给听众一个理由。</strong> 用一两句说出最重要的发现及它为何值得现在处理，删去冗长的研究过程开场。（Start with the so-what）</li>
+<li><strong>选能承受追问的材料。</strong> 挑两三项最能支撑发现的观察、数据或代表性原话。把招募、样本和更多例子留给追问。（A simple structure、Use evidence selectively）</li>
+<li><strong>把影响写成动作。</strong> 说明与听众正在跟踪的结果有什么联系，把宽泛的改进愿望改成指向具体环节的建议。多个发现按影响排序。（Connect findings to metrics、A simple structure）</li>
+<li><strong>准备反对意见。</strong> 为可信程度、适用范围和行动成本等问题准备依据，会后用简短书面摘要重申关键判断和后续动作。（Anticipate questions、Follow up）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　四句“观察到［事实］。依据在［位置］。它影响［试点目标］。请［决策人］确认［试点范围或补测条件］”。若第三句尚属推测，显式标记。</p>
+<p><strong>迁移与限制</strong>　原文面向管理层。本任务把影响换成用户能否完成关键操作、研发能否承担改动等实际关注点。没有收入、成本数据时不估金额。可能改变选项的风险必须在主讲中说明。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>有具体发现、示例数字和行动措辞对照，要求准备追问。对如何返工着墨较少。</p></details><div class="src"><p><strong>来源</strong>　Dovetail Editorial Team · <a rel="noopener noreferrer" target="_blank" href="https://dovetail.com/research/presenting-user-research-insights-to-c-suite-executives/">How to present user research insights to C-suite executives</a>　·　材料 <code>1E09E80B</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S4"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S4 · 先说发现对决定有什么影响
+
+&gt; 研究讲完了，团队觉得有意思，却不知道现在要批准什么。
+
+**来源**　Dovetail Editorial Team · [How to present user research insights to C-suite executives](https://dovetail.com/research/presenting-user-research-insights-to-c-suite-executives/)　·　材料 `1E09E80B`　·　核对日期 2026-12-12
+
+## 结构
+
+**发现、证据、影响与行动。** 每个重要发现都写成一个四段单元。按对决策的影响排序，关键含义先出现，方法细节留在随时可查的附录。
+
+## 做法
+
+- **先给听众一个理由。** 用一两句说出最重要的发现及它为何值得现在处理，删去冗长的研究过程开场。（Start with the so-what）
+- **选能承受追问的材料。** 挑两三项最能支撑发现的观察、数据或代表性原话。把招募、样本和更多例子留给追问。（A simple structure、Use evidence selectively）
+- **把影响写成动作。** 说明与听众正在跟踪的结果有什么联系，把宽泛的改进愿望改成指向具体环节的建议。多个发现按影响排序。（Connect findings to metrics、A simple structure）
+- **准备反对意见。** 为可信程度、适用范围和行动成本等问题准备依据，会后用简短书面摘要重申关键判断和后续动作。（Anticipate questions、Follow up）
+
+## 用于任务 S
+
+**先留下**　四句“观察到［事实］。依据在［位置］。它影响［试点目标］。请［决策人］确认［试点范围或补测条件］”。若第三句尚属推测，显式标记。
+
+**迁移与限制**　原文面向管理层。本任务把影响换成用户能否完成关键操作、研发能否承担改动等实际关注点。没有收入、成本数据时不估金额。可能改变选项的风险必须在主讲中说明。</textarea><template id="card-S12"><div class="meta"><span>S12　·　完整方法　·　问题、后果与方案对照</span><span>主分 9 / 10</span></div><h2 class="name">从用户障碍推到可批准的改动</h2><p class="lead">同事接受测试中出现过问题，却认为改不改、先改哪套都只是设计偏好。</p><h2>结构</h2>
+<p><strong>问题、后果与方案对照。</strong> 把每项研究发现转成需要决定的问题，呈现依据、后果和具体改法。提前说明方法来回应异议，最后把批准的范围和后续安排说清。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>为发现找依据。</strong> 从真实观察中抽出用户遇到的障碍，明确如何得到发现。需要用外部研究作参照时，区分它与本次直接观察。（Build your findings、Anticipate stakeholder objections）</li>
+<li><strong>把问题放到决定旁边。</strong> 每页同时交代问题、可能给业务造成的后果及对应改动。说明维持现状的代价，给听众判断优先级的依据。（Translate findings、Structure the presentation）</li>
+<li><strong>预备三类反问。</strong> 为依据不足、特定用户有差异、存在更高优先级等意见准备材料。把重要的方法条件放到建议之前讲明白。（Anticipate stakeholder objections）</li>
+<li><strong>收束到批准事项。</strong> 总结建议、优先级、投入和时间，分清希望对方批准资源、许可还是预算，把下一步留给团队跟进。（After the presentation）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　列“在［任务］遇到［障碍］｜不处理的后果｜A 如何应对｜B 如何应对｜尚缺什么依据”，用一行试排一页。</p>
+<p><strong>迁移与限制</strong>　用户受阻不等于已经造成确定的营收损失。两套方案用相同标准，连同受影响和未受影响的情况一起交代。若关键数据不足，明确什么条件满足后才可决定。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>从研究材料组织到建议及会后确认，提供同一发现不同表达的对照。修改主要依靠预判异议。</p></details><div class="src"><p><strong>来源</strong>　Baymard Institute · UX 研究团队经验 · <a rel="noopener noreferrer" target="_blank" href="https://baymard.com/blog/present-ux-research-findings-stakeholder-buy-in">How to Present UX Research Findings to Get Buy-In From Stakeholders</a>　·　材料 <code>B3C13075</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S12"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S12 · 从用户障碍推到可批准的改动
+
+&gt; 同事接受测试中出现过问题，却认为改不改、先改哪套都只是设计偏好。
+
+**来源**　Baymard Institute · UX 研究团队经验 · [How to Present UX Research Findings to Get Buy-In From Stakeholders](https://baymard.com/blog/present-ux-research-findings-stakeholder-buy-in)　·　材料 `B3C13075`　·　核对日期 2026-12-12
+
+## 结构
+
+**问题、后果与方案对照。** 把每项研究发现转成需要决定的问题，呈现依据、后果和具体改法。提前说明方法来回应异议，最后把批准的范围和后续安排说清。
+
+## 做法
+
+- **为发现找依据。** 从真实观察中抽出用户遇到的障碍，明确如何得到发现。需要用外部研究作参照时，区分它与本次直接观察。（Build your findings、Anticipate stakeholder objections）
+- **把问题放到决定旁边。** 每页同时交代问题、可能给业务造成的后果及对应改动。说明维持现状的代价，给听众判断优先级的依据。（Translate findings、Structure the presentation）
+- **预备三类反问。** 为依据不足、特定用户有差异、存在更高优先级等意见准备材料。把重要的方法条件放到建议之前讲明白。（Anticipate stakeholder objections）
+- **收束到批准事项。** 总结建议、优先级、投入和时间，分清希望对方批准资源、许可还是预算，把下一步留给团队跟进。（After the presentation）
+
+## 用于任务 S
+
+**先留下**　列“在［任务］遇到［障碍］｜不处理的后果｜A 如何应对｜B 如何应对｜尚缺什么依据”，用一行试排一页。
+
+**迁移与限制**　用户受阻不等于已经造成确定的营收损失。两套方案用相同标准，连同受影响和未受影响的情况一起交代。若关键数据不足，明确什么条件满足后才可决定。</textarea><template id="card-S3"><div class="meta"><span>S3　·　完整方法　·　动机、图示与结论回扣</span><span>主分 9 / 10</span></div><h2 class="name">从共同问题引入，再教听众读图</h2><p class="lead">产品同事关心体验，研发同事追问测试条件。一上来放图，总有人还没弄清在比什么。</p><h2>结构</h2>
+<p><strong>动机、图示与结论回扣。</strong> 从听众已有知识出发，把研究问题放进共同动机中。每张图经历读懂表示方式、看到结果、理解意义三个层次，再回到开场目标。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>定义听完要带走什么。</strong> 区分演讲目的、听众已知和需要补充的背景。先建立听众也关心的大问题，再引入自己要检验的判断。（Identify Your Purpose、Analyze Your Audience）</li>
+<li><strong>给数据一个入口。</strong> 先说明图里每个方向、标记或颜色代表什么，再指出要比较的位置和观察到的差异。（Introduce your data）</li>
+<li><strong>每页只留一个判断。</strong> 对照教程中的标题改写例，让标题独立说明发现。删掉对此无帮助的文字和视觉细节，复杂信息逐步呈现。（Each slide should convey a single point 等）</li>
+<li><strong>准备讲解和问答。</strong> 将发现连回动机。提前调好投影，确保重点可见。为可能的技术追问备好说明页，听清并复述问题后再答。（Criteria for Success、Prepare for the talking part）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一个双方都在意的问题，配一页“先说指标怎么算 → 指出 A、B 在哪里 → 说这对试点意味着什么”。请一名没参加测试的同事复述。</p>
+<p><strong>迁移与限制</strong>　共同背景最多解释到能读懂关键证据。若两方已熟悉指标，把时间留给取舍、风险和希望他们当场确认的事项，防止讲成一堂技术课。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>有标题强弱对照和逐层引入数据的示范。提供成功标准与现场检查，未细述如何据听众反馈返工。</p></details><div class="src"><p><strong>来源</strong>　Christopher Foy · MIT EECS Communication Lab · <a rel="noopener noreferrer" target="_blank" href="https://mitcommlab.mit.edu/eecs/commkit/slideshow/">Slide Presentation</a>　·　材料 <code>C77FBF50</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S3"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S3 · 从共同问题引入，再教听众读图
+
+&gt; 产品同事关心体验，研发同事追问测试条件。一上来放图，总有人还没弄清在比什么。
+
+**来源**　Christopher Foy · MIT EECS Communication Lab · [Slide Presentation](https://mitcommlab.mit.edu/eecs/commkit/slideshow/)　·　材料 `C77FBF50`　·　核对日期 2026-12-12
+
+## 结构
+
+**动机、图示与结论回扣。** 从听众已有知识出发，把研究问题放进共同动机中。每张图经历读懂表示方式、看到结果、理解意义三个层次，再回到开场目标。
+
+## 做法
+
+- **定义听完要带走什么。** 区分演讲目的、听众已知和需要补充的背景。先建立听众也关心的大问题，再引入自己要检验的判断。（Identify Your Purpose、Analyze Your Audience）
+- **给数据一个入口。** 先说明图里每个方向、标记或颜色代表什么，再指出要比较的位置和观察到的差异。（Introduce your data）
+- **每页只留一个判断。** 对照教程中的标题改写例，让标题独立说明发现。删掉对此无帮助的文字和视觉细节，复杂信息逐步呈现。（Each slide should convey a single point 等）
+- **准备讲解和问答。** 将发现连回动机。提前调好投影，确保重点可见。为可能的技术追问备好说明页，听清并复述问题后再答。（Criteria for Success、Prepare for the talking part）
+
+## 用于任务 S
+
+**先留下**　一个双方都在意的问题，配一页“先说指标怎么算 → 指出 A、B 在哪里 → 说这对试点意味着什么”。请一名没参加测试的同事复述。
+
+**迁移与限制**　共同背景最多解释到能读懂关键证据。若两方已熟悉指标，把时间留给取舍、风险和希望他们当场确认的事项，防止讲成一堂技术课。</textarea><template id="card-S5"><div class="meta"><span>S5　·　完整方法　·　研究概况、发现页组与下一步</span><span>主分 7 / 10</span></div><h2 class="name">把研究发现做成可独立阅读的页面</h2><p class="lead">部分决策人可能缺席，希望收到幻灯片也能知道发生了什么，为什么值得改。</p><h2>结构</h2>
+<p><strong>研究概况、发现页组与下一步。</strong> 开头交代研究，中段重复使用发现页，尾部交代下一步。各轮材料积累为可回看的研究记录，页面本身也能传递关键信息。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>交代这轮研究。</strong> 原指南建议用一两页说明做过什么，随后用五到十页展示发现，适用时再用一两页讲后续安排。（Presenting your findings）</li>
+<li><strong>给每个发现一个完整单元。</strong> 用标题写学到了什么，用一两句交代事实，再用一两句说明重要性与后果，配相关照片、界面或参与者原话。（Structuring research slides）</li>
+<li><strong>补足必要上下文。</strong> 围绕用户是谁、当时做什么、遇到什么组织材料。需要时加入分析数据、可行设计、获准使用的短片等。（Structuring research slides）</li>
+<li><strong>便于持续回看。</strong> 尽早共享，让未到场的人能独立阅读，按研究轮次保留记录，方便后续团队了解先前发现。（Sharing、Presenting）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一页“发现标题｜测试对象与任务｜观察和后果｜去标识的证据｜对试点的含义”，让没听口讲的人读一遍。</p>
+<p><strong>迁移与限制</strong>　原文页数服务于研究分享。八分钟只口讲改变决定的发现，其余放备查处，最后明确要做的选择。页数和独立阅读测试均按本项目需要调整。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 0</small><p>交代整套结构及逐页证据要求，可用脱离讲解仍能读懂作为检查。链接外的案例不计分。</p></details><div class="src"><p><strong>来源</strong>　GOV.UK Service Manual · User research · <a rel="noopener noreferrer" target="_blank" href="https://www.gov.uk/service-manual/user-research/sharing-user-research-findings">Sharing user research findings</a>　·　材料 <code>954AEAE8</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S5"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S5 · 把研究发现做成可独立阅读的页面
+
+&gt; 部分决策人可能缺席，希望收到幻灯片也能知道发生了什么，为什么值得改。
+
+**来源**　GOV.UK Service Manual · User research · [Sharing user research findings](https://www.gov.uk/service-manual/user-research/sharing-user-research-findings)　·　材料 `954AEAE8`　·　核对日期 2026-12-12
+
+## 结构
+
+**研究概况、发现页组与下一步。** 开头交代研究，中段重复使用发现页，尾部交代下一步。各轮材料积累为可回看的研究记录，页面本身也能传递关键信息。
+
+## 做法
+
+- **交代这轮研究。** 原指南建议用一两页说明做过什么，随后用五到十页展示发现，适用时再用一两页讲后续安排。（Presenting your findings）
+- **给每个发现一个完整单元。** 用标题写学到了什么，用一两句交代事实，再用一两句说明重要性与后果，配相关照片、界面或参与者原话。（Structuring research slides）
+- **补足必要上下文。** 围绕用户是谁、当时做什么、遇到什么组织材料。需要时加入分析数据、可行设计、获准使用的短片等。（Structuring research slides）
+- **便于持续回看。** 尽早共享，让未到场的人能独立阅读，按研究轮次保留记录，方便后续团队了解先前发现。（Sharing、Presenting）
+
+## 用于任务 S
+
+**先留下**　一页“发现标题｜测试对象与任务｜观察和后果｜去标识的证据｜对试点的含义”，让没听口讲的人读一遍。
+
+**迁移与限制**　原文页数服务于研究分享。八分钟只口讲改变决定的发现，其余放备查处，最后明确要做的选择。页数和独立阅读测试均按本项目需要调整。</textarea><template id="card-S9"><div class="meta"><span>S9　·　完整方法　·　人物、障碍与数据关系</span><span>主分 9 / 10</span></div><h2 class="name">把数字放回用户经历，给不同听众讲清影响</h2><p class="lead">产品想讲访谈故事，研发只看表格。两边都在说用户，却没有在讨论同一个问题。</p><h2>结构</h2>
+<p><strong>人物、障碍与数据关系。</strong> 先找到数字所代表的人、目标与阻碍，由此提炼一个核心想法。叙述顺序和图上的标注都指向它，并针对听众调整解释角度。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>找出谁受到影响。</strong> 把数据放回真实处境，辨认想完成某件事的人和拦住他的障碍。用这个关系说明为什么值得关心。（技巧 1–2）</li>
+<li><strong>给全场一个观点。</strong> 写清核心判断及其分量，再决定讲述过程中何处呈现困难、何处出现变化和行动机会。（技巧 3–4）</li>
+<li><strong>让数字有参照。</strong> 为数字提供可理解的比较和背景，按听众职责说明影响，针对偏好分析的人保留必要依据。（技巧 5–6）</li>
+<li><strong>让图自己表达重点。</strong> 用标题说出要领，直接在关键点加说明，检验听众能否看出需要关注的差异。（技巧 7）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一行“哪类用户｜想做的事｜在哪里遇阻｜哪条访谈能说明｜测试表能支持到哪一步”。同一张图给产品解释用户影响，给研发指明发生问题的环节。</p>
+<p><strong>迁移与限制</strong>　个案可以说明情境，不能替代发生比例。访谈和测试来自不同群体时分别标明，不把两个受访者拼成一个人，也不把用户偏好推成效果差异。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 1　可对照示例 2</small><p>给出案例、主张和图表标注要求，强调听众理解。未给出完整的失败后迭代步骤。</p></details><div class="src"><p><strong>来源</strong>　Nancy Duarte · Duarte · <a rel="noopener noreferrer" target="_blank" href="https://www.duarte.com/blog/four-storytelling-techniques-to-bring-your-data-to-life/">Data storytelling techniques that turn numbers into decisions</a>　·　材料 <code>548A5040</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S9"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S9 · 把数字放回用户经历，给不同听众讲清影响
+
+&gt; 产品想讲访谈故事，研发只看表格。两边都在说用户，却没有在讨论同一个问题。
+
+**来源**　Nancy Duarte · Duarte · [Data storytelling techniques that turn numbers into decisions](https://www.duarte.com/blog/four-storytelling-techniques-to-bring-your-data-to-life/)　·　材料 `548A5040`　·　核对日期 2026-12-12
+
+## 结构
+
+**人物、障碍与数据关系。** 先找到数字所代表的人、目标与阻碍，由此提炼一个核心想法。叙述顺序和图上的标注都指向它，并针对听众调整解释角度。
+
+## 做法
+
+- **找出谁受到影响。** 把数据放回真实处境，辨认想完成某件事的人和拦住他的障碍。用这个关系说明为什么值得关心。（技巧 1–2）
+- **给全场一个观点。** 写清核心判断及其分量，再决定讲述过程中何处呈现困难、何处出现变化和行动机会。（技巧 3–4）
+- **让数字有参照。** 为数字提供可理解的比较和背景，按听众职责说明影响，针对偏好分析的人保留必要依据。（技巧 5–6）
+- **让图自己表达重点。** 用标题说出要领，直接在关键点加说明，检验听众能否看出需要关注的差异。（技巧 7）
+
+## 用于任务 S
+
+**先留下**　一行“哪类用户｜想做的事｜在哪里遇阻｜哪条访谈能说明｜测试表能支持到哪一步”。同一张图给产品解释用户影响，给研发指明发生问题的环节。
+
+**迁移与限制**　个案可以说明情境，不能替代发生比例。访谈和测试来自不同群体时分别标明，不把两个受访者拼成一个人，也不把用户偏好推成效果差异。</textarea><template id="card-S10"><div class="meta"><span>S10　·　完整方法　·　提案总览与分段反馈</span><span>主分 10 / 10</span></div><h2 class="name">先复述委托，再用一页策略串起提案</h2><p class="lead">拿到一句“做个汇报”，已经做了十几页数据，才发现对方想听一份可拍板的提案。</p><h2>结构</h2>
+<p><strong>提案总览与分段反馈。</strong> 先校准委托和读者，用阶段反馈控制方向。材料经过收集、发散和提纲整理，按分享、报告或提案的目标进入不同结构。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>复述要交付的东西。</strong> 确认对象、目标和截止时间。作者在约四分之一处检查大纲与材料，约三分之二处核对进度，给最后反馈留出时间。（请先冷静一下）</li>
+<li><strong>准备复用的版式。</strong> 从主视觉延伸出内容页，固定颜色和字体。收集素材、列出想法，再归并成大纲。（打开 PPT 开始制作）</li>
+<li><strong>分清报告和提案。</strong> 报告从数据页逐层汇总发现。提案先做能看出各部分关系的策略页，再按依赖顺序逐项说明为什么可行。（三类方案的实战模拟）</li>
+<li><strong>回查是否漏掉可能性。</strong> 用各部分依据核对结论。若从期望结论倒推材料，留意没有被选中的数据还可能指向什么。（报告类、提案类）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　把委托复述为“请产品和研发决定［先试什么］及［条件］”，画一页含选择依据、主要风险、待确认资源和预期决定的提案骨架。</p>
+<p><strong>迁移与限制</strong>　原例用同一主题模拟不同类型的演示。此处按有决策请求的提案处理，测试报告负责提供依据。制作进度比例不能当作八分钟的台上时间分配。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>有时间节点、母版、提纲和同主题三种任务演示，明确提示倒推证据的风险。</p></details><div class="src"><p><strong>来源</strong>　小鱼Quentin · 少数派 Matrix · <a rel="noopener noreferrer" target="_blank" href="https://sspai.com/post/60859">写给职场新人的 PPT 演示制作指南</a>　·　材料 <code>C8FDA073</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S10"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S10 · 先复述委托，再用一页策略串起提案
+
+&gt; 拿到一句“做个汇报”，已经做了十几页数据，才发现对方想听一份可拍板的提案。
+
+**来源**　小鱼Quentin · 少数派 Matrix · [写给职场新人的 PPT 演示制作指南](https://sspai.com/post/60859)　·　材料 `C8FDA073`　·　核对日期 2026-12-12
+
+## 结构
+
+**提案总览与分段反馈。** 先校准委托和读者，用阶段反馈控制方向。材料经过收集、发散和提纲整理，按分享、报告或提案的目标进入不同结构。
+
+## 做法
+
+- **复述要交付的东西。** 确认对象、目标和截止时间。作者在约四分之一处检查大纲与材料，约三分之二处核对进度，给最后反馈留出时间。（请先冷静一下）
+- **准备复用的版式。** 从主视觉延伸出内容页，固定颜色和字体。收集素材、列出想法，再归并成大纲。（打开 PPT 开始制作）
+- **分清报告和提案。** 报告从数据页逐层汇总发现。提案先做能看出各部分关系的策略页，再按依赖顺序逐项说明为什么可行。（三类方案的实战模拟）
+- **回查是否漏掉可能性。** 用各部分依据核对结论。若从期望结论倒推材料，留意没有被选中的数据还可能指向什么。（报告类、提案类）
+
+## 用于任务 S
+
+**先留下**　把委托复述为“请产品和研发决定［先试什么］及［条件］”，画一页含选择依据、主要风险、待确认资源和预期决定的提案骨架。
+
+**迁移与限制**　原例用同一主题模拟不同类型的演示。此处按有决策请求的提案处理，测试报告负责提供依据。制作进度比例不能当作八分钟的台上时间分配。</textarea><template id="card-S11"><div class="meta"><span>S11　·　完整方法　·　分层提案与备用路径</span><span>主分 10 / 10</span></div><h2 class="name">用一套事实准备短讲、详讲和备查页</h2><p class="lead">主讲只有八分钟，研发却可能追问样本、指标口径和具体实现，删掉细节又担心被问住。</p><h2>结构</h2>
+<p><strong>分层提案与备用路径。</strong> 顶层是要大家作出的判断，下面是理由和证据。把同一套内容装进不同深度的讲述路径，共用事实，现场按需要进入备查页。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>先搭决策骨架。</strong> 从建议出发，按支撑理由组织页面。保留事实和数字，依据听众改变解释重点和备查入口。（The Pyramid Principle、Audience analysis）</li>
+<li><strong>把主讲和备查分开。</strong> 原例短版十分钟用总判断、最有力的一张图和明确请求三页。更长版本展开风险、步骤与附录。（Layered decks）</li>
+<li><strong>用备注检查负担。</strong> 为核心页写约一分钟能讲清的判断、数字、限制和它如何影响决定。讲不完就拆页或下移细节。（Speaker notes）</li>
+<li><strong>请同事打断。</strong> 找人追问比较基准、影响和依据。练习从备查材料回答再回到请求，不能确认的问题明确留待跟进。（Q&amp;A、Worked examples）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　先写三页标题，再给每个可能的追问填一个备查页号。让同事任选一条挑战，现场找依据后回到“今天需要确认什么”。</p>
+<p><strong>迁移与限制</strong>　本场可沿用三页起稿，但风险或反例会改变选项时要进主讲，即使因此多一页。时间按八分钟重排，不沿用课程中的示例数字。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>同一案例示范不同听众的讲稿和追问，给出超时拆页与移动细节的方法。</p></details><div class="src"><p><strong>来源</strong>　theonline.mba · OMBA 101 · <a rel="noopener noreferrer" target="_blank" href="https://theonline.mba/curriculum/business-foundations/units/4/lessons/1">Presenting Recommendations to Decision Makers</a>　·　材料 <code>EE3BB3B7</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S11"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S11 · 用一套事实准备短讲、详讲和备查页
+
+&gt; 主讲只有八分钟，研发却可能追问样本、指标口径和具体实现，删掉细节又担心被问住。
+
+**来源**　theonline.mba · OMBA 101 · [Presenting Recommendations to Decision Makers](https://theonline.mba/curriculum/business-foundations/units/4/lessons/1)　·　材料 `EE3BB3B7`　·　核对日期 2026-12-12
+
+## 结构
+
+**分层提案与备用路径。** 顶层是要大家作出的判断，下面是理由和证据。把同一套内容装进不同深度的讲述路径，共用事实，现场按需要进入备查页。
+
+## 做法
+
+- **先搭决策骨架。** 从建议出发，按支撑理由组织页面。保留事实和数字，依据听众改变解释重点和备查入口。（The Pyramid Principle、Audience analysis）
+- **把主讲和备查分开。** 原例短版十分钟用总判断、最有力的一张图和明确请求三页。更长版本展开风险、步骤与附录。（Layered decks）
+- **用备注检查负担。** 为核心页写约一分钟能讲清的判断、数字、限制和它如何影响决定。讲不完就拆页或下移细节。（Speaker notes）
+- **请同事打断。** 找人追问比较基准、影响和依据。练习从备查材料回答再回到请求，不能确认的问题明确留待跟进。（Q&amp;A、Worked examples）
+
+## 用于任务 S
+
+**先留下**　先写三页标题，再给每个可能的追问填一个备查页号。让同事任选一条挑战，现场找依据后回到“今天需要确认什么”。
+
+**迁移与限制**　本场可沿用三页起稿，但风险或反例会改变选项时要进主讲，即使因此多一页。时间按八分钟重排，不沿用课程中的示例数字。</textarea><template id="card-S8"><div class="meta"><span>S8　·　完整方法　·　十条约束与计时回改</span><span>主分 9 / 10</span></div><h2 class="name">用短讲规则删页，并为收尾留时间</h2><p class="lead">一到最后就被迫加速，核心建议和风险只来得及一闪而过。</p><h2>结构</h2>
+<p><strong>十条约束与计时回改。</strong> 故事和核心信息决定留下哪些页。文字、图像和风格约束每一页，结尾要单独安排篇幅。计时练习检验所有取舍。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>先排出一条故事。</strong> 用清楚的叙事组织全场，每页只交代一个主要信息。去掉不帮助理解它的文字和视觉元素，保持主题一致。（规则 1–5）</li>
+<li><strong>让关键判断再次出现。</strong> 用不同画面重复关键意思，减少不必要的解释。若两页承担同样工作，检查各自多提供了什么。（规则 6–7）</li>
+<li><strong>为结尾留位置。</strong> 不要把整个结尾挤在最后一张。先完成叙事，再给出能供听众继续查阅的资源和联系路径。（规则 8–9）</li>
+<li><strong>按真实节奏多练。</strong> 站起来出声讲，按时间推进页面，找出话太多或留白太长的地方，调整每页解释量再练。（规则 10）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　给每页填“听完记住什么｜需要几秒｜删掉会影响哪个决定”。超时先删没有明确后果的内容，留足风险和决策请求。</p>
+<p><strong>迁移与限制</strong>　原文包含自动翻页的快速演讲场景。本次内部评审用计时器即可，不强制定速。重复主张时可分别用统计结果和用户过程说明，二者必须各有真实依据。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 2　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>围绕全场故事、单页信息与时间演练给出具体调整方式。示例以局部技巧为主。</p></details><div class="src"><p><strong>来源</strong>　Christopher J. Lortie · PLOS Computational Biology · <a rel="noopener noreferrer" target="_blank" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005373">Ten simple rules for short and swift presentations</a>　·　材料 <code>8E241B0D</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S8"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项完整方法。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S8 · 用短讲规则删页，并为收尾留时间
+
+&gt; 一到最后就被迫加速，核心建议和风险只来得及一闪而过。
+
+**来源**　Christopher J. Lortie · PLOS Computational Biology · [Ten simple rules for short and swift presentations](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005373)　·　材料 `8E241B0D`　·　核对日期 2026-12-12
+
+## 结构
+
+**十条约束与计时回改。** 故事和核心信息决定留下哪些页。文字、图像和风格约束每一页，结尾要单独安排篇幅。计时练习检验所有取舍。
+
+## 做法
+
+- **先排出一条故事。** 用清楚的叙事组织全场，每页只交代一个主要信息。去掉不帮助理解它的文字和视觉元素，保持主题一致。（规则 1–5）
+- **让关键判断再次出现。** 用不同画面重复关键意思，减少不必要的解释。若两页承担同样工作，检查各自多提供了什么。（规则 6–7）
+- **为结尾留位置。** 不要把整个结尾挤在最后一张。先完成叙事，再给出能供听众继续查阅的资源和联系路径。（规则 8–9）
+- **按真实节奏多练。** 站起来出声讲，按时间推进页面，找出话太多或留白太长的地方，调整每页解释量再练。（规则 10）
+
+## 用于任务 S
+
+**先留下**　给每页填“听完记住什么｜需要几秒｜删掉会影响哪个决定”。超时先删没有明确后果的内容，留足风险和决策请求。
+
+**迁移与限制**　原文包含自动翻页的快速演讲场景。本次内部评审用计时器即可，不强制定速。重复主张时可分别用统计结果和用户过程说明，二者必须各有真实依据。</textarea><template id="card-S7"><div class="meta"><span>S7　·　局部补充　·　评审流程与议题矩阵</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">按评审议题演示，逐项记下结论和责任人</h2><p class="lead">团队容易把时间花在颜色和细节上，到散会还没说清谁能验证最大的技术风险。</p><h2>结构</h2>
+<p><strong>评审流程与议题矩阵。</strong> 准备、邀请、演示、反馈和总结贯穿整场评审。每个议题都要经历展示和集中讨论，最后分出已经同意的事项与还要有人去做的事。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>准备一一对应的材料。</strong> 先定这次要审的范围。让需求或原型与相应的设计稿放在一起，准备封面和目录，先试过交互链接与演示文件。（03）</li>
+<li><strong>邀请能回答问题的人。</strong> 按本次内容决定相关角色和邀请范围。开会前确认投屏、音频和文件能正常打开。（04–05）</li>
+<li><strong>一次围绕一个议题。</strong> 开场交代目标、顺序、发问规则和时间。按模块讲清设计依据与效果，再讨论可行性、代价和需验证之处。（05–06、09–12）</li>
+<li><strong>把反馈写成记录。</strong> 分别记下已达成的结论和仍要完成的任务，为后者确认负责人、期限，再整理成纪要。（06–07）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一张“待定事项｜A、B 对应画面｜测试依据｜谁判断可行性｜决定或待办”的表。优先讲会改变试点顺序的那行。</p>
+<p><strong>迁移与限制</strong>　原文用设计稿组织可视化项目评审。它只补充评审组织，不能单独完成测试证据的取舍和整份 PPT。若已有比较页，可以按议题讨论，先交代行为证据。若现场只有八分钟，可把逐项深入讨论放到后续会议。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 1　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 1</small><p>人工复核。准备到纪要覆盖整场会议，但缺少从测试与访谈到整套证据页的做法。按汇报交付物判作局部。</p></details><div class="src"><p><strong>来源</strong>　BYMD · 人人都是产品经理 · <a rel="noopener noreferrer" target="_blank" href="https://www.woshipm.com/pd/6051654.html">大厂B端/G端数据可视化项目如何做设计评审 | 人人都是产品经理</a>　·　材料 <code>D4914C87</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-S7"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项局部补充。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# S7 · 按评审议题演示，逐项记下结论和责任人
+
+&gt; 团队容易把时间花在颜色和细节上，到散会还没说清谁能验证最大的技术风险。
+
+**来源**　BYMD · 人人都是产品经理 · [大厂B端/G端数据可视化项目如何做设计评审 | 人人都是产品经理](https://www.woshipm.com/pd/6051654.html)　·　材料 `D4914C87`　·　核对日期 2026-12-12
+
+## 结构
+
+**评审流程与议题矩阵。** 准备、邀请、演示、反馈和总结贯穿整场评审。每个议题都要经历展示和集中讨论，最后分出已经同意的事项与还要有人去做的事。
+
+## 做法
+
+- **准备一一对应的材料。** 先定这次要审的范围。让需求或原型与相应的设计稿放在一起，准备封面和目录，先试过交互链接与演示文件。（03）
+- **邀请能回答问题的人。** 按本次内容决定相关角色和邀请范围。开会前确认投屏、音频和文件能正常打开。（04–05）
+- **一次围绕一个议题。** 开场交代目标、顺序、发问规则和时间。按模块讲清设计依据与效果，再讨论可行性、代价和需验证之处。（05–06、09–12）
+- **把反馈写成记录。** 分别记下已达成的结论和仍要完成的任务，为后者确认负责人、期限，再整理成纪要。（06–07）
+
+## 用于任务 S
+
+**先留下**　一张“待定事项｜A、B 对应画面｜测试依据｜谁判断可行性｜决定或待办”的表。优先讲会改变试点顺序的那行。
+
+**迁移与限制**　原文用设计稿组织可视化项目评审。它只补充评审组织，不能单独完成测试证据的取舍和整份 PPT。若已有比较页，可以按议题讨论，先交代行为证据。若现场只有八分钟，可把逐项深入讨论放到后续会议。</textarea><template id="card-SL1"><div class="meta"><span>SL1　·　局部补充　·　难度递进与单点重练</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">用三轮追问检查答辩漏洞</h2><p class="lead">正文已经讲得顺，一被追问“这两组真能比吗”就说不清了。</p><h2>结构</h2>
+<p><strong>难度递进与单点重练。</strong> 每轮改变问题的来源。先用已知问题练开口，再按刚才说过的话追问，最后让持反对意见的人挑战假设。每轮之后只改一个问题。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>准备常见问题。</strong> 列出可能要求补充信息、确认判断和反对结论的问题，开口回答，观察是否直接回应了提问。（Before you start、Round 1）</li>
+<li><strong>从实讲内容追问。</strong> 给出刚才实际说过的内容，让提问者找遗漏和没交代清楚的词。对照准备稿看问题为何会出现。（Round 2）</li>
+<li><strong>加入质疑再修订。</strong> 挑战核心假设，练习应对有预设立场的问题，再把回答连回主旨。每轮挑一处改动，最后找懂行的人复查。（Round 3、What to change、What an AI audience cannot do）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　一行“为什么能比较 A 和 B｜对应测试条件在哪｜缺什么｜修改哪句话”。如果回答靠猜，就把原结论收窄或列为待确认。</p>
+<p><strong>迁移与限制</strong>　原文来自演练产品账号。可让同事扮演提问者，AI 只负责提出问题。避免上传原始访谈和私密数据，模拟追问不能证明答案正确。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 1　可执行性 2　目标与依据 2　检查与修正 2　可对照示例 2</small><p>同题演练中有预设问题、按讲述追问与质疑，明确每轮只改一项。只适用于已能试讲时。</p></details><div class="src"><p><strong>来源</strong>　VirtualInterview.ai · DEV Community · <a rel="noopener noreferrer" target="_blank" href="https://dev.to/virtualinterviewai/how-to-rehearse-presentation-qa-with-ai-a-3-round-method-2026-4l1i">How to Rehearse Presentation Q&amp;A with AI: A 3-Round Method (2026)</a>　·　材料 <code>0C4D1F86</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-SL1"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项局部补充。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# SL1 · 用三轮追问检查答辩漏洞
+
+&gt; 正文已经讲得顺，一被追问“这两组真能比吗”就说不清了。
+
+**来源**　VirtualInterview.ai · DEV Community · [How to Rehearse Presentation Q&amp;A with AI: A 3-Round Method (2026)](https://dev.to/virtualinterviewai/how-to-rehearse-presentation-qa-with-ai-a-3-round-method-2026-4l1i)　·　材料 `0C4D1F86`　·　核对日期 2026-12-12
+
+## 结构
+
+**难度递进与单点重练。** 每轮改变问题的来源。先用已知问题练开口，再按刚才说过的话追问，最后让持反对意见的人挑战假设。每轮之后只改一个问题。
+
+## 做法
+
+- **准备常见问题。** 列出可能要求补充信息、确认判断和反对结论的问题，开口回答，观察是否直接回应了提问。（Before you start、Round 1）
+- **从实讲内容追问。** 给出刚才实际说过的内容，让提问者找遗漏和没交代清楚的词。对照准备稿看问题为何会出现。（Round 2）
+- **加入质疑再修订。** 挑战核心假设，练习应对有预设立场的问题，再把回答连回主旨。每轮挑一处改动，最后找懂行的人复查。（Round 3、What to change、What an AI audience cannot do）
+
+## 用于任务 S
+
+**先留下**　一行“为什么能比较 A 和 B｜对应测试条件在哪｜缺什么｜修改哪句话”。如果回答靠猜，就把原结论收窄或列为待确认。
+
+**迁移与限制**　原文来自演练产品账号。可让同事扮演提问者，AI 只负责提出问题。避免上传原始访谈和私密数据，模拟追问不能证明答案正确。</textarea><template id="card-SL2"><div class="meta"><span>SL2　·　局部补充　·　现场转换检查表</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">排练投屏、切换演示和结束信号</h2><p class="lead">从 PPT 切到原型时投影总显示错窗口，演示结束后大家也不确定该不该提问。</p><h2>结构</h2>
+<p><strong>现场转换检查表。</strong> 把正式发言前、演示切换和主讲结束当作三个容易失去节奏的地方，分别试一次会场操作。</p>
+<h2>做法</h2>
+<ul>
+<li><strong>提前试可读性。</strong> 演示编辑器时，提前从观众位置考虑字号。整体缩放可能把侧栏也放大，应调整真正需要读的文字。（Resize the font）</li>
+<li><strong>练习切换画面。</strong> 分清讲者视图与观众看到的画面。作者以 macOS 为例说明如何切换显示和进入演示内容，提前熟悉需要的操作。（Keyboard shortcuts）</li>
+<li><strong>给结束一个清晰信号。</strong> 先说完结论，明确结束主讲，停顿后再进入提问环节，让听众知道何时参与。（Finish strong）</li>
+</ul>
+<h2>用于任务 S　<small>整理建议</small></h2>
+<p><strong>先留下</strong>　实际走一遍“放映比较页 → 展示原型 → 回到决策页”，记下观众屏幕出现的内容、切换耗时和失败时可展示的静态图。</p>
+<p><strong>迁移与限制</strong>　原文取自技术大会，快捷键依设备而变。内部评审把掌声环节换成明确请产品、研发回应的停顿。没有演示需求就只验放映画面和收尾。</p>
+<details class="grade"><summary>为什么这样评分</summary><small>交付物完整性 1　可执行性 2　目标与依据 1　检查与修正 2　可对照示例 2</small><p>有切换前后和错误缩放的具体示例及改法。内容依据只涉及现场可读性，不能组织整场论证。</p></details><div class="src"><p><strong>来源</strong>　Phil Nash · DEV Community · <a rel="noopener noreferrer" target="_blank" href="https://dev.to/philnash/5-quick-tips-for-giving-better-presentations-2j0f">5 quick tips for giving better presentations</a>　·　材料 <code>67013CB3</code>　·　核对日期 2026-12-12</p>
+</div></template><textarea hidden id="text-SL2"># S · 八分钟讲清两套原型先试哪套
+
+&gt; 我有两套产品原型的测试结果和访谈记录，要做一次 8 分钟评审汇报，让产品和研发决定先试点哪套方案。
+
+**任务性质**　项目拟定的共同情景。未提供实际样本、完成率、访谈原文、成本或工期。A、B 只是原型代号，不预设优胜方。
+
+**可用材料**　对每种方法使用同一份测试结果与获准使用的访谈记录。核对任务、参与者、指标定义及分母，区分行为表现与表达的偏好。缺失的条件、实施代价或相反证据应当单列，未确认能用于比较前不下优劣判断。
+
+**交付标准**　交一份可放映的 PPT。八分钟内讲清要决定什么、比较依据、关键风险、希望产品和研发确认的下一步。听众能复述建议和依据，知道什么情况会改变选择。证据不够时说清还缺什么，以及应先做哪项验证。暂按八分钟主讲计，若包括问答，先扣除约定时长。
+
+---
+
+以下为一项局部补充。方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 S”为项目建议。
+
+# SL2 · 排练投屏、切换演示和结束信号
+
+&gt; 从 PPT 切到原型时投影总显示错窗口，演示结束后大家也不确定该不该提问。
+
+**来源**　Phil Nash · DEV Community · [5 quick tips for giving better presentations](https://dev.to/philnash/5-quick-tips-for-giving-better-presentations-2j0f)　·　材料 `67013CB3`　·　核对日期 2026-12-12
+
+## 结构
+
+**现场转换检查表。** 把正式发言前、演示切换和主讲结束当作三个容易失去节奏的地方，分别试一次会场操作。
+
+## 做法
+
+- **提前试可读性。** 演示编辑器时，提前从观众位置考虑字号。整体缩放可能把侧栏也放大，应调整真正需要读的文字。（Resize the font）
+- **练习切换画面。** 分清讲者视图与观众看到的画面。作者以 macOS 为例说明如何切换显示和进入演示内容，提前熟悉需要的操作。（Keyboard shortcuts）
+- **给结束一个清晰信号。** 先说完结论，明确结束主讲，停顿后再进入提问环节，让听众知道何时参与。（Finish strong）
+
+## 用于任务 S
+
+**先留下**　实际走一遍“放映比较页 → 展示原型 → 回到决策页”，记下观众屏幕出现的内容、切换耗时和失败时可展示的静态图。
+
+**迁移与限制**　原文取自技术大会，快捷键依设备而变。内部评审把掌声环节换成明确请产品、研发回应的停顿。没有演示需求就只验放映画面和收尾。</textarea>
+<script>
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-key]')],keys=buttons.map(b=>b.dataset.key);
+let primary=keys.includes(location.hash.slice(1))?location.hash.slice(1):keys[0],secondary=primary===keys[1]?keys[2]:keys[1],dual=false,timer;
+const show=(id,key)=>$(id).replaceChildren($('card-'+key).content.cloneNode(true));
+function draw(){
+ if(primary===secondary)secondary=primary===keys[0]?keys[1]:keys[0];
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===primary)));
+ const active=buttons.find(b=>b.dataset.key===primary);
+ $('menu').scrollLeft=active.offsetLeft-$('menu').offsetLeft;
+ $('main').classList.toggle('wide',dual);
+ $('compare').setAttribute('aria-pressed',String(dual));$('compare').textContent=dual?'结束比较':'并排比较';
+ $('second').hidden=$('other').hidden=$('copySecond').hidden=!dual;
+ $('second').value=secondary;
+ for(const op of $('second').options)op.disabled=op.value===primary;
+ $('copy').textContent='复制任务与 '+primary;
+ $('copySecond').textContent='复制任务与 '+secondary;
+ show('one',primary);if(dual)show('two',secondary);
+}
+function raw(key){$('out').value=$('text-'+key).value;$('raw').showModal();$('out').select()}
+async function copy(key){
+ try{await navigator.clipboard.writeText($('text-'+key).value);$('notice').textContent='已复制任务与 '+key+' 的 Markdown';$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,1800)}
+ catch{raw(key)}
+}
+function choose(k){if(!keys.includes(k))return;if(secondary===k)secondary=primary;primary=k;draw()}
+buttons.forEach(b=>b.onclick=()=>{choose(b.dataset.key);if(location.hash!=='#'+primary)location.hash=primary});
+window.addEventListener('hashchange',()=>choose(location.hash.slice(1)));
+$('second').onchange=()=>{secondary=$('second').value;draw()};
+$('compare').onclick=()=>{dual=!dual;draw()};$('copy').onclick=()=>copy(primary);$('copySecond').onclick=()=>copy(secondary);
+$('md').onclick=()=>raw(primary);$('done').onclick=()=>$('raw').close();draw()
+</script></body></html>
