@@ -58,8 +58,8 @@ def load_cards(folder, x, order):
         assert title.startswith("# "+k+" · ") and lead.startswith("> ")
         assert re.findall(r"^## (.+)$", body, re.M) == ["结构", "做法", "用于任务 "+x]
         assert body.startswith("## 结构\n\n**"+r["组织结构"]+"。**")
-        assert all(body.count(t) == 1 for t in ["**先留下**", "**迁移与限制**"])
-        assert body.count("\n- **") >= 3 and "待补原文" not in raw
+        assert all(body.count(t) == 1 for t in ["**先试试**", "**注意**"])
+        assert len(re.findall(r"^- .+（[^（）]+）$", body, re.M)) >= 3 and "待补原文" not in raw
         assert raw.count("](http") == 1 and ref.startswith("**来源**")
         assert f"[{r['原题']}]({r['原链接']})" in ref and r["材料ID"] in ref
         assert r["作者或机构"] in ref and r["核对日期"] in ref
@@ -79,16 +79,17 @@ def build(x):
     title = task.splitlines()[0].split(" · ", 1)[1]
     fname = name.replace(" ", "")+"方法集.html"
     intro = guidance.split("\n\n")[0]
-    index = [f"# {name}方法集 · {x}-0.2", "", task.split("\n\n")[1], "",
+    heading = name + (" " if x == "S" else "") + "方法集"
+    index = [f"# {heading} · {x}-0.2", "", task.split("\n\n")[1], "",
         f"[打开离线阅读页]({fname})　·　[共同任务](任务-{x}.md)　·　[使用说明](使用说明.md)　·　[材料筛选表](材料筛选.csv)",
-        "", intro, "", f"本批有 {len(full)} 套完整方法和 {len(local)} 项局部补充。筛选表收录 {total} 条线索，核到足够正文并评分 {scored} 条，余下 {total-scored} 条不打分。以下按用途排列。"]
+        "", intro, "", f"本批有 {len(full)} 套完整方法和 {len(local)} 项局部补充。筛选表收录 {total} 条线索，其中 {scored} 条有足够的正文可供评分，其余 {total-scored} 条暂时留空。下面按使用场合选。"]
     menu, options, contents = [], [], []
     sections = {full[0]:"先比较这三份", full[3]:"更多完整方法", local[0]:"局部补充"}
     for k in order:
         r = cards[k]
         is_local = k in local
         if k in sections:
-            index += ["", "## "+sections[k], "", "| 当前难点 | 方法 | 结构 | 先得到 | 主分 | 局部另计 |",
+            index += ["", "## "+sections[k], "", "| 当前难点 | 方法 | 结构 | 可以先做出什么 | 主分 | 局部另计 |",
                       "| --- | --- | --- | --- | --- | --- |"]
             menu.append(f"<h3>{sections[k]}</h3>")
         name_md = f"[{k} {r['title']}](methods/{k}.md)"
@@ -103,15 +104,15 @@ def build(x):
         head = f'<div class="meta"><span>{k}　·　{kind}　·　{escape(r["组织结构"])}</span><span>{pts}</span></div>'
         intro_card = f'<h2 class="name">{escape(r["title"])}</h2><p class="lead">{escape(r["lead"])}</p>'
         part = "用于任务 "+x
-        body = MD.render(r["body"]).replace(part+"</h2>", part+"　<small>整理建议</small></h2>")
+        body = MD.render(r["body"]).replace(part+"</h2>", part+"　<small>结合本次任务</small></h2>")
         detail = "　".join(f"{field} {r[field]}" for field in FIELDS)
         why = f'<details class="grade"><summary>为什么这样评分</summary><small>{detail}</small><p>{escape(r["判断理由"])}</p></details>'
         ref = MD.render(r["ref"]).replace("<a href=", '<a rel="noopener noreferrer" target="_blank" href=')
-        tip = f'以下为一项{kind}。方法名称为项目中文简称。结构与做法按所列原文概括，“{part}”为项目建议。'
+        tip = f'这是一项{kind}。结构和做法根据原文整理，最后一节说说这次任务可以怎么用。'
         raw = task_only.rstrip()+"\n\n---\n\n"+tip+"\n\n"+r["raw"]
         contents.append(f'<template id="card-{k}">{head}{intro_card}{body}{why}<div class="src">{ref}</div></template>'
                         f'<textarea hidden id="text-{k}">{escape(raw)}</textarea>')
-    index += ["", "局部加分与主分分列，不能相加后排序。每张卡只提取一份原文，来源在卡内。阅读页允许并排比较，复制时只带当前任务和选中的一张卡。", ""]
+    index += ["", "局部加分单独看，不计入主分。想对比两种做法，可以打开阅读页并排看。点击复制时，只会带上本次任务和你选的那张卡。", ""]
     (base/"README.md").write_text("\n".join(index), encoding="utf8", newline="\n")
     parts = dict(X=x, NAME=name, TITLE=title, SUMMARY=task_line, NMAIN=str(len(full)), NLOCAL=str(len(local)),
                  MENU="".join(menu), OPTIONS="".join(options), TASK=MD.render(task.split("\n\n",1)[1]), CARDS="".join(contents))

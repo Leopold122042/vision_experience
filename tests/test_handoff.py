@@ -1,5 +1,7 @@
 """Check the public handoff without network access or optional dependencies."""
 import csv
+import hashlib
+import io
 import json
 import posixpath
 import re
@@ -76,6 +78,31 @@ class HandoffTests(unittest.TestCase):
             self.assertEqual(s.count("**来源**"), 1)
             self.assertNotIn("**当前选择**", s)
             self.assertIn(self.data["methods"][key]["source"]["url"], s)
+
+    def test_sources_match_methods_and_archive(self):
+        with ZipFile(ROOT/"vision-experience-0.2.zip") as z:
+            rows = list(csv.DictReader(io.StringIO(z.read("sources/原文索引.csv").decode("utf-8-sig"))))
+            self.assertEqual(len(rows), len(self.data["methods"]))
+            self.assertEqual({r["方法"] for r in rows}, set(self.data["methods"]))
+            expected = set()
+            for row in rows:
+                origin = self.data["methods"][row["方法"]]["source"]
+                for key, name in [("材料ID","id"), ("署名","credit"), ("原题","title"), ("原文链接","url")]:
+                    self.assertEqual(row[key], origin[name], row["方法"])
+                self.assertRegex(row["SHA256"], r"^[0-9a-f]{64}$")
+                if not row["公开副本"]:
+                    continue
+                path = "sources/" + row["公开副本"]
+                expected.add(path)
+                original = z.read(path)
+                self.assertTrue(row["许可出处"])
+                self.assertEqual(hashlib.sha256(original).hexdigest(), row["公开副本SHA256"])
+                if path.endswith(".pdf"):
+                    self.assertTrue(original.startswith(b"%PDF-"))
+                    self.assertEqual(row["SHA256"], row["公开副本SHA256"])
+                    self.assertEqual(original, (ROOT/path).read_bytes())
+            self.assertEqual({p for p in z.namelist() if p.startswith("sources/open/")}, expected)
+            self.assertFalse(any("sources/local/" in p for p in z.namelist()))
 
     def test_cli_and_archive(self):
         raw = subprocess.check_output([sys.executable, str(ROOT/"handoff/read.py"), "s", "s2"],

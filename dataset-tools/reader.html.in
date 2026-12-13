@@ -59,7 +59,7 @@ select option:disabled{color:#70867f}
 </head>
 <body><main id="main">
 <header class="tb"><div><div class="sup">任务 @@X@@　 /　@@NAME@@　 ·　 @@X@@-0.2</div><h1>@@TITLE@@</h1></div><div class="small">@@NMAIN@@ 套完整方法　·　@@NLOCAL@@ 项局部补充　·　每份只用一个来源</div></header>
-<details><summary>@@SUMMARY@@　 <small>查看共同任务与选择建议</small></summary>@@TASK@@</details>
+<details><summary>@@SUMMARY@@　 <small>看任务和选法</small></summary>@@TASK@@</details>
 <div id="workspace">
 <nav id="menu" aria-label="按当前难点选择方法">@@MENU@@</nav>
 <section>
@@ -70,7 +70,7 @@ select option:disabled{color:#70867f}
 <button id="md">看 Markdown</button>
 </div>
 <div id="panes"><div class="pane"><article id="one"></article></div><div class="pane" id="other" hidden><article id="two"></article></div></div>
-<footer>结构与做法来自各自原文。中文简称、应用建议和分数由项目整理，尚未用真实材料实测。主分满分 10，局部工具主分上限 5，另计加分。跨领域只说明使用条件。</footer>
+<footer>方法取自原文，中文名和使用建议由团队整理。主分满分 10 分，局部方法最高 5 分，额外加分单列。这批例子还没用真实项目试过。</footer>
 </section></div>
 </main>
 <dialog id="raw"><div class="tb"><b>任务与当前方法</b><button id="done">关闭</button></div><textarea aria-label="Markdown 文本" readonly id="out"></textarea></dialog>

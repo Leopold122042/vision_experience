@@ -36,10 +36,10 @@ GUIDE = {
     'P2': ('主线未定', '论证关系', '临时标题与图表判断', '有多个结果，需要挑出一个有证据的贡献'),
     'P7': ('解释不稳', '两组配对', '方法与结果、疑点与回应', '已有暂定主张，担心解释经不起质疑'),
     'P4': ('难以下笔', '提纲展开', '两级提纲和方法段', '实验记录清楚，面对空白文档很难起步'),
-    'P11': ('素材零散', '文字块重排', '能移动的段落与待补处', '还说不出中心句，先从笔记中寻找主线'),
+    'P11': ('素材零散', '文字块重排', '按问题分组的笔记和待补材料', '还说不出中心句，先从笔记中寻找主线'),
     'P5': ('需导师把关', '提纲反馈', '待审图表提纲', '成稿前可以约导师讨论，想降低返工'),
-    'P6': ('时间紧', '时间分配', '粗图与缺口清单', '过早润色让初稿迟迟无法完成'),
-    'P1': ('顺序不清', '图表起笔', '图表组与方法正文', '主线已定，先把分析方法交代清楚'),
+    'P6': ('时间紧', '时间分配', '图表草稿和待补材料', '过早润色让初稿迟迟无法完成'),
+    'P1': ('顺序不清', '图表起笔', '图表组与方法正文', '已经知道要讲什么，想从图表开始写'),
     'P10': ('卡在引言', '从观察倒推', '逐图结果句', '能说清每张图，想从观察直接动笔'),
     'P12': ('指标很多', '跨章节对应', '目标与所报结果对照表', '担心研究目标、测量和结果互相错位'),
     'P9': ('需要追溯', '并行整理', '图表、文字与分析文件对照', '保留分析记录，需要合作者复核'),
@@ -87,7 +87,7 @@ def load_cards(index):
         r=index[sid]
         assert urls==[r['source']] and not r['supplement'],(code,urls,r['source'])
         assert re.findall('^## (.+)$',body,flags=re.M)==['结构','做法','用于任务 P'],code
-        assert '**迁移与限制**' in body and '**先留下**' in body
+        assert '**注意**' in body and '**先试试**' in body
         ds,total,bonus,group,_=score(r)
         assert group==('整稿候选' if code.startswith('P') else '局部优选'),(code,group)
         assert sid not in cards
@@ -116,13 +116,13 @@ def export_table(rows,cards):
 def export_guide(cards,groups):
     text=['# 论文写作方法集 · '+VERSION,
         '**[打开离线阅读页](论文写作方法集.html)**　·　[共同任务](任务-P.md)　·　[全部材料筛选表](材料筛选.csv)　·　[本轮规则与使用说明](使用说明.md)',
-        '用户已完成实验和分析，一周内要交导师初稿，主线仍未确定。建议先读 **[P2](methods/P2.md)**。若已有主张但解释不稳，看 [P7](methods/P7.md)。若主张已定且不知如何起稿，看 [P4](methods/P4.md)。',
+        '实验做完了，一周后就要交稿。几张图串不起来，先看 [P2](methods/P2.md)。同一个结果能有好几种解释，试试 [P7](methods/P7.md)。已经想清楚要讲什么，文档却还是空的，可以从 [P4](methods/P4.md) 开始。',
         '## 11 套整稿方法',
-        '每套单独取自一份原文，按适用情形排列。标题为项目中文简称。括号里的原文位置可以直接回查。当前只确认了评分方向，方法尚未由用户逐条验收。']
+        '每张卡只讲一篇原文里的做法。中文名方便选读，括号里的章节和规则编号方便回查。下表按遇到的难题来排。']
     for local in (False,True):
         if local:
             text+=['## 2 项局部补充','已有稿件后按需使用。主分和局部加分分开显示。']
-        lines=['| 方法 | 适合什么情况 | 结构 | 最先能看到的产物 | 主分 |'+(' 局部加分 |' if local else ''),
+        lines=['| 方法 | 适合什么情况 | 结构 | 可以先写出什么 | 主分 |'+(' 局部加分 |' if local else ''),
                '|---|---|---|---|---:|'+('---:|' if local else '')]
         for a in cards.values():
             if a['code'].startswith('L')!=local: continue
@@ -131,7 +131,7 @@ def export_guide(cards,groups):
     text+=['## 本轮取舍',
            '本组沿用原计划的 P1、P2 编号。P3 所用的 Prieto 流程分上下篇，Schimel 的书和配套练习也曾合读，均留到后续处理。编号不是排名。',
            ' · '.join(f'{g} {groups[g]}' for g in ['整稿候选','整稿待复核','局部优选','局部参考','暂缓','待补原文'])+'。整稿候选只表示符合本轮选择规则。首批优先保留出发点和组织方式不同、可独立追溯的方案。',
-           '跨学科经验保留完整分值。P8 需要质性材料，P9 需要分析记录。缺少相应输入时切换方法，不以总分代替具体判断。']
+           '跨学科使用不扣分。比如 P8 得分高，但需要真实的访谈或观察记录。手里只有行为指标时，换一种用得上的方法更合适。']
     (BASE/'README.md').write_text('\n\n'.join(text)+'\n',encoding='utf8',newline='\n')
 
 def export_html(cards):
@@ -152,11 +152,11 @@ def export_html(cards):
         if entry['bonus']:
             pts+=f"　局部另计 +{entry['bonus']}"
         head='<div class="meta"><span>'+code+'　·　'+escape(entry['shape'])+'</span><span>'+pts+'</span></div>'
-        body=md.render(entry['body']).replace('<h2>用于任务 P</h2>','<h2>用于任务 P　<small>整理建议</small></h2>')
+        body=md.render(entry['body']).replace('<h2>用于任务 P</h2>','<h2>用于任务 P　<small>结合本次任务</small></h2>')
         ref=md.render(entry['origin']).replace('<a href=', '<a rel="noopener noreferrer" target="_blank" href=')
         markup=head+f'<h2 class="name">{name}</h2><p class="lead">{escape(entry["lead"])}</p>'
         markup+=body+'<div class="src">'+ref+'</div>'
-        tip='方法名称为项目中文简称。结构与做法按所列原文概括，“用于任务 P”为整理建议。'
+        tip='结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。'
         raw=task_only+'\n\n---\n\n'+tip+'\n\n'+entry['raw']
         content.append(f'<template id="card-{code}">{markup}</template><textarea hidden id="text-{code}">{escape(raw)}</textarea>')
     template=read(BASE/'reader.html.in')

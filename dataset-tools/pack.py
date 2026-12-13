@@ -1,6 +1,7 @@
 """Create a unified, lightweight handoff without modifying the paper dataset."""
 import argparse
 import csv
+import hashlib
 import io
 import json
 import re
@@ -28,9 +29,15 @@ def rel(path):
 def collect():
     index = []
     paths = [REVIEW, "dataset-tools/README.md", "dataset-tools/网页检索.csv", "dataset-tools/检索记录.csv",
-             "handoff/README.md", "handoff/read.py"]
+             "handoff/README.md", "handoff/read.py", "sources/README.md", "sources/原文索引.csv",
+             "sources/download.py", "sources/requirements.txt"]
+    with (ROOT/"sources/原文索引.csv").open(encoding="utf-8-sig", newline="") as f:
+        entries = list(csv.DictReader(f))
+        sources = {row["方法"]: row for row in entries}
+        assert len(entries) == len(sources)
+    paths.extend("sources/"+s["公开副本"] for s in sources.values() if s["公开副本"])
     guide = ["# VisionTree · 三个完整任务的方法集", "",
-             "解压后打开下方对应的 HTML，或在相应目录中双击阅读页。每页都可离线比较和复制一份任务与方法，查看原文时需要联网。", ""]
+             "解压后打开下方对应的 HTML，或在相应目录中双击阅读页。每页都能离线比较和复制一张方法卡。想看出处，请打开[原文目录](sources/README.md)。", ""]
     for x, name, directory in SCENARIOS:
         base = ROOT/directory/"dataset"
         task = base/f"任务-{x}.md"
@@ -61,10 +68,14 @@ def collect():
         paths.extend(rel(p) for p in [task, base/"README.md", base/"使用说明.md", base/"材料筛选.csv", page])
         paths.extend(rel(p) for p in sorted((base/"methods").glob("*.md")))
     assert len(set(r["方法编号"] for r in index)) == len(index)
+    assert set(sources) == {r["方法编号"] for r in index}
+    for row in index:
+        origin = sources[row["方法编号"]]
+        assert (row["材料ID"],row["原文"]) == (origin["材料ID"],origin["原文链接"])
     guide.extend(["",f"[对接说明](handoff/README.md)　·　[程序用数据]({DATA})　·　[一张卡示例](handoff/examples/S2.md)",
                   "",f"[总索引]({INDEX})含 {len(index)} 张卡的相对路径、适用情形和出处。文件路径以解压目录为起点。用“范围”列判断是否为完整方法。",
                   "",f"[网站与汇报的人工复核]({REVIEW})　·　[两个新增场景的采集记录](dataset-tools/README.md)",
-                  "", "本批提供拟定情景和单篇方法提取，尚未用真实任务试做。局部加分不计入主分。"])
+                  "", "三个任务都是供团队试用的例子，还没有用真实项目验证效果。局部加分单列。"])
     return index, paths, "\n".join(guide)+"\n"
 
 def parse_task(row):
@@ -91,8 +102,8 @@ def parse_card(row):
     x = row["任务"]
     assert re.findall(r"^## (.+)$", body, re.M) == ["结构", "做法", "用于任务 "+x]
     _, structure, actions, application = re.split(r"^## .+\n+", body, flags=re.M)
-    first, limits = application.strip().removeprefix("**先留下**").split("**迁移与限制**")
-    assert "**先留下**" in application and all(t.strip() for t in (structure, actions, first, limits))
+    first, limits = application.strip().removeprefix("**先试试**").split("**注意**")
+    assert "**先试试**" in application and all(t.strip() for t in (structure, actions, first, limits))
     return {
         "id": row["方法编号"], "task_id": x,
         "scope": "full" if row["范围"] == "完整" else "supplement",
@@ -119,7 +130,7 @@ def export_files(index):
         data["methods"][key] = method
         if key in EXAMPLES:
             assert method["scope"] == "full"
-            note = "方法名为项目简称。结构和做法取自单一来源，最后一节为项目迁移建议。"
+            note = "这张卡只讲一篇原文里的做法。最后一节是我们给这次任务的建议。"
             files[f"handoff/examples/{key}.md"] = f"{context}\n\n---\n\n{note}\n\n{card}\n".encode()
     assert set(EXAMPLES) <= set(data["methods"])
     files[DATA] = (json.dumps(data, ensure_ascii=False, indent=2)+"\n").encode()
@@ -142,8 +153,16 @@ def pack(check=False):
             (ROOT/path).write_bytes(content)
     archive = {"README.md": guide.encode(), **generated}
     for p in paths:
-        content = canonical((ROOT/p).read_bytes())
+        content = (ROOT/p).read_bytes()
+        if p.endswith((".md", ".html", ".csv", ".py", ".txt")):
+            content = canonical(content)
         archive[p] = content.replace(b"\n", b"\r\n") if p.endswith(".csv") else content
+    # Validate the exact bytes in the public archive, including the source PDFs.
+    for source in csv.DictReader(io.StringIO(archive["sources/原文索引.csv"].decode("utf-8-sig"))):
+        if source["公开副本"]:
+            key = "sources/" + source["公开副本"]
+            if hashlib.sha256(archive[key]).hexdigest() != source["公开副本SHA256"]:
+                raise SystemExit(f"原文副本校验失败 {key}")
     if not check:
         # Use a fixed timestamp and a stable path order for the offline bundle.
         with ZipFile(ROOT/ARCHIVE, "w") as z:

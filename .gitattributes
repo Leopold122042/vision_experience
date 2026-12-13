@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.zip binary
+*.pdf binary
 *.csv text eol=crlf
 handoff/dataset.json linguist-generated=true
 **/dataset/*.html linguist-generated=true
