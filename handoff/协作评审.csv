@@ -1,0 +1,41 @@
+﻿方法编号,来源类型,上下文利用,AI可执行性,人机分工,成果可核验性,实际推进价值,评审理由,检索主题
+W2,专业方法,2,2,2,1,2,能依照试用目标直接删减现有方案，访客能否看懂仍需试读。,landing page scope user goals
+W3,人机协作方法,2,1,2,2,2,可按已有输入生成预览修改单，实际生成、公开部署和外部访问仍取决于账号权限。,v0 website preview iteration
+W4,专业方法,2,1,2,1,2,可从截图提出组件级改动，Framer 中的真实断点和点击结果需要实际操作验证。,Framer responsive landing page
+W12,人机协作方法,1,2,1,1,1,能整理建站选项，选型还受账号、维护能力与工具现状影响。,website builder selection maintenance
+W10,AI 实践经验,2,2,2,2,2,已有反馈可直接变成局部补丁，能对照改前版本检查上一轮成果是否保留。,visual regression testing web
+W5,AI 实践经验,2,1,2,2,2,已有日志与提交能支持版本定位，验证构建物需要访问对应环境。,website preview build deployment mismatch
+W8,专业方法,2,1,2,1,2,能生成模板逐块替换稿，Wix 内部布局和导航需要在实际编辑器中验证。,Wix template content replacement
+W9,专业方法,1,1,2,2,1,可核对已提供的设置，但缺少后台状态就无法确认受众绑定和实际落地。,Mailchimp landing page audience settings
+W6,专业方法,2,2,2,2,2,可以把现成入口写成正反两条用例并对照代码定位问题，实际运行结果可单独核查。,website link acceptance tests
+W11,专业方法,2,2,2,1,2,替换模板和清点资源可以直接完成，跨设备打开与托管环境还要复验。,single file HTML asset portability
+W7,专业方法,1,1,2,1,1,能梳理交接清单，审批、维护责任和接手效果都需要当事人确认。,website project handover checklist
+WL1,专业方法,2,1,2,2,1,能逐个提取入口并指出明显错链，真实设备和重定向结果要靠浏览器验证。,landing page prelaunch link audit
+WL2,专业方法,2,2,1,1,2,从功能清单生成首屏替换句很直接，是否清楚有说服力还需访客验证。,landing page benefit copy evidence
+P2,专业方法,2,2,2,2,2,每条主张都能回到图号，删减前后可以逐字核对，贡献取舍留给作者。,scientific writing figures results
+P7,专业方法,2,2,2,2,2,能同时产出可用的结果段和受约束的讨论段，读者可核查每个推断依赖什么。,research results alternative explanations
+P4,专业方法,2,2,2,2,2,已有实验记录可以直接转成可核对的段落，缺项和填写责任都清楚。,methods section experiment reporting
+P11,专业方法,2,2,1,1,2,能重组零散笔记并保留出处，主题边界和段落是否连贯还要作者通读。,academic notes draft synthesis
+P5,专业方法,2,1,2,1,1,图表能自动归组，导师的判断和新一轮实验取舍需线下反馈，完成效果要等回复。,manuscript figure outline feedback
+P6,专业方法,1,1,1,1,1,时间配比来自个人习惯。可以整理剩余工作，实际可用工时、写作速度和成稿质量都要另查。,academic writing time allocation
+P1,专业方法,2,2,1,2,2,图表能直接生成有次序的结果初稿，作者仍要协调不同章节的详略。,scientific manuscript figures writing order
+P10,专业方法,2,2,1,1,2,能从图表起草结果和引言衔接句，研究动机与真实文献缺口仍要作者判断。,results first introduction writing
+P12,专业方法,2,2,2,2,2,能跨章节比对同一目标的指标，缺失、错配和补丁均能按位置复核。,research objectives methods results alignment
+P9,专业方法,2,1,2,2,1,整理追溯关系有确定产物，能否复算取决于可访问的分析文件和权限。,reproducible figures analysis provenance
+P8,专业方法,2,1,2,1,2,能把引语与解释并排并提出反例，访谈使用许可和语境判断要由研究者负责。,qualitative interview coding evidence
+L2,专业方法,2,2,2,2,2,逐段处理可以保留原稿，段号映射能直接检查删改是否丢了论点和引文。,reverse outlining paragraph revision
+L1,专业方法,2,2,1,1,2,可逐句对读并核对关键事实，句子重心和读者理解仍需试读。,scientific prose sentence emphasis
+S1,人机协作方法,2,2,2,1,2,可把现有材料变成针对两类听众的提问与开场，对方真正关心什么仍待当面确认。,presentation audience decision prompts
+S2,专业方法,2,2,2,2,2,能定位每个页标题的证据边界，判断是否越过材料，保留试点选择权。,assertion evidence slides
+S6,专业方法,2,2,2,2,1,可核算时间与删改量，听众是否听懂还需要试讲和复述。,timed research presentation rehearsal
+S4,专业方法,2,2,1,1,2,可起草带证据的开场，哪个影响最重要以及谁有决策权需要团队判断。,executive research findings recommendations
+S12,专业方法,2,2,2,1,2,可将零散反馈变成同口径比较页，方案代价和优先级仍需产品与研发确认。,UX research issue impact recommendation
+S3,专业方法,2,1,2,1,2,可根据已有图表组织口播，图示可读性和跨团队理解需要现场验证。,technical talk explain charts
+S5,专业方法,2,2,2,1,2,可把口述信息补进页面，能否独立读懂要靠未参会的人试读。,standalone user research findings slides
+S9,专业方法,2,1,2,1,2,可以配对访谈和测试记录，人物关系和代表性不能由 AI 自行认定。,data storytelling user interviews
+S10,专业方法,2,2,1,1,1,能从报告抽取提案要点，资源与责任依赖沟通，反馈能否改变提案需另验。,decision proposal executive summary slide
+S11,专业方法,2,2,2,2,2,能重排页序并生成追问索引，可按原页号复核短版有没有丢掉关键限制。,presentation appendix audience questions
+S8,专业方法,2,2,2,1,2,可以具体到每页做留删建议，节省时间和理解程度最终依赖试讲。,lightning talk slide trimming
+S7,专业方法,2,1,2,1,1,能从比较页整理议题，决定和责任人必须由参会者确认，无法据此完成整套汇报。,design critique agenda action items
+SL1,人机协作方法,2,2,2,1,2,可围绕用户实际回答继续追问，论据是否足够和现场应答效果还要人判断。,AI presentation Q&A rehearsal
+SL2,专业方法,1,1,2,1,1,可写切换脚本，现场投影、设备和计时必须由演示者验证。,presentation live demo fallback

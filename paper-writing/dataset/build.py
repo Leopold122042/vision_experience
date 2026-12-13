@@ -86,7 +86,7 @@ def load_cards(index):
         urls=re.findall(r'\]\((https?://[^)]+)\)',text)
         r=index[sid]
         assert urls==[r['source']] and not r['supplement'],(code,urls,r['source'])
-        assert re.findall('^## (.+)$',body,flags=re.M)==['结构','做法','用于任务 P'],code
+        assert re.findall('^## (.+)$',body,flags=re.M)==['结构','做法','用于任务 P','接着当前对话做'],code
         assert '**注意**' in body and '**先试试**' in body
         ds,total,bonus,group,_=score(r)
         assert group==('整稿候选' if code.startswith('P') else '局部优选'),(code,group)
@@ -106,6 +106,8 @@ def export_table(rows,cards):
             sid=r['id']
             ds,total,bonus,group,note=score(r)
             groups[group]+=1
+            if sid=='96C34EB2':
+                note='2026-12-13 回查更正。主帖质疑提前定稿全部图表，回帖建议用草图推演。原初评误读了主帖，保留原轮等级与空分。见协作适用性说明。'
             if r['supplement']:
                 note+=' 合读了两份资料，本批单篇提取暂缓。'
             vals=[sid,cards.get(sid,{}).get('code',''),r['title'],r['channel'],r['level']+' '+r['scope'],group,total,bonus,
@@ -114,7 +116,8 @@ def export_table(rows,cards):
     return groups
 
 def export_guide(cards,groups):
-    text=['# 论文写作方法集 · '+VERSION,
+    text=['# 论文写作方法集 · P-0.3',
+        '[把当前进度交给 AI](../../继续协作.html#P)　·　[协作适用性](../../docs/协作适用性.md)',
         '**[打开离线阅读页](论文写作方法集.html)**　·　[共同任务](任务-P.md)　·　[全部材料筛选表](材料筛选.csv)　·　[本轮规则与使用说明](使用说明.md)',
         '实验做完了，一周后就要交稿。几张图串不起来，先看 [P2](methods/P2.md)。同一个结果能有好几种解释，试试 [P7](methods/P7.md)。已经想清楚要讲什么，文档却还是空的，可以从 [P4](methods/P4.md) 开始。',
         '## 11 套整稿方法',
@@ -156,7 +159,7 @@ def export_html(cards):
         ref=md.render(entry['origin']).replace('<a href=', '<a rel="noopener noreferrer" target="_blank" href=')
         markup=head+f'<h2 class="name">{name}</h2><p class="lead">{escape(entry["lead"])}</p>'
         markup+=body+'<div class="src">'+ref+'</div>'
-        tip='结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。'
+        tip='结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。'
         raw=task_only+'\n\n---\n\n'+tip+'\n\n'+entry['raw']
         content.append(f'<template id="card-{code}">{markup}</template><textarea hidden id="text-{code}">{escape(raw)}</textarea>')
     template=read(BASE/'reader.html.in')

@@ -1,14 +1,17 @@
-"""Create a unified, lightweight handoff without modifying the paper dataset."""
+"""Build the source cards, collaboration handoff and standalone offline page."""
 import argparse
 import csv
 import hashlib
 import io
 import json
 import re
+import sys
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from handoff.discover import plan
 SCENARIOS = [
     ("W", "网站开发", "website-development"),
     ("P", "论文写作", "paper-writing"),
@@ -16,9 +19,13 @@ SCENARIOS = [
 ]
 REVIEW = "docs/网站与汇报-人工复核.md"
 INDEX = "方法总索引.csv"
-ARCHIVE = "vision-experience-0.2.zip"
+ARCHIVE = "vision-experience-0.3.zip"
 DATA = "handoff/dataset.json"
-EXAMPLES = ("W2", "P2", "S2")
+EXAMPLES = ("W2", "W10", "P2", "L2", "S2")
+RATINGS = "handoff/协作评审.csv"
+AXES = ["上下文利用", "AI可执行性", "人机分工", "成果可核验性", "实际推进价值"]
+COLLAB = {"这轮目标":"goal", "接手材料":"input", "AI 先做":"action", "你来定":"decision", "怎样验收":"check"}
+PAGE = "继续协作.html"
 
 def read(path):
     return path.read_text(encoding="utf-8-sig").strip()
@@ -26,17 +33,37 @@ def read(path):
 def rel(path):
     return path.relative_to(ROOT).as_posix()
 
+def reviews():
+    records = {}
+    with (ROOT/RATINGS).open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            key = row["方法编号"]
+            values = {a: int(row[a]) for a in AXES}
+            if key in records or not all(0 <= v <= 2 for v in values.values()):
+                raise ValueError(f"协作评审重复或超出范围 {key}")
+            if row["来源类型"] not in ("专业方法", "人机协作方法", "AI 实践经验"):
+                raise ValueError(f"来源类型错误 {key}")
+            if not row["评审理由"].strip() or not row["检索主题"].strip():
+                raise ValueError(f"缺少理由或检索主题 {key}")
+            records[key] = dict(kind=row["来源类型"], dimensions=values, total=sum(values.values()),
+                                reason=row["评审理由"], topic=row["检索主题"],
+                                queries=plan(key, row["检索主题"]))
+    return records
+
 def collect():
     index = []
     paths = [REVIEW, "dataset-tools/README.md", "dataset-tools/网页检索.csv", "dataset-tools/检索记录.csv",
              "handoff/README.md", "handoff/read.py", "sources/README.md", "sources/原文索引.csv",
-             "sources/download.py", "sources/requirements.txt"]
+             "sources/download.py", "sources/requirements.txt", RATINGS, "handoff/assist.js",
+             "handoff/cases.json", "handoff/discover.py", "docs/协作适用性.md"]
     with (ROOT/"sources/原文索引.csv").open(encoding="utf-8-sig", newline="") as f:
         entries = list(csv.DictReader(f))
         sources = {row["方法"]: row for row in entries}
         assert len(entries) == len(sources)
     paths.extend("sources/"+s["公开副本"] for s in sources.values() if s["公开副本"])
-    guide = ["# VisionTree · 三个完整任务的方法集", "",
+    guide = ["# VisionTree · 继续协作 0.3", "",
+             "先打开[继续协作](继续协作.html)。选一个场景，贴上当前进度和允许分享的材料，把生成的指令复制回原来的 AI 对话。也可以从模拟案例开始。", "",
+             "[协作评审标准](docs/协作适用性.md) · [逐卡评审](handoff/协作评审.csv) · [接入与检索](handoff/README.md)", "",
              "解压后打开下方对应的 HTML，或在相应目录中双击阅读页。每页都能离线比较和复制一张方法卡。想看出处，请打开[原文目录](sources/README.md)。", ""]
     for x, name, directory in SCENARIOS:
         base = ROOT/directory/"dataset"
@@ -100,8 +127,11 @@ def parse_card(row):
     credit, title, url, venue, sid, date = match.groups()
     assert url == row["原文"] and sid == row["材料ID"]
     x = row["任务"]
-    assert re.findall(r"^## (.+)$", body, re.M) == ["结构", "做法", "用于任务 "+x]
-    _, structure, actions, application = re.split(r"^## .+\n+", body, flags=re.M)
+    assert re.findall(r"^## (.+)$", body, re.M) == ["结构", "做法", "用于任务 "+x, "接着当前对话做"]
+    _, structure, actions, application, collab = re.split(r"^## .+\n+", body, flags=re.M)
+    entries = re.findall(r"^\*\*(.+?)\*\*　(.+)$", collab, re.M)
+    if [k for k, _ in entries] != list(COLLAB) or not all(v.strip() for _, v in entries):
+        raise ValueError(f"协作段缺失或重复 {row['方法编号']}")
     first, limits = application.strip().removeprefix("**先试试**").split("**注意**")
     assert "**先试试**" in application and all(t.strip() for t in (structure, actions, first, limits))
     return {
@@ -112,28 +142,44 @@ def parse_card(row):
                    "title": title, "url": url, "checked_on": date},
         "structure_md": structure.strip(), "actions_md": actions.strip(),
         "first_output": first.strip(), "limits": limits.strip(),
+        "collaboration": {COLLAB[k]: v.strip() for k, v in entries},
     }, raw
 
 
 def export_files(index):
-    stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=index[0])
-    writer.writeheader()
-    writer.writerows(index)
-    files = {INDEX: stream.getvalue().encode("utf-8-sig")}
-    data = {"schema_version": "1.0", "dataset_version": "0.2", "tasks": {}, "methods": {}}
+    files = {}
+    review = reviews()
+    assert set(review) == {r["方法编号"] for r in index}
+    data = {"schema_version": "1.0", "dataset_version": "0.3", "tasks": {}, "methods": {},
+            "reviews": review}
     for row in index:
         task, context = parse_task(row)
         method, card = parse_card(row)
         key = method["id"]
         data["tasks"][task["id"]] = task
         data["methods"][key] = method
+        r = review[key]
+        row.update({"这轮目标":method["collaboration"]["goal"], "来源类型":r["kind"],
+                    **r["dimensions"], "协作分":r["total"], "协作评审理由":r["reason"]})
         if key in EXAMPLES:
-            assert method["scope"] == "full"
-            note = "这张卡只讲一篇原文里的做法。最后一节是我们给这次任务的建议。"
+            scope = "完整方法" if method["scope"] == "full" else "局部补充"
+            note = f"这是一项{scope}。结构和做法来自一篇原文。任务用法和 AI 分工是团队拟的试用建议。"
             files[f"handoff/examples/{key}.md"] = f"{context}\n\n---\n\n{note}\n\n{card}\n".encode()
     assert set(EXAMPLES) <= set(data["methods"])
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=index[0])
+    writer.writeheader()
+    writer.writerows(index)
+    files[INDEX] = stream.getvalue().encode("utf-8-sig")
     files[DATA] = (json.dumps(data, ensure_ascii=False, indent=2)+"\n").encode()
+    cases = json.loads(read(ROOT/"handoff/cases.json"))
+    for case in cases:
+        assert data["methods"][case["expected"]]["task_id"] == case["task_id"]
+    def script_json(obj):
+        return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    fields = dict(DATA=script_json(data), CASES=script_json(cases), ENGINE=read(ROOT/"handoff/assist.js"))
+    html = re.sub(r"@@([A-Z]+)@@", lambda m: fields[m[1]], read(ROOT/"dataset-tools/assist.html.in"))
+    files[PAGE] = (html+"\n").encode()
     return files
 
 

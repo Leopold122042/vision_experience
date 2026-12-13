@@ -52,7 +52,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 </style>
 </head>
 <body><main id="main">
-<header class="tb"><div><div class="sup">任务 P　 /　论文写作　 ·　 P-0.2</div><h1>从实验材料到论文初稿</h1></div><div class="small">11 套整稿方法　·　2 项局部补充　·　每份只用一个来源</div></header>
+<header class="tb"><div><div class="sup">任务 P　 /　论文写作　 ·　 P-0.3</div><h1>从实验材料到论文初稿</h1></div><div class="small">11 套整稿方法　·　2 项局部补充　·　每份只用一个来源</div></header>
 <details><summary>一周内交导师初稿，已有图表，主线还没理清　 <small>看任务和选法</small></summary><blockquote>
 <p>用户实验做完了，分析和图表也有了。可这篇论文到底要讲什么，我还没想清楚。一周后就要交整篇初稿了。</p>
 </blockquote>
@@ -66,6 +66,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <nav id="menu" aria-label="按写作难点选择"><h3>先比较这三份</h3><button data-key="P2"><b>P2</b><span>主线未定</span></button><button data-key="P7"><b>P7</b><span>解释不稳</span></button><button data-key="P4"><b>P4</b><span>难以下笔</span></button><h3>更多整稿方法</h3><button data-key="P11"><b>P11</b><span>素材零散</span></button><button data-key="P5"><b>P5</b><span>需导师把关</span></button><button data-key="P6"><b>P6</b><span>时间紧</span></button><button data-key="P1"><b>P1</b><span>顺序不清</span></button><button data-key="P10"><b>P10</b><span>卡在引言</span></button><button data-key="P12"><b>P12</b><span>指标很多</span></button><button data-key="P9"><b>P9</b><span>需要追溯</span></button><button data-key="P8"><b>P8</b><span>另有质性材料</span></button><h3>已有草稿时</h3><button data-key="L2"><b>L2</b><span>草稿结构</span></button><button data-key="L1"><b>L1</b><span>句段表达</span></button></nav>
 <section>
 <div class="tools">
+<a id="resume" href="../../继续协作.html#P">用我的材料继续</a>
 <button id="compare" aria-pressed="false">并排比较</button>
 <select id="second" aria-label="比较对象" hidden><option value="P2">P2 · 主线未定</option><option value="P7">P7 · 解释不稳</option><option value="P4">P4 · 难以下笔</option><option value="P11">P11 · 素材零散</option><option value="P5">P5 · 需导师把关</option><option value="P6">P6 · 时间紧</option><option value="P1">P1 · 顺序不清</option><option value="P10">P10 · 卡在引言</option><option value="P12">P12 · 指标很多</option><option value="P9">P9 · 需要追溯</option><option value="P8">P8 · 另有质性材料</option><option value="L2">L2 · 草稿结构</option><option value="L1">L1 · 句段表达</option></select>
 <button id="copy" class="filled right">复制任务与方法</button><button id="copySecond" hidden>复制对照方法</button>
@@ -90,6 +91,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　把图排在一起，每张图下只写一句判断。暂时撤掉一张，看看标题里的哪个词会失去依据。如果两张图结论相反，试着给标题加上适用条件。</p>
 <p><strong>注意</strong>　方法里还要交代用户做了什么任务、各组条件和指标如何定义。保留反例和没观察到差异的结果，把事后想到的解释单独标明。原文没有规定用户实验的具体报告格式。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　核对草稿里的结论</p>
+<p><strong>接手材料</strong>　结果段或暂定标题，以及能看到的图表、图注或数据摘要</p>
+<p><strong>AI 先做</strong>　从原句里圈出每个判断，逐条配上图号、指标和可见结果。分清直接观察、合理推断和缺证说法。只改越过证据的词句，给出能直接替换的版本，再用一句话概括这些图共同支持的贡献。</p>
+<p><strong>你来定</strong>　哪项发现值得放进标题，缺证的判断是暂缓还是补材料。</p>
+<p><strong>怎样验收</strong>　交回“原句、依据位置、修改稿、修改理由”。保留反例和不确定性。看不到图时只标待核，不凭图号推断内容。</p>
 <div class="src"><p><strong>来源</strong>　Brett Mensh、Konrad Kording（2017） · <a rel="noopener noreferrer" target="_blank" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619">Ten simple rules for structuring papers</a> · PLOS Computational Biology　·　材料 <code>7AD825AF</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P2"># P · 一周内写出能交给导师的论文初稿
 
@@ -103,7 +110,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P2 · 用一个核心贡献组织全文
 
@@ -127,7 +134,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　把图排在一起，每张图下只写一句判断。暂时撤掉一张，看看标题里的哪个词会失去依据。如果两张图结论相反，试着给标题加上适用条件。
 
-**注意**　方法里还要交代用户做了什么任务、各组条件和指标如何定义。保留反例和没观察到差异的结果，把事后想到的解释单独标明。原文没有规定用户实验的具体报告格式。</textarea><template id="card-P7"><div class="meta"><span>P7　·　两组配对</span><span>主分 9 / 10</span></div><h2 class="name">把结果和解释分开写，提前想想读者会问什么</h2><p class="lead">我知道大概要说什么。可一写结果，就忍不住解释原因，越写越担心别人会追问。</p><h2>结构</h2>
+**注意**　方法里还要交代用户做了什么任务、各组条件和指标如何定义。保留反例和没观察到差异的结果，把事后想到的解释单独标明。原文没有规定用户实验的具体报告格式。
+
+## 接着当前对话做
+
+**这轮目标**　核对草稿里的结论
+
+**接手材料**　结果段或暂定标题，以及能看到的图表、图注或数据摘要
+
+**AI 先做**　从原句里圈出每个判断，逐条配上图号、指标和可见结果。分清直接观察、合理推断和缺证说法。只改越过证据的词句，给出能直接替换的版本，再用一句话概括这些图共同支持的贡献。
+
+**你来定**　哪项发现值得放进标题，缺证的判断是暂缓还是补材料。
+
+**怎样验收**　交回“原句、依据位置、修改稿、修改理由”。保留反例和不确定性。看不到图时只标待核，不凭图号推断内容。</textarea><template id="card-P7"><div class="meta"><span>P7　·　两组配对</span><span>主分 9 / 10</span></div><h2 class="name">把结果和解释分开写，提前想想读者会问什么</h2><p class="lead">我知道大概要说什么。可一写结果，就忍不住解释原因，越写越担心别人会追问。</p><h2>结构</h2>
 <p><strong>两份清单与段落提纲。</strong> 准备两份清单。一份记每项研究做了什么、得到什么，另一份记你从中看出了什么、读者可能不同意哪一点。下面把原文的十五步合成五段，最后回到正文。</p>
 <h2>做法</h2>
 <ol>
@@ -140,6 +159,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　选一项对比，先填“目的、指标、图号、观察”。另起一行写你的解释，再写一种也能解释这张图的可能性。哪条证据能帮你区分这两种解释？</p>
 <p><strong>注意</strong>　把原例换成本次实验的任务和条件。分析没做完就注明原因，不要为了填满清单而补写结果。连临时主张还说不清时，先回答开头的四个问题。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　把观察和解释分开</p>
+<p><strong>接手材料</strong>　结果段、讨论段和对应的实验记录</p>
+<p><strong>AI 先做</strong>　找出把相关写成因果、把猜想写成事实的句子。沿用原指标和数值，分别改成一句结果和一句讨论。给最关键的解释找一个也说得通的替代解释，指出哪份现有材料能区分它们。</p>
+<p><strong>你来定</strong>　研究设计允许保留哪种解释，是否还值得补一次分析。</p>
+<p><strong>怎样验收</strong>　交回带原段号的两段替换稿和一条未决问题。读者能看出哪些是观察、哪些是假设，不能判定时并列保留。</p>
 <div class="src"><p><strong>来源</strong>　John M. Drake、Barbara A. Han（2025） · <a rel="noopener noreferrer" target="_blank" href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013505">How to write a scientific paper in fifteen steps</a> · PLOS Computational Biology　·　材料 <code>4EC1433B</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P7"># P · 一周内写出能交给导师的论文初稿
 
@@ -153,7 +178,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P7 · 把结果和解释分开写，提前想想读者会问什么
 
@@ -177,7 +202,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　选一项对比，先填“目的、指标、图号、观察”。另起一行写你的解释，再写一种也能解释这张图的可能性。哪条证据能帮你区分这两种解释？
 
-**注意**　把原例换成本次实验的任务和条件。分析没做完就注明原因，不要为了填满清单而补写结果。连临时主张还说不清时，先回答开头的四个问题。</textarea><template id="card-P4"><div class="meta"><span>P4　·　提纲展开</span><span>主分 10 / 10</span></div><h2 class="name">把实验笔记整理成提纲，从方法一节动笔</h2><p class="lead">第一次写整篇论文，实验记录都在，文档却一直空着。引言的第一句到底怎么写？</p><h2>结构</h2>
+**注意**　把原例换成本次实验的任务和条件。分析没做完就注明原因，不要为了填满清单而补写结果。连临时主张还说不清时，先回答开头的四个问题。
+
+## 接着当前对话做
+
+**这轮目标**　把观察和解释分开
+
+**接手材料**　结果段、讨论段和对应的实验记录
+
+**AI 先做**　找出把相关写成因果、把猜想写成事实的句子。沿用原指标和数值，分别改成一句结果和一句讨论。给最关键的解释找一个也说得通的替代解释，指出哪份现有材料能区分它们。
+
+**你来定**　研究设计允许保留哪种解释，是否还值得补一次分析。
+
+**怎样验收**　交回带原段号的两段替换稿和一条未决问题。读者能看出哪些是观察、哪些是假设，不能判定时并列保留。</textarea><template id="card-P4"><div class="meta"><span>P4　·　提纲展开</span><span>主分 10 / 10</span></div><h2 class="name">把实验笔记整理成提纲，从方法一节动笔</h2><p class="lead">第一次写整篇论文，实验记录都在，文档却一直空着。引言的第一句到底怎么写？</p><h2>结构</h2>
 <p><strong>两层提纲与两轮修改。</strong> 可以把引言留到后面。先列整篇论文要回答的问题，再把材料放到各节。写完方法和结果，看看原先的提纲还合不合适。修改时先看全文，最后才改句子。</p>
 <h2>做法</h2>
 <ol>
@@ -190,6 +227,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　先列一页提纲，在“方法”下面写一段参与者怎样分组、做了什么任务、如何测量。每写一句就用原记录核实，查不到的留个标记。</p>
 <p><strong>注意</strong>　原文举的是生物医学研究的例子。换成用户实验后，即使方法已经写得很顺，也要回头确认最重要的发现究竟回答了哪一个问题。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　从实验笔记起草方法段</p>
+<p><strong>接手材料</strong>　已经确定的研究问题、实验笔记或空缺的方法小节</p>
+<p><strong>AI 先做</strong>　沿用已定的主线，将招募、分组、任务和测量整理成二级提纲。选记录最齐的一节，按原稿语气写成可插入的方法段，逐句附笔记位置。已有正文只补缺口。</p>
+<p><strong>你来定</strong>　哪些操作与当时实际执行的一致，未记录的细节能否补齐。</p>
+<p><strong>怎样验收</strong>　交回提纲和一段带出处的正文。人数、分组、任务和指标逐项可查，缺项写成待确认，不能自行补数。</p>
 <div class="src"><p><strong>来源</strong>　Elena D. Kallestinova（2011） · <a rel="noopener noreferrer" target="_blank" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3178846/">How to Write Your First Research Paper</a> · Yale Journal of Biology and Medicine　·　材料 <code>8C542186</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P4"># P · 一周内写出能交给导师的论文初稿
 
@@ -203,7 +246,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P4 · 把实验笔记整理成提纲，从方法一节动笔
 
@@ -227,7 +270,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　先列一页提纲，在“方法”下面写一段参与者怎样分组、做了什么任务、如何测量。每写一句就用原记录核实，查不到的留个标记。
 
-**注意**　原文举的是生物医学研究的例子。换成用户实验后，即使方法已经写得很顺，也要回头确认最重要的发现究竟回答了哪一个问题。</textarea><template id="card-P11"><div class="meta"><span>P11　·　文字块重排</span><span>主分 8 / 10</span></div><h2 class="name">把零散笔记拼成一篇能读的初稿</h2><p class="lead">我有几段分析、一堆文献摘记，还有不少没想明白的问题。现在还说不清整篇论文要讲什么。</p><h2>结构</h2>
+**注意**　原文举的是生物医学研究的例子。换成用户实验后，即使方法已经写得很顺，也要回头确认最重要的发现究竟回答了哪一个问题。
+
+## 接着当前对话做
+
+**这轮目标**　从实验笔记起草方法段
+
+**接手材料**　已经确定的研究问题、实验笔记或空缺的方法小节
+
+**AI 先做**　沿用已定的主线，将招募、分组、任务和测量整理成二级提纲。选记录最齐的一节，按原稿语气写成可插入的方法段，逐句附笔记位置。已有正文只补缺口。
+
+**你来定**　哪些操作与当时实际执行的一致，未记录的细节能否补齐。
+
+**怎样验收**　交回提纲和一段带出处的正文。人数、分组、任务和指标逐项可查，缺项写成待确认，不能自行补数。</textarea><template id="card-P11"><div class="meta"><span>P11　·　文字块重排</span><span>主分 8 / 10</span></div><h2 class="name">把零散笔记拼成一篇能读的初稿</h2><p class="lead">我有几段分析、一堆文献摘记，还有不少没想明白的问题。现在还说不清整篇论文要讲什么。</p><h2>结构</h2>
 <p><strong>十二步整理草稿。</strong> 先让讲同一件事的笔记待在一起，写成能独立读懂的小段落。哪段该放在前面，哪两段中间缺了解释，可以边读边调。主旨和读者也会慢慢清楚。</p>
 <h2>做法</h2>
 <ol>
@@ -240,6 +295,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　把已有笔记按问题归组，保留图号和文献出处。在方括号里写明缺的是一句过渡，还是一条证据。缺证据的地方，光靠扩写补不齐。</p>
 <p><strong>注意</strong>　原文谈一般学术草稿。这次还要检查方法、结果、解释和局限是否齐全。离交稿只有一周，可以先试着隔夜复读。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　把零散笔记拼成一段</p>
+<p><strong>接手材料</strong>　带出处的笔记、零散段落或摘录</p>
+<p><strong>AI 先做</strong>　给每条笔记保留原编号，按它回答的问题分组。合并同义项，保留相互矛盾的记录。把最完整的一组写成一段，把缺过渡和缺证据的位置分别标出来。</p>
+<p><strong>你来定</strong>　哪组材料先进入正文，哪些争议留给讨论。</p>
+<p><strong>怎样验收</strong>　交回分组表和一段可粘贴的草稿。每条笔记能找到去向，引用跟着原句走，缺证据处不用过渡句遮过去。</p>
 <div class="src"><p><strong>来源</strong>　Pat Thomson（2020-12-14） · <a rel="noopener noreferrer" target="_blank" href="https://patthomson.net/2020/12/14/working-up-a-first-draft-a-twelve-step-strategy/">working up a first draft: a twelve step strategy</a> · patter　·　材料 <code>C9BA9E02</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P11"># P · 一周内写出能交给导师的论文初稿
 
@@ -253,7 +314,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P11 · 把零散笔记拼成一篇能读的初稿
 
@@ -277,7 +338,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　把已有笔记按问题归组，保留图号和文献出处。在方括号里写明缺的是一句过渡，还是一条证据。缺证据的地方，光靠扩写补不齐。
 
-**注意**　原文谈一般学术草稿。这次还要检查方法、结果、解释和局限是否齐全。离交稿只有一周，可以先试着隔夜复读。</textarea><template id="card-P5"><div class="meta"><span>P5　·　提纲反馈</span><span>主分 10 / 10</span></div><h2 class="name">先把图表提纲给导师看</h2><p class="lead">最怕整篇都写好了，导师看完说，最想看的那组比较怎么没做？</p><h2>结构</h2>
+**注意**　原文谈一般学术草稿。这次还要检查方法、结果、解释和局限是否齐全。离交稿只有一周，可以先试着隔夜复读。
+
+## 接着当前对话做
+
+**这轮目标**　把零散笔记拼成一段
+
+**接手材料**　带出处的笔记、零散段落或摘录
+
+**AI 先做**　给每条笔记保留原编号，按它回答的问题分组。合并同义项，保留相互矛盾的记录。把最完整的一组写成一段，把缺过渡和缺证据的位置分别标出来。
+
+**你来定**　哪组材料先进入正文，哪些争议留给讨论。
+
+**怎样验收**　交回分组表和一段可粘贴的草稿。每条笔记能找到去向，引用跟着原句走，缺证据处不用过渡句遮过去。</textarea><template id="card-P5"><div class="meta"><span>P5　·　提纲反馈</span><span>主分 10 / 10</span></div><h2 class="name">先把图表提纲给导师看</h2><p class="lead">最怕整篇都写好了，导师看完说，最想看的那组比较怎么没做？</p><h2>结构</h2>
 <p><strong>围绕提纲反复讨论。</strong> Whitesides 的课题组在提纲阶段就讨论图表和结论。导师这时能看出论据缺在哪里，作者也还来得及调整实验或改写主张。</p>
 <h2>做法</h2>
 <ol>
@@ -290,6 +363,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　交给导师一份带图的提纲，每张图下面写一句结论，圈出依据最薄弱的地方。如果只能见一次，优先问“哪句结论站得住？哪组比较还缺证据？”</p>
 <p><strong>注意</strong>　原文来自化学课题组。这里换成实验条件和用户行为指标。事先提出的假设和看完结果才想到的解释要分开写。导师没空多轮反馈时，优先讨论影响最大的问题。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　准备一次导师审阅</p>
+<p><strong>接手材料</strong>　图表提纲、上轮批注和能讨论的时间</p>
+<p><strong>AI 先做</strong>　把每幅图缩成一句有依据的结论。将上轮批注对回图号，标出已处理和仍有分歧的地方。选一处最可能改变全文方向的分歧，拟两种表述和一条给导师的问题。</p>
+<p><strong>你来定</strong>　希望导师优先决定哪个分歧，哪些结果还不能对外展示。</p>
+<p><strong>怎样验收</strong>　交回一页审阅提纲，附图号、两版表述和未决问题。没有回复的批注不能写成已经同意。</p>
 <div class="src"><p><strong>来源</strong>　George M. Whitesides（2004） · <a rel="noopener noreferrer" target="_blank" href="https://faculty.lsu.edu/mgartia/files/resources/writing_paper_whitesides.pdf">Whitesides’ Group: Writing a Paper</a> · Advanced Materials 16，1375–1377 页　·　材料 <code>C8913D1D</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P5"># P · 一周内写出能交给导师的论文初稿
 
@@ -303,7 +382,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P5 · 先把图表提纲给导师看
 
@@ -327,7 +406,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　交给导师一份带图的提纲，每张图下面写一句结论，圈出依据最薄弱的地方。如果只能见一次，优先问“哪句结论站得住？哪组比较还缺证据？”
 
-**注意**　原文来自化学课题组。这里换成实验条件和用户行为指标。事先提出的假设和看完结果才想到的解释要分开写。导师没空多轮反馈时，优先讨论影响最大的问题。</textarea><template id="card-P6"><div class="meta"><span>P6　·　时间分配</span><span>主分 8 / 10</span></div><h2 class="name">把写作时间分给准备、快写和修改</h2><p class="lead">一上午都在改第一段。要我现在把几张结果图连起来讲一遍，我还真讲不顺。</p><h2>结构</h2>
+**注意**　原文来自化学课题组。这里换成实验条件和用户行为指标。事先提出的假设和看完结果才想到的解释要分开写。导师没空多轮反馈时，优先讨论影响最大的问题。
+
+## 接着当前对话做
+
+**这轮目标**　准备一次导师审阅
+
+**接手材料**　图表提纲、上轮批注和能讨论的时间
+
+**AI 先做**　把每幅图缩成一句有依据的结论。将上轮批注对回图号，标出已处理和仍有分歧的地方。选一处最可能改变全文方向的分歧，拟两种表述和一条给导师的问题。
+
+**你来定**　希望导师优先决定哪个分歧，哪些结果还不能对外展示。
+
+**怎样验收**　交回一页审阅提纲，附图号、两版表述和未决问题。没有回复的批注不能写成已经同意。</textarea><template id="card-P6"><div class="meta"><span>P6　·　时间分配</span><span>主分 8 / 10</span></div><h2 class="name">把写作时间分给准备、快写和修改</h2><p class="lead">一上午都在改第一段。要我现在把几张结果图连起来讲一遍，我还真讲不顺。</p><h2>结构</h2>
 <p><strong>7∶1∶2 时间分配。</strong> 陈耀把自己的时间大致分成十份，七份准备，一份集中起草，两份修改。动笔后老是因为缺材料停下来，就回到准备阶段。</p>
 <h2>做法</h2>
 <ol>
@@ -338,6 +429,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　把图表排成一个能讲给同学听的顺序，讲到一半卡住就记下缺的那份材料。等主要发现和依据都能说清，就开始写。</p>
 <p><strong>注意</strong>　你已有图表和分析，准备工作已经做了一部分。只剩七天时，先留足写完和复读的时间，不必再拿七成时间做准备。回顾研究动机时保留当初的问题，包括没有得到支持的预期。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　重排剩余写作时间</p>
+<p><strong>接手材料</strong>　已写章节、还缺的材料、截止时间与可用时段</p>
+<p><strong>AI 先做</strong>　扣掉已经完成的准备工作，分出可立即起草、等材料、留给复读三组。只用剩余时段排下一轮，先试写材料最齐的一小段。把原文的时间比例当参考。</p>
+<p><strong>你来定</strong>　哪些时段确实能用，哪项内容允许延后。</p>
+<p><strong>怎样验收</strong>　交回一份剩余安排和起笔段。总时长不超过可用时间，已完成部分不重排，未知时段只给先后顺序。</p>
 <div class="src"><p><strong>来源</strong>　陈耀（2023-12-05） · <a rel="noopener noreferrer" target="_blank" href="https://blog.sciencenet.cn/home.php?do=blog&amp;id=1412507&amp;mod=space&amp;uid=685476">科研论文写作中的7-1-2时间配比</a> · 科学网博客　·　材料 <code>D793F26B</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P6"># P · 一周内写出能交给导师的论文初稿
 
@@ -351,7 +448,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P6 · 把写作时间分给准备、快写和修改
 
@@ -373,7 +470,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　把图表排成一个能讲给同学听的顺序，讲到一半卡住就记下缺的那份材料。等主要发现和依据都能说清，就开始写。
 
-**注意**　你已有图表和分析，准备工作已经做了一部分。只剩七天时，先留足写完和复读的时间，不必再拿七成时间做准备。回顾研究动机时保留当初的问题，包括没有得到支持的预期。</textarea><template id="card-P1"><div class="meta"><span>P1　·　图表起笔</span><span>主分 8 / 10</span></div><h2 class="name">先排图表，再按十一步写完论文</h2><p class="lead">结果已经定了。接下来先写方法、结果，还是回去补引言？</p><h2>结构</h2>
+**注意**　你已有图表和分析，准备工作已经做了一部分。只剩七天时，先留足写完和复读的时间，不必再拿七成时间做准备。回顾研究动机时保留当初的问题，包括没有得到支持的预期。
+
+## 接着当前对话做
+
+**这轮目标**　重排剩余写作时间
+
+**接手材料**　已写章节、还缺的材料、截止时间与可用时段
+
+**AI 先做**　扣掉已经完成的准备工作，分出可立即起草、等材料、留给复读三组。只用剩余时段排下一轮，先试写材料最齐的一小段。把原文的时间比例当参考。
+
+**你来定**　哪些时段确实能用，哪项内容允许延后。
+
+**怎样验收**　交回一份剩余安排和起笔段。总时长不超过可用时间，已完成部分不重排，未知时段只给先后顺序。</textarea><template id="card-P1"><div class="meta"><span>P1　·　图表起笔</span><span>主分 8 / 10</span></div><h2 class="name">先排图表，再按十一步写完论文</h2><p class="lead">结果已经定了。接下来先写方法、结果，还是回去补引言？</p><h2>结构</h2>
 <p><strong>按写作顺序推进。</strong> 作者先定图表，再写方法、结果、讨论和结论。等研究讲清楚了，回过头写引言、摘要和标题，最后处理关键词、致谢与参考文献。</p>
 <h2>做法</h2>
 <ol>
@@ -386,6 +495,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　按打算展示的顺序排好图表，旁边写下各自的比较对象、分析方法和主要观察。照着这几行先写方法与结果。</p>
 <p><strong>注意</strong>　这次交给导师，先把招募方式、任务、界面条件和指标交代清楚，图表与引用能查回原件就好。期刊格式可以晚些再调。若还在犹豫全文讲什么，先解决主线问题。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　按图表顺序补齐初稿</p>
+<p><strong>接手材料</strong>　已经确定的主要发现、图表和现有章节</p>
+<p><strong>AI 先做</strong>　沿用已确认的贡献，按结论依赖关系排列图表。先补第一处空缺的结果句及相应方法句，再指出讨论和摘要各少了哪项信息。保留已有小节和引文。</p>
+<p><strong>你来定</strong>　这种展示顺序是否符合论文体例，哪些细节应移到附录。</p>
+<p><strong>怎样验收</strong>　交回图序、待补位置和一组可插入的句子。方法与结果使用相同的比较对象，图号能回查。</p>
 <div class="src"><p><strong>来源</strong>　Angel Borja（2014） · <a rel="noopener noreferrer" target="_blank" href="https://www.elsevier.com/en-gb/connect/11-steps-to-structuring-a-science-paper-editors-will-take-seriously">11 steps to structuring a science paper editors will take seriously</a> · Elsevier Connect　·　材料 <code>D68B1428</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P1"># P · 一周内写出能交给导师的论文初稿
 
@@ -399,7 +514,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P1 · 先排图表，再按十一步写完论文
 
@@ -423,7 +538,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　按打算展示的顺序排好图表，旁边写下各自的比较对象、分析方法和主要观察。照着这几行先写方法与结果。
 
-**注意**　这次交给导师，先把招募方式、任务、界面条件和指标交代清楚，图表与引用能查回原件就好。期刊格式可以晚些再调。若还在犹豫全文讲什么，先解决主线问题。</textarea><template id="card-P10"><div class="meta"><span>P10　·　从观察倒推</span><span>主分 8 / 10</span></div><h2 class="name">先写清图里看到了什么，再回头写引言</h2><p class="lead">一写引言就卡住，可要是有人指着图问，我能一张一张讲清楚。</p><h2>结构</h2>
+**注意**　这次交给导师，先把招募方式、任务、界面条件和指标交代清楚，图表与引用能查回原件就好。期刊格式可以晚些再调。若还在犹豫全文讲什么，先解决主线问题。
+
+## 接着当前对话做
+
+**这轮目标**　按图表顺序补齐初稿
+
+**接手材料**　已经确定的主要发现、图表和现有章节
+
+**AI 先做**　沿用已确认的贡献，按结论依赖关系排列图表。先补第一处空缺的结果句及相应方法句，再指出讨论和摘要各少了哪项信息。保留已有小节和引文。
+
+**你来定**　这种展示顺序是否符合论文体例，哪些细节应移到附录。
+
+**怎样验收**　交回图序、待补位置和一组可插入的句子。方法与结果使用相同的比较对象，图号能回查。</textarea><template id="card-P10"><div class="meta"><span>P10　·　从观察倒推</span><span>主分 8 / 10</span></div><h2 class="name">先写清图里看到了什么，再回头写引言</h2><p class="lead">一写引言就卡住，可要是有人指着图问，我能一张一张讲清楚。</p><h2>结构</h2>
 <p><strong>从结果倒推引言。</strong> 这篇论坛帖把最容易讲的部分放在前面。先选图、写结果，趁记得细节补方法。讨论写完，才轮到引言、摘要和标题。</p>
 <h2>做法</h2>
 <ol>
@@ -435,6 +562,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　先填一句“图［编号］比较了［各条件］下的［指标］，观察到［实际数值］”。再翻实验记录，补齐分组和测量方法。</p>
 <p><strong>注意</strong>　作者说摘要用四句，却列了五项内容。这里用五项检查有没有遗漏，句数和图数按文章需要定。结果和讨论能否合写，也要看论文体例。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　从结果倒推引言</p>
+<p><strong>接手材料</strong>　已有结果图、方法记录和未写完的引言</p>
+<p><strong>AI 先做</strong>　抽出图里真正比较的对象和数值，先写一句结果。沿用已有研究问题，反推读者理解它所需的最少背景，补出引言结尾的过渡句。</p>
+<p><strong>你来定</strong>　该问题是否在实验前提出，哪些背景有可引用的文献。</p>
+<p><strong>怎样验收</strong>　交回图号、结果句和引言过渡句。引言只提出问题，不把事后解释写成预设假设，不捏造研究空白。</p>
 <div class="src"><p><strong>来源</strong>　小书虫lq刘 · <a rel="noopener noreferrer" target="_blank" href="https://muchong.com/t-16816599-1">论文写作顺序：先写哪部分不卡壳</a> · 小木虫论坛主帖，日期待核　·　材料 <code>602F85E4</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P10"># P · 一周内写出能交给导师的论文初稿
 
@@ -448,7 +581,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P10 · 先写清图里看到了什么，再回头写引言
 
@@ -471,7 +604,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　先填一句“图［编号］比较了［各条件］下的［指标］，观察到［实际数值］”。再翻实验记录，补齐分组和测量方法。
 
-**注意**　作者说摘要用四句，却列了五项内容。这里用五项检查有没有遗漏，句数和图数按文章需要定。结果和讨论能否合写，也要看论文体例。</textarea><template id="card-P12"><div class="meta"><span>P12　·　跨章节对应</span><span>主分 9 / 10</span></div><h2 class="name">逐项核对研究目标、方法和结果</h2><p class="lead">实验做了好几组比较，写着写着，我有点担心开头的问题到最后没答全。</p><h2>结构</h2>
+**注意**　作者说摘要用四句，却列了五项内容。这里用五项检查有没有遗漏，句数和图数按文章需要定。结果和讨论能否合写，也要看论文体例。
+
+## 接着当前对话做
+
+**这轮目标**　从结果倒推引言
+
+**接手材料**　已有结果图、方法记录和未写完的引言
+
+**AI 先做**　抽出图里真正比较的对象和数值，先写一句结果。沿用已有研究问题，反推读者理解它所需的最少背景，补出引言结尾的过渡句。
+
+**你来定**　该问题是否在实验前提出，哪些背景有可引用的文献。
+
+**怎样验收**　交回图号、结果句和引言过渡句。引言只提出问题，不把事后解释写成预设假设，不捏造研究空白。</textarea><template id="card-P12"><div class="meta"><span>P12　·　跨章节对应</span><span>主分 9 / 10</span></div><h2 class="name">逐项核对研究目标、方法和结果</h2><p class="lead">实验做了好几组比较，写着写着，我有点担心开头的问题到最后没答全。</p><h2>结构</h2>
 <p><strong>同一个问题贯穿全文。</strong> 引言提出目标，方法说明怎么测，结果照同样的次序写，讨论再回答最初的问题。小标题能对上，漏掉哪一项也就容易发现了。</p>
 <h2>做法</h2>
 <ol>
@@ -484,6 +629,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　每个研究目标占一行，依次填指标、方法小节、结果图表和讨论里的回应。哪一行缺结果就写明原因。反过来，有结果却找不到原目标时，查查它是否属于探索性分析。</p>
 <p><strong>注意</strong>　临床研究里的对象和测量项目，换成本次实验的参与者、界面版本、任务和体验指标。保留各节互相核对的办法，专科要求按自己的研究类型处理。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　找出跨章节的指标错位</p>
+<p><strong>接手材料</strong>　研究目标、方法小节、结果图表或讨论段</p>
+<p><strong>AI 先做</strong>　逐项目标对齐测量指标、方法位置、结果图号和讨论回应。反查找不到目标的结果。指出第一处名称或分母不一致的位置，给出只改这一处的建议稿。</p>
+<p><strong>你来定</strong>　未对应的结果是探索性分析、遗漏还是需要保留的例外。</p>
+<p><strong>怎样验收</strong>　交回逐项目标对照表和局部修订。空格写明缺的材料，口径不明时保留两种写法供确认。</p>
 <div class="src"><p><strong>来源</strong>　F. Ecarnot、M.-F. Seronde、R. Chopard、F. Schiele、N. Meneveau（2015） · <a rel="noopener noreferrer" target="_blank" href="https://raymondltremblay.github.io/Lab_Botanica_Humacao/PDF/Ecarnot_EGM_HowToWrite.pdf">Writing a scientific article: A step-by-step guide for beginners</a> · European Geriatric Medicine　·　材料 <code>DF0DAD9A</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P12"># P · 一周内写出能交给导师的论文初稿
 
@@ -497,7 +648,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P12 · 逐项核对研究目标、方法和结果
 
@@ -521,7 +672,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　每个研究目标占一行，依次填指标、方法小节、结果图表和讨论里的回应。哪一行缺结果就写明原因。反过来，有结果却找不到原目标时，查查它是否属于探索性分析。
 
-**注意**　临床研究里的对象和测量项目，换成本次实验的参与者、界面版本、任务和体验指标。保留各节互相核对的办法，专科要求按自己的研究类型处理。</textarea><template id="card-P9"><div class="meta"><span>P9　·　并行整理</span><span>主分 8 / 10</span></div><h2 class="name">写论文时，给每张图留一条能查回去的线索</h2><p class="lead">导师指着图里一个数字问“这是怎么算的？”我知道自己跑过分析，却得翻半天文件。</p><h2>结构</h2>
+**注意**　临床研究里的对象和测量项目，换成本次实验的参与者、界面版本、任务和体验指标。保留各节互相核对的办法，专科要求按自己的研究类型处理。
+
+## 接着当前对话做
+
+**这轮目标**　找出跨章节的指标错位
+
+**接手材料**　研究目标、方法小节、结果图表或讨论段
+
+**AI 先做**　逐项目标对齐测量指标、方法位置、结果图号和讨论回应。反查找不到目标的结果。指出第一处名称或分母不一致的位置，给出只改这一处的建议稿。
+
+**你来定**　未对应的结果是探索性分析、遗漏还是需要保留的例外。
+
+**怎样验收**　交回逐项目标对照表和局部修订。空格写明缺的材料，口径不明时保留两种写法供确认。</textarea><template id="card-P9"><div class="meta"><span>P9　·　并行整理</span><span>主分 8 / 10</span></div><h2 class="name">写论文时，给每张图留一条能查回去的线索</h2><p class="lead">导师指着图里一个数字问“这是怎么算的？”我知道自己跑过分析，却得翻半天文件。</p><h2>结构</h2>
 <p><strong>图表、文稿和分析记录并行。</strong> 图表还在改的时候，就可以记下文献要用在哪里。写方法时顺手整理代码和数据。三份材料最后放在一起核对，看看正文说的、图上画的和实际算出来的是否一致。</p>
 <h2>做法</h2>
 <ol>
@@ -534,6 +697,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　挑一张图，记上任务、指标、方法小节、分析文件位置和对应的结论。请同事只凭这些信息找回这项结果。</p>
 <p><strong>注意</strong>　这次先交导师审阅。原手册 D.1.8 还谈到公开仓库和投稿，暂时用不上。分析记录只写获准共享的位置，不要把参与者原始资料一并上传。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　把图表追溯到分析记录</p>
+<p><strong>接手材料</strong>　正文、图号、分析文件名或去标识的运行摘要</p>
+<p><strong>AI 先做</strong>　从最关键的一句结论追到图号、数据版本、计算步骤和分析输出。对照图注与已有输出，标出第一处数值或版本冲突，给出核查位置。</p>
+<p><strong>你来定</strong>　哪个版本可作为本次结果，哪些文件位置可以共享。</p>
+<p><strong>怎样验收</strong>　交回追溯表，区分已查看、仅有路径和未找到。没有实际运行就不写已复算，不复制参与者明细。</p>
 <div class="src"><p><strong>来源</strong>　JRaviLab · <a rel="noopener noreferrer" target="_blank" href="https://jravilab.github.io/lab_docs/howto_write_paper.html">Appendix D — Writing papers</a> · 实验室工作手册，网页未标日期　·　材料 <code>EBB6FEB0</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P9"># P · 一周内写出能交给导师的论文初稿
 
@@ -547,7 +716,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P9 · 写论文时，给每张图留一条能查回去的线索
 
@@ -571,7 +740,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　挑一张图，记上任务、指标、方法小节、分析文件位置和对应的结论。请同事只凭这些信息找回这项结果。
 
-**注意**　这次先交导师审阅。原手册 D.1.8 还谈到公开仓库和投稿，暂时用不上。分析记录只写获准共享的位置，不要把参与者原始资料一并上传。</textarea><template id="card-P8"><div class="meta"><span>P8　·　问题与发现呼应</span><span>主分 10 / 10</span></div><h2 class="name">用访谈和观察解释用户的行为</h2><p class="lead">测试让我看到用户在哪儿停住了。我手里还有访谈，怎么把他们说的话写进论文？</p><h2>结构</h2>
+**注意**　这次先交导师审阅。原手册 D.1.8 还谈到公开仓库和投稿，暂时用不上。分析记录只写获准共享的位置，不要把参与者原始资料一并上传。
+
+## 接着当前对话做
+
+**这轮目标**　把图表追溯到分析记录
+
+**接手材料**　正文、图号、分析文件名或去标识的运行摘要
+
+**AI 先做**　从最关键的一句结论追到图号、数据版本、计算步骤和分析输出。对照图注与已有输出，标出第一处数值或版本冲突，给出核查位置。
+
+**你来定**　哪个版本可作为本次结果，哪些文件位置可以共享。
+
+**怎样验收**　交回追溯表，区分已查看、仅有路径和未找到。没有实际运行就不写已复算，不复制参与者明细。</textarea><template id="card-P8"><div class="meta"><span>P8　·　问题与发现呼应</span><span>主分 10 / 10</span></div><h2 class="name">用访谈和观察解释用户的行为</h2><p class="lead">测试让我看到用户在哪儿停住了。我手里还有访谈，怎么把他们说的话写进论文？</p><h2>结构</h2>
 <p><strong>研究问题与质性证据。</strong> 开头提出一个值得解释的现象，方法交代去哪里找答案，发现部分让读者看到你如何解释材料。结尾再回到开头，看这些解释究竟解决了什么问题。</p>
 <h2>做法</h2>
 <ol>
@@ -584,6 +765,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　挑一段获准使用、已去标识的访谈，写出它回应的研究问题。给出一个暂定解释，再问“还有没有别的可能？”</p>
 <p><strong>注意</strong>　实验里观察到的表现和受访者自己的说法要分开写。手头只有行为指标时，先别推测动机，更不能编造引语。换一套适合现有证据的写法。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　核对访谈解释</p>
+<p><strong>接手材料</strong>　获准引用的脱敏访谈、观察笔记和已有解释</p>
+<p><strong>AI 先做</strong>　把一个行为结论拆成观察到的动作、受访者说法和作者解释。给每条标上材料位置，再找一个反例或其他解释，改写当前发现段。</p>
+<p><strong>你来定</strong>　引语的使用范围和解释是否符合原语境。</p>
+<p><strong>怎样验收</strong>　交回带匿名编号的发现段与证据对照。没有原话就不加引号，单个受访者的经历不外推到全体。</p>
 <div class="src"><p><strong>来源</strong>　Ahir Gopaldas（2016） · <a rel="noopener noreferrer" target="_blank" href="https://www.unitec.ac.nz/epress/wp-content/uploads/2011/10/A_Front-to-Back_Guide_to_Writing_a_Qualitative_Research_Article.pdf">A front-to-back guide to writing a qualitative research article</a> · Qualitative Market Research　·　材料 <code>DDD53621</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-P8"># P · 一周内写出能交给导师的论文初稿
 
@@ -597,7 +784,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # P8 · 用访谈和观察解释用户的行为
 
@@ -621,7 +808,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　挑一段获准使用、已去标识的访谈，写出它回应的研究问题。给出一个暂定解释，再问“还有没有别的可能？”
 
-**注意**　实验里观察到的表现和受访者自己的说法要分开写。手头只有行为指标时，先别推测动机，更不能编造引语。换一套适合现有证据的写法。</textarea><template id="card-L2"><div class="meta"><span>L2　·　反向提纲</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">从草稿反推提纲，看哪些段落该挪</h2><p class="lead">全文已经写完，同事却说有些地方重复，有些地方跳得太快。我该从哪一段开始改？</p><h2>结构</h2>
+**注意**　实验里观察到的表现和受访者自己的说法要分开写。手头只有行为指标时，先别推测动机，更不能编造引语。换一套适合现有证据的写法。
+
+## 接着当前对话做
+
+**这轮目标**　核对访谈解释
+
+**接手材料**　获准引用的脱敏访谈、观察笔记和已有解释
+
+**AI 先做**　把一个行为结论拆成观察到的动作、受访者说法和作者解释。给每条标上材料位置，再找一个反例或其他解释，改写当前发现段。
+
+**你来定**　引语的使用范围和解释是否符合原语境。
+
+**怎样验收**　交回带匿名编号的发现段与证据对照。没有原话就不加引号，单个受访者的经历不外推到全体。</textarea><template id="card-L2"><div class="meta"><span>L2　·　反向提纲</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">从草稿反推提纲，看哪些段落该挪</h2><p class="lead">全文已经写完，同事却说有些地方重复，有些地方跳得太快。我该从哪一段开始改？</p><h2>结构</h2>
 <p><strong>反向提纲。</strong> 按草稿现在的顺序，每段只留一句话。把这份短提纲读一遍，通常比来回翻长文更容易看出哪里绕了路。</p>
 <h2>做法</h2>
 <ol>
@@ -632,6 +831,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　做一张只有三列的表，写段号、这段说了什么、它帮忙回答哪个问题。先看第三列最难填的那一行。</p>
 <p><strong>注意</strong>　要有一段连续的草稿才能用这个办法。挪段落时把图号和引用一起带走，改完检查正文里的交叉引用。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　只改重复和跳跃的段落</p>
+<p><strong>接手材料</strong>　一段连续草稿或 AI 刚写出的几个段落</p>
+<p><strong>AI 先做</strong>　按原顺序给段落编号，分别概括每段说了什么、在论证里做了什么。找出功能重复或接不上的一处，给出保留、合并、挪动的去向和最小替换稿。</p>
+<p><strong>你来定</strong>　重复处是需要的强调，还是可以合并的内容。</p>
+<p><strong>怎样验收</strong>　交回原段号到新段号的映射和局部改稿。保留独有论点、限定语、图号和引用，未涉及的段落不动。</p>
 <div class="src"><p><strong>来源</strong>　University of Wisconsin–Madison Writing Center · <a rel="noopener noreferrer" target="_blank" href="https://writing.wisc.edu/handbook/processandstructure/reverseoutlines/">Creating a Reverse Outline</a> · 写作中心指南，网页未标日期　·　材料 <code>A2FDAC24</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-L2"># P · 一周内写出能交给导师的论文初稿
 
@@ -645,7 +850,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # L2 · 从草稿反推提纲，看哪些段落该挪
 
@@ -667,7 +872,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　做一张只有三列的表，写段号、这段说了什么、它帮忙回答哪个问题。先看第三列最难填的那一行。
 
-**注意**　要有一段连续的草稿才能用这个办法。挪段落时把图号和引用一起带走，改完检查正文里的交叉引用。</textarea><template id="card-L1"><div class="meta"><span>L1　·　信息位置</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">把一句话的重点放到读者容易看见的地方</h2><p class="lead">这段结果我自己读着挺顺，同事却读了两遍，还是没看出最重要的发现。</p><h2>结构</h2>
+**注意**　要有一段连续的草稿才能用这个办法。挪段落时把图号和引用一起带走，改完检查正文里的交叉引用。
+
+## 接着当前对话做
+
+**这轮目标**　只改重复和跳跃的段落
+
+**接手材料**　一段连续草稿或 AI 刚写出的几个段落
+
+**AI 先做**　按原顺序给段落编号，分别概括每段说了什么、在论证里做了什么。找出功能重复或接不上的一处，给出保留、合并、挪动的去向和最小替换稿。
+
+**你来定**　重复处是需要的强调，还是可以合并的内容。
+
+**怎样验收**　交回原段号到新段号的映射和局部改稿。保留独有论点、限定语、图号和引用，未涉及的段落不动。</textarea><template id="card-L1"><div class="meta"><span>L1　·　信息位置</span><span>主分 5 / 10　局部另计 +2</span></div><h2 class="name">把一句话的重点放到读者容易看见的地方</h2><p class="lead">这段结果我自己读着挺顺，同事却读了两遍，还是没看出最重要的发现。</p><h2>结构</h2>
 <p><strong>句内重点与句间衔接。</strong> 读者通常会从句首找线索，在一句话快结束时留意重点。主语和动作隔得太远，或下一句突然换了话题，都会让读者回头找关系。</p>
 <h2>做法</h2>
 <ul>
@@ -678,6 +895,12 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 <h2>用于任务 P　<small>结合本次任务</small></h2>
 <p><strong>先试试</strong>　留着原段，另写一个版本。请同事读完说说他记住了什么，再核对两版里的条件、效应方向和不确定性有没有变。</p>
 <p><strong>注意</strong>　这篇文章讨论英文科技写作。中文可以借用检查重点和衔接的办法，语序以实际试读为准。选哪几组实验放进全文，还得另作判断。</p>
+<h2>接着当前对话做</h2>
+<p><strong>这轮目标</strong>　让读者看清句子重点</p>
+<p><strong>接手材料</strong>　一段读起来费力的文字和需要保留的术语</p>
+<p><strong>AI 先做</strong>　找出主语离动作最远或话题突然改变的一句。只调整该句和必要的衔接处，把旧信息放在便于承接的位置，让读者看清新发现。</p>
+<p><strong>你来定</strong>　句末强调的内容是不是希望读者记住的发现。</p>
+<p><strong>怎样验收</strong>　交回原句和改句，标明重点移到了哪里。条件、数值、方向、否定词和不确定性都要保留。</p>
 <div class="src"><p><strong>来源</strong>　George D. Gopen、Judith A. Swan（1990） · <a rel="noopener noreferrer" target="_blank" href="https://www.cs.tufts.edu/comp/105-2016s/readings/sci.html">The Science of Scientific Writing</a> · American Scientist 78，同文教学存档　·　材料 <code>F2624942</code>　·　核对日期 2026-12-12</p>
 </div></template><textarea hidden id="text-L1"># P · 一周内写出能交给导师的论文初稿
 
@@ -691,7 +914,7 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 ---
 
-结构和做法根据原文整理，最后一节说说这次实验论文可以怎么写。
+结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。
 
 # L1 · 把一句话的重点放到读者容易看见的地方
 
@@ -713,7 +936,19 @@ dialog{width:min(90vw,760px);padding:23px;border:0;border-radius:12px;color:var(
 
 **先试试**　留着原段，另写一个版本。请同事读完说说他记住了什么，再核对两版里的条件、效应方向和不确定性有没有变。
 
-**注意**　这篇文章讨论英文科技写作。中文可以借用检查重点和衔接的办法，语序以实际试读为准。选哪几组实验放进全文，还得另作判断。</textarea>
+**注意**　这篇文章讨论英文科技写作。中文可以借用检查重点和衔接的办法，语序以实际试读为准。选哪几组实验放进全文，还得另作判断。
+
+## 接着当前对话做
+
+**这轮目标**　让读者看清句子重点
+
+**接手材料**　一段读起来费力的文字和需要保留的术语
+
+**AI 先做**　找出主语离动作最远或话题突然改变的一句。只调整该句和必要的衔接处，把旧信息放在便于承接的位置，让读者看清新发现。
+
+**你来定**　句末强调的内容是不是希望读者记住的发现。
+
+**怎样验收**　交回原句和改句，标明重点移到了哪里。条件、数值、方向、否定词和不确定性都要保留。</textarea>
 <script>
 const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-key]')],keys=buttons.map(b=>b.dataset.key);
 let primary=keys.includes(location.hash.slice(1))?location.hash.slice(1):'P2',secondary=primary==='P7'?'P4':'P7',dual=false,timer;
@@ -728,7 +963,8 @@ function draw(){
  $('second').hidden=$('other').hidden=$('copySecond').hidden=!dual;
  $('second').value=secondary;
  for(const op of $('second').options)op.disabled=op.value===primary;
- $('copy').textContent='复制任务与 '+primary;
+ $('resume').href='../../继续协作.html#'+primary;
+ $('copy').textContent='复制示例与 '+primary;
  $('copySecond').textContent='复制任务与 '+secondary;
  show('one',primary);if(dual)show('two',secondary);
 }

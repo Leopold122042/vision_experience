@@ -5,6 +5,7 @@
 /docs/visiontree-pitch-source.md
 /*.zip
 !/vision-experience-0.2.zip
+!/vision-experience-0.3.zip
 
 # Local tools and secrets
 __pycache__/

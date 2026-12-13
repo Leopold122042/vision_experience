@@ -56,7 +56,7 @@ def load_cards(folder, x, order):
         raw = read(folder/"methods"/(k+".md"))
         title, lead, ref, body = raw.split("\n\n", 3)
         assert title.startswith("# "+k+" · ") and lead.startswith("> ")
-        assert re.findall(r"^## (.+)$", body, re.M) == ["结构", "做法", "用于任务 "+x]
+        assert re.findall(r"^## (.+)$", body, re.M) == ["结构", "做法", "用于任务 "+x, "接着当前对话做"]
         assert body.startswith("## 结构\n\n**"+r["组织结构"]+"。**")
         assert all(body.count(t) == 1 for t in ["**先试试**", "**注意**"])
         assert len(re.findall(r"^- .+（[^（）]+）$", body, re.M)) >= 3 and "待补原文" not in raw
@@ -80,7 +80,8 @@ def build(x):
     fname = name.replace(" ", "")+"方法集.html"
     intro = guidance.split("\n\n")[0]
     heading = name + (" " if x == "S" else "") + "方法集"
-    index = [f"# {heading} · {x}-0.2", "", task.split("\n\n")[1], "",
+    index = [f"# {heading} · {x}-0.3", "", task.split("\n\n")[1], "",
+        f"[把当前进度交给 AI](../../继续协作.html#{x})　·　[协作适用性](../../docs/协作适用性.md)", "",
         f"[打开离线阅读页]({fname})　·　[共同任务](任务-{x}.md)　·　[使用说明](使用说明.md)　·　[材料筛选表](材料筛选.csv)",
         "", intro, "", f"本批有 {len(full)} 套完整方法和 {len(local)} 项局部补充。筛选表收录 {total} 条线索，其中 {scored} 条有足够的正文可供评分，其余 {total-scored} 条暂时留空。下面按使用场合选。"]
     menu, options, contents = [], [], []
@@ -108,7 +109,7 @@ def build(x):
         detail = "　".join(f"{field} {r[field]}" for field in FIELDS)
         why = f'<details class="grade"><summary>为什么这样评分</summary><small>{detail}</small><p>{escape(r["判断理由"])}</p></details>'
         ref = MD.render(r["ref"]).replace("<a href=", '<a rel="noopener noreferrer" target="_blank" href=')
-        tip = f'这是一项{kind}。结构和做法根据原文整理，最后一节说说这次任务可以怎么用。'
+        tip = f'这是一项{kind}。结构和做法根据原文整理。任务用法与 AI 分工由团队拟定。'
         raw = task_only.rstrip()+"\n\n---\n\n"+tip+"\n\n"+r["raw"]
         contents.append(f'<template id="card-{k}">{head}{intro_card}{body}{why}<div class="src">{ref}</div></template>'
                         f'<textarea hidden id="text-{k}">{escape(raw)}</textarea>')
