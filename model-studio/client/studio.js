@@ -596,7 +596,7 @@
           : '<p class="warn">独立在线验证尚未完成，接口保持关闭。可在「方法依据」里预览请求内容。</p>')
     );
     if (!d.verified) return;
-    $('modelId').value = cfg?.model || '';
+    $('modelId').value = cfg?.model || 'moonshotai/kimi-k2.6';
     bind('connect', () => {
       const model = $('modelId').value.trim(),
         key = $('key').value.trim();

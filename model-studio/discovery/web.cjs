@@ -6,7 +6,7 @@ const {hash}=require('../skills/model-text/dialogue.cjs');
 const root=require('./corpus.cjs');
 const {defaultMaxTokens,defaultModel}=require('./openrouter.cjs');
 const {catalog}=require('./methods.cjs');
-const models=['deepseek/deepseek-v4.1-flash','qwen/qwen4-max','deepseek/deepseek-v4-pro','xiaomi/mimo-v2.6-flash','qwen/qwen3.8-flash',defaultModel,'openai/gpt-5.4-mini','openai/gpt-5.4','openai/gpt-5.5'];
+const models=[defaultModel,'deepseek/deepseek-v4.1-flash','qwen/qwen4-max','deepseek/deepseek-v4-pro','xiaomi/mimo-v2.6-flash','qwen/qwen3.8-flash','openai/gpt-5.4-mini','openai/gpt-5.4','openai/gpt-5.5'];
 const presets=[['feedback','VisionTree 产品构想'],['recommend','思维模型推荐该何时更新']];
 function create(transport){
   const token=randomBytes(24).toString('hex');
@@ -36,7 +36,7 @@ function create(transport){
       req.setEncoding('utf8');
       for await(const part of req){data+=part;if(data.length>110000)return json(413,{error:'输入过长'})}
       const x=JSON.parse(data);
-      if(req.url==='/settings')return json(200,{sources,models,methods:catalog,limit:defaultMaxTokens,hasKey:!!process.env.OPENROUTER_API_KEY?.trim()});
+      if(req.url==='/settings')return json(200,{sources,models,defaultModel,methods:catalog,limit:defaultMaxTokens,hasKey:!!process.env.OPENROUTER_API_KEY?.trim()});
       if(!sources.some(([id])=>id===x.name)||!models.includes(x.model)||x.scope!==undefined)
         return json(400,{error:'请刷新页面并选择情景和模型。'});
       const job=prepare(x.name,false,x.model,true,defaultMaxTokens,{compact:true,text:x.text,methodId:x.methodId});

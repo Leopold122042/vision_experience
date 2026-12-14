@@ -1,6 +1,8 @@
 # VisionTree 模型工作室
 
-**P2 独立发现测试**　Windows 下运行 [TEST-OPENROUTER.cmd](TEST-OPENROUTER.cmd)，或看 [离线复算和 OpenRouter 测试说明](discovery/README.md)。这条流程独立于原网页，需要本机私有语料。
+**产品对话建模**　运行 [TEST-WEB.cmd](TEST-WEB.cmd)，预览对话或自填材料，确认后调用 OpenRouter。默认使用 Kimi K2.6（`moonshotai/kimi-k2.6`）。
+
+**终端测试**　Windows 下运行 [TEST-OPENROUTER.cmd](TEST-OPENROUTER.cmd)，或看 [离线复算和 OpenRouter 测试说明](discovery/README.md)。这条流程独立于原网页，需要本机私有语料。
 
 直接用浏览器打开 [index.html](index.html)。选择场景，粘贴用户材料，点「生成模型」。点击图中标题或任意一项可以检查依据、查看原句或编辑文字。手机上从「编辑情景」进入输入区。
 

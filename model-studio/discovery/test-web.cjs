@@ -54,6 +54,7 @@ async function test(){
   }
   await p.selectOption('#methodId','P8');await p.waitForSelector('#view .bubble');
   const request=JSON.parse(await p.textContent('#payload'));
+  assert.equal(request.model,'moonshotai/kimi-k2.6');
   const packet=JSON.parse(request.messages[1].content);
   assert.deepEqual(packet.methods.map(x=>x.id),['P8']);assert.equal(packet.tables,undefined);
   await p.selectOption('#methodId','');
@@ -80,7 +81,7 @@ async function test(){
   assert(aborted&&calls===2);assert.equal(await p.inputValue('#key'),'');
   await p.selectOption('#name','feedback');await p.waitForSelector('#view .bubble');
   assert(await p.isVisible('#methodId'));
-  assert.equal(await p.inputValue('#model'),'qwen/qwen4-max');
+  assert.equal(await p.inputValue('#model'),'moonshotai/kimi-k2.6');
   await p.selectOption('#methodId','S12');
   await p.waitForSelector('#view .bubble');
   assert((await p.textContent('#relNote')).includes('共同障碍'));

@@ -147,7 +147,7 @@ post('/settings',{}).then(r=>r.json()).then(v=>{
  for(const [id,label] of v.sources)el('name').add(new Option(label,id));
  for(const m of methods)el('methodId').add(new Option(m.label+' · '+m.id,m.id));
  for(const m of v.models)el('model').add(new Option(m,m));
- el('model').value='qwen/qwen4-max';
+ el('model').value=v.defaultModel;
  envKey=v.hasKey;if(envKey)el('key').placeholder='已配置环境变量，可留空';refresh();
 }).catch(e=>failure(e.message));
 </script></html>

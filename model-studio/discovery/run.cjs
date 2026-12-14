@@ -80,7 +80,7 @@ async function main(args,previewHash,transport,options={}){
   const noTable=flags.includes('--no-table'),compact=flags.includes('--compact');
   const settings={text:options.text,compact,brief:flags.includes('--brief'),relations:flags.includes('--relations'),methodId:options.methodId};
   const format=route(name,noTable,settings),quick=format==='brief',explore=format==='relations';
-  const model=options.model||process.env.VT_MODEL||(explore?'qwen/qwen4-max':quick?'deepseek/deepseek-v4.1-flash':API.defaultModel);
+  const model=options.model||process.env.VT_MODEL||API.defaultModel;
   const job=prepare(name,flags.includes('--user-only'),model,noTable,options.limit,settings);
   const {body,input,tables}=job;
   const key=(options.key||process.env.OPENROUTER_API_KEY)?.trim();
