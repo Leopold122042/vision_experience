@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VisionTree · 对话审阅</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182a31;--aux:#536770;--line:#dce3e4;--sea:#006e64;--blue:#345eb3;--tea:#8d550f;--bg:#f6f8f8}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1120px;padding:0 26px;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,nav,.tools,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{min-height:64px}header b{font-size:19px;letter-spacing:-.6px}header small{margin-left:auto}
+small,.sub{font-size:13px;color:var(--aux)}
+nav{padding:17px 0;gap:6px}
+button,select{font:inherit;color:inherit;border-radius:7px;cursor:pointer;border:1px solid var(--line);background:white;padding:7px 13px}
+button:hover{border-color:var(--sea);color:var(--sea)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #63a9df;outline-offset:3px}
+nav button{border:1px solid transparent;background:transparent}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);padding:24px 32px}
+h1{font-size:clamp(21px,3vw,30px);letter-spacing:-.55px;margin:9px 0;line-height:1.4}
+p,h2{margin:0}h2{font-size:17px}p{max-width:92ch}
+#kind{font-weight:600;color:var(--sea)}#detail{font-size:15px;color:var(--aux)}
+#ask{background:#eff6f4;color:#175a51;padding:12px 16px;border-radius:8px;margin-top:16px}
+#map{margin:20px 0 8px}
+.chart{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 28px;align-items:center}
+.chart>div{padding:5px 0}
+.name{font-size:14px;font-weight:600}.name small{display:block;font-weight:400}
+.track{height:9px;background:#edf1f3;border-radius:2px;overflow:hidden;margin-top:6px}
+.bar{height:100%;background:var(--blue)}.money{background:var(--sea)}
+.num{font-size:17px;font-weight:600}.fade{text-decoration:line-through;color:var(--aux)}
+.tools{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.tools span{margin-right:auto}
+#trace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
+#trace .panel{padding:20px 24px;min-width:0}
+summary{cursor:pointer;overflow-wrap:anywhere}
+details{margin-top:13px}
+.context{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 14px;background:var(--bg);border-radius:7px;margin-top:8px;color:#324955}
+.item{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item button{flex:none;padding:4px 8px;font-size:13px}
+.item:last-child{border:0}.item details{margin-top:4px;font-size:13px}
+.id{color:var(--sea);font-weight:600;margin-right:8px}
+.item.off .summary{text-decoration:line-through;color:var(--aux)}
+.branch{display:grid;grid-template-columns:1fr 48px 1fr;align-items:stretch;gap:6px;margin:8px 0}
+.branch>div:first-child,.branch>div:last-child{padding:12px 16px;background:#f4f7f9;border-radius:8px;display:flex;justify-content:center;flex-direction:column}
+.branch>div:last-child{background:#eef6f4}
+.arrow{align-self:center;text-align:center;color:var(--sea);font-size:20px}
+.arrow small{font-size:12px;display:block;color:var(--sea)}
+#steps button{display:block;text-align:left;width:100%;margin-top:10px}
+#steps small{display:block}#steps button[aria-pressed=true] small{color:#b6deda}
+#steps button:disabled{cursor:default;background:transparent;color:var(--aux);text-decoration:line-through;border-style:dashed}
+#steps button:disabled small{text-decoration:none}
+#note{margin:12px 0;color:var(--tea)}
+footer{padding:18px 0 35px;color:var(--aux);font-size:13px}
+@media(max-width:730px){main,header>div{padding:0 12px}header>div{gap:6px}header small{width:100%}.panel,#trace .panel{padding:16px}#trace{grid-template-columns:1fr}.chart{grid-template-columns:1fr 1fr;gap:2px 15px}.chart .title{display:none}.chart .name{grid-column:1/-1;padding-top:14px;border-top:1px solid var(--line)}.num:before{content:attr(data-name);display:block;font-size:12px;font-weight:400;color:var(--aux)}nav button{padding:6px 8px}.branch{grid-template-columns:1fr}.arrow{font-size:0}.arrow small:after{content:' ↓'}.tools span{width:100%}.item button{padding:10px 6px}}
+</style>
+<header><div><b>VisionTree</b>　对话审阅 <small>本机私有　/　P2 论文贡献　/　模拟撤证</small></div></header>
+<main><nav aria-label="历史情景"></nav>
+<section class="panel">
+<div class="flex"><span id="kind"></span><small id="count"></small></div>
+<div aria-live="polite"><h1></h1><p id="detail"></p></div>
+<div id="map"></div><p id="ask"></p>
+<div class="tools"><span class="sub" id="state"></span><button id="known">这条我已知道</button><button id="reset">全部恢复</button></div>
+</section>
+<section id="trace">
+<div class="panel"><h2>材料与出处</h2><p class="sub">展开可查原句。暂不采用只影响当前模拟。</p><div id="sources"></div></div>
+<div class="panel"><h2>判断如何成立</h2><p class="sub">选择一条判断查看它的直接依据。</p><div id="steps"></div><p id="note"></p><details><summary>上游经验与检查动作</summary><div class="context" id="method"></div></details></div>
+</section>
+<details class="panel" id="conversation"><summary>查看截至提问时的完整输入</summary><div id="messages"></div></details>
+<footer>仍含个人研究内容，勿公开。历史回复不作为实测证明。<span id="origin"></span></footer></main>
+<script>
+const graphs=/*GRAPHS*/;
+const evaluate=/*FUNCTION*/;
+const $=s=>document.querySelector(s), set=(s,v)=>$(s).textContent=v;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kinds={request:'用户提问',user:'用户要求',reported:'用户陈述',limit:'范围',quoted:'转述意见',history:'助手历史回复',idea:'用户构想',audit:'原始日志复算',verified:'数据复核',interpret:'分析判断',context:'对话回看',hypothesis:'待检验假设'};
+let index=0,exclude=[],known=[],picked=null;
+function chart(rows){
+ const cell=(v,w,name,css)=>'<div><span class="num" data-name="'+name+'">'+esc(v)+'</span><div class="track"><div class="bar '+css+'" style="width:'+w+'%"></div></div></div>';
+ const max=Math.max(...rows.map(e=>Math.abs(e.stats.delta)),1);
+ return '<div class="chart"><div class="title sub">同轮同场景 · 配对范围</div><div class="title sub">前者费用更低的比例</div><div class="title sub">前者平均节费（元 / 幕）</div>'+
+ rows.map(e=>{const s=e.stats;return '<div class="name">'+esc(e.label)+'<small>'+s.wins+' / '+s.n+' 幕</small></div>'+ (exclude.includes(e.id)?'<div class="fade">暂停采用</div><div>—</div>':cell((s.winRate*100).toFixed(1)+'%',100*s.winRate,'前者胜率','')+cell(s.delta.toFixed(2),100*Math.abs(s.delta)/max,'平均节费（元/幕）','money'))}).join('')+'</div><small>同一训练种子下的描述性比较。每幕用后者费用减去前者费用，再取平均。条长表示差额绝对值。</small>';
+}
+function draw(){
+ const g=graphs[index],r=evaluate(g,exclude,known),active=r.active.map(f=>f.id);
+ set('#origin',g.origin||'图中结论来自逐例标注与本地计算。');
+ const f=r.active.find(x=>x.id===picked)||r.focus;
+ const nodes=[...g.evidence,...g.findings],node=id=>nodes.find(x=>x.id===id);
+ const ok=k=>!exclude.includes(k)&&(g.evidence.some(e=>e.id===k)||active.includes(k));
+ const ids=f?f.needs.find(group=>group.every(ok)):[];
+ set('#kind',g.relation+'　/　'+g.topic);
+ set('#count',g.messageCount+' 条消息 · 截至 '+g.through);
+ set('h1',f?f.title:r.active.length?'当前判断已读完':'剩余材料不足以支撑原判断');
+ set('#detail',f?f.limit:'原始记录仍然保留，可在下方逐项复核或恢复。');
+ set('#ask',exclude.length&&(!ok('q')||!f)?'模拟中　恢复用户问题和必要材料后再检查关联。':'下一问　'+g.ask);
+ if($('#messages').dataset.source!==g.id){
+  $('#messages').dataset.source=g.id;
+  $('#messages').innerHTML=g.messages.map(m=>'<details><summary>'+esc(m.id)+' · '+(m.role==='user'?'用户':'历史助手')+'</summary><div class="context">'+esc(m.text)+'</div></details>').join('');
+ }
+ const depends=new Set(ids);
+ for(const step of [...g.findings].reverse())if(depends.has(step.id))
+    for(const key of step.needs.find(set=>set.every(ok))||[])depends.add(key);
+ const rows=g.evidence.filter(x=>x.stats&&(!g.origin||depends.has(x.id)));
+ $('#map').innerHTML=rows.length&&f&&['verified','interpret'].includes(f.type)?chart(rows):ids.map(k=>{
+  const n=node(k);return '<div class="branch"><div><small>'+esc(k)+' · '+esc(kinds[n.kind||n.type])+'</small><b>'+esc(n.label||n.title)+'</b></div><div class="arrow"><small>'+(n.kind==='history'||n.kind==='quoted'?'待核':'关联')+'</small>→</div><div>'+esc(n.detail||n.limit)+'</div></div>'}).join('');
+ set('#state','本次问题　'+g.question);
+ $('#known').disabled=!f||known.includes(f.id);
+ $('#known').onclick=()=>{known.push(f.id);picked=null;draw()};
+ const open=[...document.querySelectorAll('details[open][data-ref]')].map(x=>x.dataset.ref);
+ $('#sources').innerHTML=g.evidence.map(e=>{
+  let off=exclude.includes(e.id);return '<div class="item '+(off?'off':'')+'"><div><span class="id">'+esc(e.id)+'</span><b class="summary">'+esc(e.label)+'</b><details data-ref="'+esc(e.id)+'" '+(open.includes(e.id)?'open':'')+'><summary>'+esc(kinds[e.kind])+' · '+esc(e.span.source)+'</summary><div class="context">'+esc(e.span.quote)+'</div></details></div><button data-remove="'+esc(e.id)+'">'+(off?'恢复':'暂不采用')+'</button></div>'}).join('');
+ $('#steps').innerHTML=g.findings.map(x=>'<button data-step="'+esc(x.id)+'" aria-pressed="'+(f?.id===x.id)+'" '+(!active.includes(x.id)?'disabled':'')+'><small>'+esc(x.id)+' · '+esc(kinds[x.type])+'　'+esc(x.needs.map(set=>set.join(' + ')).join(' 或 '))+(known.includes(x.id)?' · 已知':'')+(!active.includes(x.id)?' · 已撤回':'')+'</small>'+esc(x.title)+'</button>').join('');
+ set('#note',exclude.length?'暂不采用 '+exclude.join('、')+'，'+(g.findings.length-active.length)+' 项判断失去依据。':'对话问题用来确定检查方向，不能证明实验结果。');
+ set('#method',g.method.id+' · '+g.method.name+' / '+g.method.source+'\n\n团队练习\n'+g.method.exercise+'\n\n适用边界\n'+g.method.boundary);
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+function reset(){exclude=[];known=[];picked=null;document.querySelectorAll('details').forEach(d=>d.open=false);draw()}
+$('nav').innerHTML=graphs.map((g,i)=>'<button data-case="'+i+'">'+(i+1)+'　'+esc(g.topic)+'</button>').join('');
+$('nav').onclick=e=>{if(e.target.dataset.case!=null){index=Number(e.target.dataset.case);reset()}};
+$('#sources').onclick=e=>{let k=e.target.dataset.remove;if(k){exclude=exclude.includes(k)?exclude.filter(x=>x!==k):[...exclude,k];picked=null;draw();[...document.querySelectorAll('[data-remove]')].find(b=>b.dataset.remove===k).focus({preventScroll:true})}};
+$('#steps').onclick=e=>{const el=e.target.closest('button');if(el){picked=el.dataset.step;draw();[...document.querySelectorAll('[data-step]')].find(x=>x.dataset.step===picked).focus({preventScroll:true})}};
+$('#reset').onclick=reset;draw();
+</script></html>
