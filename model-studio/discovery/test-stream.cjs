@@ -26,6 +26,19 @@ async function test(){
   assert.deepEqual(ans.proposal,a);assert.equal(ans.usage.cost,0.1);assert.equal(info.keepalives,1);
   assert.equal(events.find(e=>e.stage==='draft').title,a.headline);
   assert(info.first_content_ms!==null&&info.body_complete);
+  const first={anchor:'S1',link:'S3',mechanism:'两个版本计算耗时的起点不同。',kind:'conflict',aInsight:'门槛改变可能使原有的差异消失。',hFocus:3,fNodes:[{text:'包含 ] 与引号 " 的原句'}]};
+  const complete={...first,test:'谁被排除？',pivot:'先问谁能参与。'};
+  const pieces=Array.from(JSON.stringify(complete),c=>Buffer.from(event({content:c})));
+  const previews=[],drafts=[];
+  const streamed=await send(body,key,async()=>response([...pieces,Buffer.from(event({},'stop'))]),
+    {timeouts,onNodes:p=>previews.push(p),onProgress:e=>drafts.push(e)});
+  assert.deepEqual(streamed.proposal,complete);
+  assert.deepEqual(previews,[first]);
+  assert.equal(drafts.find(d=>d.insight).title,first.aInsight);
+  const review=[],summary={...first,kind:'review',mechanism:'',aInsight:'旧版测试更快。'};
+  await send(body,key,async()=>response([Buffer.from(event({content:JSON.stringify(summary)},'stop'))]),
+    {timeouts,onProgress:e=>review.push(e)});
+  assert.equal(review.find(e=>e.stage==='draft').insight,false);
   for(const kind of ['headers','first','idle','total']){
     const d={};let partial;
     await assert.rejects(send(body,key,async(url,{signal})=>{

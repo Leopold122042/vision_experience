@@ -41,7 +41,7 @@ function create(transport){
         return json(400,{error:'请刷新页面并选择情景和模型。'});
       const job=prepare(x.name,false,x.model,true,defaultMaxTokens,{compact:true,text:x.text,methodId:x.methodId});
       const fingerprint=hash(job.body);
-      if(req.url==='/preview')return json(200,{fingerprint,body:job.body,stats:job.context.stats,count:job.input.messages.length,
+      if(req.url==='/preview')return json(200,{fingerprint,body:job.body,stats:job.context.stats,match:job.matchMs,count:job.input.messages.length,
         bytes:Buffer.byteLength(JSON.stringify(job.body))});
       if(req.url!=='/live'||fingerprint!==x.confirm)return json(409,{error:'请先检查最新的请求预览。'});
       if(busy)return json(409,{error:'已有一个请求正在运行，请稍候。'});
@@ -52,9 +52,10 @@ function create(transport){
       const args=['live',x.name,'--compact','--no-table'];
       let failed;
       try{
-        const {html,info}=await main(args,fingerprint,transport,{methodId:x.methodId,key:x.key,model:x.model,text:x.text,
+        const {html,info}=await main(args,fingerprint,transport,{prepared:job,previewGraph:true,methodId:x.methodId,key:x.key,model:x.model,text:x.text,
           limit:defaultMaxTokens,signal:ctrl.signal,onProgress:emit,onError:e=>{failed=e}});
         emit({stage:'complete',html,
+          map:info.preview_ms,last:info.last_content_ms,match:info.match_ms,insight:info.insight_ms,provider:info.provider,input:info.usage?.prompt_tokens,output:info.usage?.completion_tokens,
           headers:info.headers_ms,elapsed:info.elapsed_ms,graph:info.graph_ms,first:info.first_content_ms,cost:info.usage?.cost});
       }catch{
         emit({stage:'error',timing:failed,error:failed?'['+failed.stage+'] '+failed.message:'请求未完成，请重新检查输入和预览。'});

@@ -12,7 +12,7 @@ assert.deepEqual(packet.messages.map(x=>x.turn),[1,1,1,2]);
 assert.deepEqual(packet.messages.map(x=>x.role),['user','assistant','assistant','user']);
 assert(packet.messages[1].excerpt&&packet.messages[1].text.includes(clue));
 assert(packet.messages.at(-1).text.includes('其实新版完成率下降了'));
-assert.equal(packet.methods.length,1);
+assert.equal(packet.locked,'P8');assert.equal(packet.methods[0].id,'P8');
 assert.deepEqual(compress(j.input),j.context);
 assert(j.context.stats.kept<200);
 for(const p of j.context.parts){

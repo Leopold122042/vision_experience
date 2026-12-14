@@ -39,7 +39,7 @@ function prepare(name,userOnly=false,model=API.defaultModel,noTable=false,limit=
   }
   const messages=d.messages.filter(m=>!userOnly||m.role==='user');
   const input=D.cut({...d,messages},d.through);
-  const method=read(path.resolve(__dirname,'../../handoff/dataset.json')).methods.P2;
+  const method=require('./methods.cjs').raw.P2;
   assert.equal(method.source.id,'7AD825AF');
   const analysis=name==='paired'&&!noTable?scan(read(path.join(root,'measurements.json')),['G0','G1','G2']):{tables:[],reversals:[]};
   const body=API.request(input,method,analysis.tables,model,limit);
@@ -81,7 +81,8 @@ async function main(args,previewHash,transport,options={}){
   const settings={text:options.text,compact,brief:flags.includes('--brief'),relations:flags.includes('--relations'),methodId:options.methodId};
   const format=route(name,noTable,settings),quick=format==='brief',explore=format==='relations';
   const model=options.model||process.env.VT_MODEL||API.defaultModel;
-  const job=prepare(name,flags.includes('--user-only'),model,noTable,options.limit,settings);
+  const job=options.prepared??prepare(name,flags.includes('--user-only'),model,noTable,options.limit,settings);
+  if(job.route!==format||job.body.model!==model||job.input.id!==name)throw Error('请求设置发生变化，请重新预览。');
   const {body,input,tables}=job;
   const key=(options.key||process.env.OPENROUTER_API_KEY)?.trim();
   const redact=text=>key&&key.length>=8?text.replaceAll(key,'[REDACTED]'):text;
@@ -108,7 +109,7 @@ async function main(args,previewHash,transport,options={}){
     if(!graph){console.log('未发现相反排序或没有可用的配对数据。没有生成结论。');return}
     return {graph,html:render(graph,'仅本地数值扫描，未调用模型。')};
   }
-  const info={stage:'preflight',requested_model:body.model,max_tokens:body.max_tokens,
+  const info={stage:'preflight',match_ms:job.matchMs,requested_model:body.model,max_tokens:body.max_tokens,
     http_status:null,body_complete:false,error:null};
   let proposal;
   try{
@@ -119,7 +120,19 @@ async function main(args,previewHash,transport,options={}){
       console.log((e.ms/1000).toFixed(1)+'s',label,e.title?redact(e.title):e.chars+' 字');
     });
     const sentAt=performance.now();
-    const answer=await API.send(body,key,transport,{info,signal:options.signal,onProgress});
+    const onNodes=explore&&options.previewGraph?partial=>{
+      try{
+        const issues=[],draft=relations.assemble(job,partial,issues);
+        if(draft.reviewOnly||draft.missing.length||draft.focusId!=='N'+partial.hFocus)return;
+        draft.generator=body.model;
+        const html=page(draft,input,'初版图 · 追问与方法说明尚未完成');
+        info.preview_ms=Math.round(performance.now()-sentAt);
+        onProgress({stage:'map',html,ms:info.preview_ms});
+      }catch{
+        // A provider may reorder keys. Always validate the complete response separately.
+      }
+    }:undefined;
+    const answer=await API.send(body,key,transport,{info,signal:options.signal,onProgress,onNodes});
     proposal=answer.proposal;
     info.stage='validate';
     info.issues=[];
@@ -136,7 +149,7 @@ async function main(args,previewHash,transport,options={}){
     const message=redact((info.issues?.join('；')||e.message).slice(0,320));
     const failure={stage:info.stage,message,elapsed:info.elapsed_ms,status:info.http_status,timeout:info.timeout_kind,headers:info.headers_ms,first:info.first_content_ms,chars:info.output_chars,keepalives:info.keepalives,reasoning:info.reasoning_seen};
     if(info.stage==='validate'&&Array.isArray(proposal?.fNodes)){
-      failure.unverified=proposal.fNodes.slice(0,4).map(n=>n?.text).filter(t=>typeof t==='string')
+      failure.unverified=[proposal.aInsight,...proposal.fNodes.slice(0,4).map(n=>n?.text)].filter(t=>typeof t==='string')
         .map(t=>redact(t).slice(0,100));
     }
     options.onError?.(failure);

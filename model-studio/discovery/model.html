@@ -74,6 +74,16 @@ details p{white-space:pre-wrap;margin-top:8px}
 .evidence{border-top:1px solid var(--border);padding-top:12px;margin-top:12px;font-size:14px}
 .off{text-decoration:line-through;color:var(--muted)}
 footer{margin:14px 2px}
+#challenge{margin-top:9px;padding:9px 12px;border-radius:9px;background:#f2f8f6;border:1px solid #d8e9e2}
+#challenge summary{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-weight:500;font-size:14px;color:#133d38;align-items:center}
+#challenge summary small{grid-column:1/-1;color:#006c59;font-size:12px;font-weight:650}
+#challenge p{border-top:1px solid #cde4dc;margin:9px 0 0;padding-top:8px;font-size:14px;color:#294b43}
+#basis{margin:5px 0 0;border:0;padding:3px 5px;color:#415569;font-size:13px}
+#basis summary{font-size:12px;flex-wrap:nowrap;gap:6px;color:#43586b}
+#basis.attention summary{color:#945000}
+#basis p{padding-left:9px;border-left:2px solid #bbcbd7}
+#basis .why{font-size:14px;color:var(--text);border-color:var(--sea)}
+body.expanded #basis,body.expanded #challenge{display:none}
 #partial{font-size:13px;color:#8d4918;background:#fff4dc;border-radius:6px;padding:6px 10px;margin-top:8px}
 #trace{margin-top:8px;font-size:13px}
 #trace p{border-left:2px solid #a3b8c4;padding-left:9px;white-space:pre-wrap}
@@ -113,6 +123,9 @@ h1{font-size:23px;margin:8px 0 5px}
 #methodBar span{color:#4d5673;font-size:12px;line-height:1.45;font-weight:500}
 #methodBar:after{content:'⌄';margin-left:auto;color:#5e52a0}
 #methodBar[aria-expanded=true]:after{content:'⌃'}
+#methodWhy{white-space:pre-line}
+#methodBar em{font-size:12px;font-style:normal;color:#007268;font-weight:600}
+#contribution{color:#11665e;font-size:13px}
 #methodWhy{font-size:13px;line-height:1.6;background:#f6f5ff;border-radius:8px;padding:10px;color:#3e4065;margin-top:8px}
 #spot{font-size:14px;margin-top:10px;padding:7px 10px;gap:8px}
 #spot b,#spot button{font-size:12px}
@@ -168,10 +181,12 @@ footer{font-size:12px}
 <header>
 <div class="row"><span class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20V10M5 7v4q0 4 7 4m7-8v4q0 4-7 4"/><circle cx="5" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="12" cy="8" r="2.2"/></svg>VisionTree</span><small id="engine"></small></div>
 <h1></h1><div class="goal"><b>模型目标</b><span id="goal"></span></div>
-<button id="methodBar" aria-controls="methodWhy" aria-expanded="false"><strong></strong><span></span></button>
+<button id="methodBar" aria-controls="methodWhy" aria-expanded="false"><strong></strong><span></span><em></em></button>
 <p id="methodWhy" hidden></p>
 <p id="partial" hidden></p>
 <div id="spot" class="relation"><b></b><h2></h2><button id="focus">定位到图中 ↘</button></div>
+<details id="basis" hidden><summary></summary><div></div></details>
+<details id="challenge" hidden><summary><small>换个条件想一想</small><span></span></summary><p></p></details>
 </header>
 <div id="top" class="row">
 <div class="keys"></div>
@@ -181,7 +196,7 @@ footer{font-size:12px}
 </div></div>
 <div id="port" tabindex="0" aria-label="模型图。拖动平移，滚轮或双指缩放，也可用方向键和加减键"><div id="world"></div></div>
 <div id="content" hidden></div>
-<div id="inspect" hidden><div class="row"><b id="insTitle"></b><button id="close">取消聚焦</button></div><p id="insText"></p><div id="read"></div><details id="trace" hidden><summary></summary><div></div></details></div>
+<div id="inspect" hidden><div class="row"><b id="insTitle"></b><button id="close">取消聚焦</button></div><p id="insText"></p><p id="contribution" hidden></p><div id="read"></div><details id="trace" hidden><summary></summary><div></div></details></div>
 <div class="foot"><small id="state"></small><div class="tools"><button id="seen">这条我已知道</button><button id="reset">恢复全部</button></div></div>
 </article>
 <details id="issues" hidden><summary>校验记录</summary><div></div></details>
@@ -365,10 +380,37 @@ function highlight(){
  if(selected){
    $('#insTitle').textContent=[node(selected).step,labels[node(selected).role]].filter(Boolean).join(' · ');
    $('#insText').textContent=node(selected).text;
+   const extra=(g.method.support||[]).filter(m=>m.target===selected);
+   $('#contribution').hidden=!extra.length;
+   $('#contribution').textContent=extra.map(m=>m.label+' · '+m.added).join(' ');
    showTrace(selected);
    $('#read').innerHTML=edges.filter(e=>active.has(e.from)&&active.has(e.to)).map(e=>
      '<p><small>'+esc(e.from===selected?'→ '+e.verb:'← '+e.verb)+'</small>　'+esc(node(e.from===selected?e.to:e.from).text)+'</p>').join('');
  }
+}
+function showBasis(){
+ const box=$('#basis'),b=g.basis;
+ box.hidden=!b||b.target!==focus?.id||!active.has(b.target);
+ if(box.hidden){box.open=false;return}
+ const cross=b.turns.length>1;
+ const who=b.overlap?.role==='assistant'?'历史助手':'用户原话';
+ const label=cross?'第 '+b.turns.join('、')+' 轮':b.ids.length<2?'仅一条主要依据':b.ids.every(id=>g.evidence.find(e=>e.id===id)?.kind==='user')?'同轮两条原话':'两条依据';
+ box.classList.toggle('attention',!!b.overlap);
+ $('#basis summary').textContent=b.overlap?'与'+who+'表述相近 · 查看依据':label+' · '+(b.why?'为什么这样推断':'查看依据，推断待核对');
+ const list=$('#basis div');
+ list.replaceChildren();
+ function line(text,style){
+   const p=document.createElement('p');
+   if(style)p.className=style;
+   p.textContent=text;
+   list.append(p);
+ }
+ if(b.why)line(b.why,'why');
+ for(const id of b.ids){
+   const e=g.evidence.find(e=>e.id===id);
+   if(e)line(e.label+'　'+e.detail);
+ }
+ if(b.overlap)line(who+' '+b.overlap.source+'　'+b.overlap.quote);
 }
 function draw(){
  const r=evaluate(g,exclude,known);
@@ -377,6 +419,11 @@ function draw(){
  const candidates=r.active.filter(n=>(!map||node(n.id))&&!known.includes(n.id)&&(!n.role||n.type!=='context'));
  focus=candidates.find(n=>n.id===g.focusId)||candidates.at(-1);
  const role=focus?.role||'relation';
+ const used=(g.method.support||[]).filter(m=>active.has(m.target));
+ $('#methodBar em').textContent=used.length?'＋ '+used.map(m=>m.label).join('、'):'';
+ $('#methodBar em').hidden=!used.length;
+ if(g.method.reason)$('#methodWhy').textContent=['主方法 · '+g.method.domain+' / '+g.method.label+' '+g.method.id,g.method.reason,
+ ...used.map(m=>'辅助 · '+m.domain+' / '+m.label+' '+m.id+' → '+m.step+'\\n'+m.added)].join('\\n');
  const missing=map?.compact&&g.method.steps?.filter((step,i)=>g.missing?.includes(step)||node('N'+(i+1))&&!active.has('N'+(i+1)))||[];
  $('#partial').hidden=!missing.length;
  if(missing.length)$('#partial').textContent='“'+missing.join('”“')+'”缺少可用依据，当前图仅展示其余部分。';
@@ -384,6 +431,14 @@ function draw(){
  $('#spot').classList.toggle('notice',!focus);
  $('#spot b').textContent=focus?labels[role]:'当前状态';
  $('h2').textContent=focus?.title||(g.reviewOnly&&!exclude.length?'这张图只整理了原有信息，尚无新发现。':known.length&&r.active.length?'已标记看过当前发现':'剩余材料不足以支撑原判断');
+ showBasis();
+ const challenge=$('#challenge');
+ challenge.hidden=!g.insight||g.insight.target!==focus?.id||!active.has(g.insight.target);
+ if(challenge.hidden)challenge.open=false;
+ else{
+   $('#challenge span').textContent=g.insight.test;
+   $('#challenge p').textContent=g.insight.pivot;
+ }
  $('#focus').hidden=!map||!focus;
  $('#seen').disabled=!focus;
  $('#state').textContent=exclude.length?'已撤去 '+exclude.length+' 条材料，'+(g.findings.length-r.active.length)+' 项已失去依据':map?'点节点查看关联和依据':'同批配对的描述性比较，不能据此判断因果或显著性。';
@@ -416,7 +471,7 @@ const label=method.label||(paired?'分组对照':'证据汇合');
 const guide=method.guide||(paired?'按相同口径比较两组的胜率与节费。':'看看哪些原始材料支撑这条判断。');
 $('#methodBar strong').textContent=label;
 $('#methodBar span').textContent=guide;
-$('#methodWhy').textContent=method.reason?method.id+' · '+method.reason:paired?'先匹配同轮同场景，再比较两个分组的费用。':'每条判断须能找到材料来源，撤去依据可检查其依赖。';
+if(!method.reason)$('#methodWhy').textContent=paired?'先匹配同轮同场景，再比较两个分组的费用。':'每条判断须能找到材料来源，撤去依据可检查其依赖。';
 $('#methodBar').onclick=()=>{const open=$('#methodWhy').hidden;$('#methodWhy').hidden=!open;$('#methodBar').setAttribute('aria-expanded',String(open))};
 if(map){
  if(map.compact)document.body.classList.add('compact');

@@ -4,7 +4,7 @@ const limits={headers:45000,first:90000,idle:45000,total:150000,notice:22000};
 const why={headers:'未收到响应头',first:'尚未收到模型正文',idle:'模型正文中断',total:'总耗时达到上限'};
 
 // Return a normal chat completion to keep the same validators for SSE and JSON.
-async function receive(endpoint,body,key,transport,{info,saveRaw,signal,onProgress=()=>{},timeouts={}}){
+async function receive(endpoint,body,key,transport,{info,saveRaw,signal,onProgress=()=>{},onNodes,timeouts={}}){
   const budget={...limits,...timeouts}, begin=performance.now(), elapsed=()=>Math.round(performance.now()-begin);
   const controller=new AbortController();
   const stop=()=>controller.abort(new Error('用户已取消请求'));
@@ -34,12 +34,29 @@ async function receive(endpoint,body,key,transport,{info,saveRaw,signal,onProgre
     if(!chunk.trim())return;
     if(info.first_content_ms===null){info.first_content_ms=elapsed();event('content')}
     info.output_chars=text.length;
+    info.last_content_ms=elapsed();
     if(!draft){
-      const m=text.match(/"(?:headline|eInsight|bGoal)"\s*:\s*("(?:[^"\\]|\\.)*")/);
+      const m=text.match(/"(?:headline|eInsight|aInsight|bGoal)"\s*:\s*("(?:[^"\\]|\\.)*")/);
       if(m){
         let title;
         try{title=JSON.parse(m[1])}catch{}
-        if(title){draft=true;info.draft_ms=elapsed();event('draft',{title:title.slice(0,140)})}
+        if(typeof title==='string'&&title){
+          draft=true;info.draft_ms=elapsed();
+          const insight=m[0].startsWith('"aInsight"')&&!/"kind"\s*:\s*"review"/.test(text);
+          if(insight)info.insight_ms=info.draft_ms;
+          event('draft',{title,insight});
+        }
+      }
+    }
+    // A valid prefix ending at the closed fNodes array is enough to preview.
+    // Never invent closing brackets for a partial array, or treat this as completion.
+    if(onNodes&&sse&&chunk.includes(']')&&text.includes('"fNodes"')&&text.length<64000){
+      for(let at=text.indexOf(']',Math.max(0,text.length-chunk.length));at!==-1;at=text.indexOf(']',at+1)){
+        let part;
+        try{part=JSON.parse(text.slice(0,at+1)+'}')}catch{continue}
+        if(!Array.isArray(part.fNodes)||!Number.isInteger(part.hFocus)||!part.aInsight)continue;
+        info.nodes_ms=elapsed();
+        onNodes(part);onNodes=null;break;
       }
     }
     if(text.length-lastContent>=120){event('progress');lastContent=text.length}

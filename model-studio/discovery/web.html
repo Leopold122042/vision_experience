@@ -13,6 +13,8 @@ aside{gap:11px}
 @media(min-width:761px) and (min-height:810px){aside{position:sticky;top:12px}}
 #back{display:none}
 @media(max-width:760px){body.showing #back{display:inline-block}}
+#candidates{margin:0;font-size:13px}#candidates p{margin:7px 0;overflow-wrap:anywhere}
+#candidates b{color:#274c52}#candidates small{display:block}
 </style>
 <header><div><b>VisionTree</b> 独立发现测试</div><span class="sub">本机工作室</span></header>
 <main>
@@ -34,6 +36,7 @@ aside{gap:11px}
 <div id="summary">准备中</div><div id="preview"></div><p class="sub" id="loc"></p><details id="unverified" hidden><summary>查看已收到的模型原句 · 结构或引用未通过核验</summary><pre id="unverifiedText"></pre></details><button id="back">返回输入区</button></section>
 <iframe id="result" title="可撤证模型图" sandbox="allow-scripts" hidden></iframe>
 <section id="material"><div class="row"><h2>压缩对话 · 发送预览</h2><small id="meta"></small></div>
+<details id="candidates" hidden><summary></summary><div></div></details>
 <div id="view"></div>
 <details><summary>检查完整请求</summary><pre id="payload"></pre></details></section>
 </div>
@@ -54,7 +57,12 @@ const set=(id,value)=>el(id).textContent=value;
 let pending=null,hash='',rev=0,delay,envKey=false;
 const seconds=n=>(n/1000).toFixed(1)+' s';
 function ready(){el('send').disabled=!!pending||!hash||!el('confirm').checked||(!envKey&&!el('key').value.trim())}
-function failure(msg){el('status').setAttribute('data-error','');set('status',el('unverified').hidden?'本次未生成':'已收到正文，核验未通过');set('summary',msg);set('preview','')}
+function showGraph(html,preview){
+ const previous=el('result'),frame=previous.cloneNode(false);
+ frame.style.height='';frame.hidden=false;frame.inert=preview;frame.srcdoc=html;
+ previous.replaceWith(frame);
+}
+function failure(msg){el('result').hidden=true;el('status').setAttribute('data-error','');set('status',el('unverified').hidden?'本次未生成':'已收到正文，核验未通过');set('summary',msg);set('preview','')}
 function clearUnverified(){
  el('unverified').hidden=true;el('unverified').open=false;set('unverifiedText','');
 }
@@ -63,8 +71,9 @@ function refresh(){
  document.body.classList.remove('showing');
  const id=++rev, x=params();clearTimeout(delay);hash='';el('confirm').checked=false;ready();
  el('editor').hidden=x.name!=='custom';
+ el('candidates').hidden=true;
  const m=methods.find(m=>m.id===x.methodId);
- set('relNote',m?m.guide+' '+m.steps.join(' · '):'从 10 种方法中匹配一种，用 3–4 个节点解释最重要的发现。');
+ set('relNote',m?m.guide+' '+m.steps.join(' · '):'从 '+methods.length+' 张卡选一个主方法，可跨领域补充视角。');
  el('status').removeAttribute('data-error');el('result').hidden=true;el('result').removeAttribute('srcdoc');
  for(const k of ['view','payload','meta','loc','preview'])set(k,'');
  set('clock','0.0 s');set('status','检查输入');set('summary','预览在本机生成，不会发起模型请求。');
@@ -75,6 +84,17 @@ function refresh(){
     if(v.error)throw Error(v.error);
     hash=v.fingerprint;
     const packet=JSON.parse(v.body.messages[1].content);
+    const list=el('candidates');
+    list.hidden=false;
+    list.querySelector('summary').textContent='查看 '+packet.methods.length+' 张初筛卡 · '+(packet.locked?'已指定主方法':'待模型选择');
+    list.querySelector('div').replaceChildren(...packet.methods.map(card=>{
+      const row=document.createElement('p'),label=document.createElement('b'),hint=document.createElement('small');
+      label.textContent=(card.id===packet.locked?'主方法 · ':'')+card.domain+' / '+card.label+' · '+card.id;
+      hint.textContent=card.check;row.append(label,hint);return row;
+    }));
+    const note=document.createElement('small');
+    note.textContent='另有 '+packet.otherMethods.split('\\n').length+' 张卡以索引参与匹配。'+(packet.locked?'主方法固定，仍可补充其他方法。':'模型可以改选索引中的方法。');
+    list.querySelector('div').append(note);
     for(const m of packet.messages){
       const div=document.createElement('div'),label=document.createElement('b');
       div.className='bubble'+(m.role==='assistant'?' other':'');
@@ -82,7 +102,7 @@ function refresh(){
       div.append(label,document.createElement('br'),document.createTextNode(m.text));el('view').append(div);
     }
     set('payload',JSON.stringify(v.body,null,2));set('meta',v.stats.turns+' 轮 · '+v.count+' 条消息 · 原文 '+v.stats.original+' 字 → 保留 '+v.stats.kept+' 字');
-    set('status','等待确认');set('summary','约 '+(v.bytes/1024).toFixed(1)+' KB · '+v.body.max_tokens+' 输出上限 · 仅发送一次');
+    set('status','等待确认');set('summary','本地选卡 '+v.match.toFixed(1)+' ms · 约 '+(v.bytes/1024).toFixed(1)+' KB · '+v.body.max_tokens+' 输出上限 · 仅发送一次');
     set('loc','本机按轮提取原句，优先保留转折、约束和修正。请核对节选，历史助手的说法仅供参考。');ready();
   }catch(e){if(id===rev)failure(e.message)}
  },150);
@@ -111,9 +131,13 @@ el('send').onclick=async()=>{
         set('status','仍在等待');
         set('summary',(v.reasoning?'已收到推理信号':v.connected?'已连接，收到 '+v.keepalives+' 次心跳':'尚未连接')+' · 尚无正文，继续等待，不会重复提交。');
       }
-      if(v.stage==='content'||v.stage==='progress'){set('status','正在生成');set('summary','已收到 '+v.chars+' 个正文字符，完成后核验引用。')}
-      if(v.stage==='draft')set('preview','待核验 · '+v.title);
+      if(el('result').hidden&&(v.stage==='content'||v.stage==='progress')){set('status','正在生成');set('summary','已收到 '+v.chars+' 个正文字符，完成后核验引用。')}
+      if(v.stage==='draft')set('preview',(v.insight?'初步发现 · 引用待核验':'待核验')+'　'+v.title);
 
+      if(v.stage==='map'){
+        showGraph(v.html,true);set('preview','');
+        set('status','初版图已生成');set('summary',seconds(v.ms)+' · 正在补充追问和方法说明，完成后可交互。');
+      }
       if(v.stage==='error'){
         const d=v.timing;
         if(d?.unverified?.length){
@@ -125,11 +149,11 @@ el('send').onclick=async()=>{
       }
       if(v.stage==='complete'){
         ended=true;set('status','模型图已生成');set('preview','');
-        set('summary','响应头 '+seconds(v.headers)+' · 首段正文 '+seconds(v.first)+' · 服务端出图 '+seconds(v.graph)+(v.cost!=null?' · $'+v.cost:''));
+        set('summary',(v.insight!=null?'初步发现 '+seconds(v.insight):'首段正文 '+seconds(v.first))+(v.map!=null?' · 初版图 '+seconds(v.map):'')+' · 完整出图 '+seconds(v.graph)+(v.cost!=null?' · $'+v.cost:''));
+        set('loc',[v.provider,'本地选卡 '+v.match.toFixed(1)+' ms','响应头 '+seconds(v.headers),'首段正文 '+seconds(v.first),
+          '正文生成 '+seconds(Math.max(0,(v.last??v.elapsed)-v.first)),'收尾 '+seconds(Math.max(0,v.elapsed-(v.last??v.elapsed))),v.input!=null?'输入 '+v.input+' / 输出 '+v.output+' tokens':''].filter(Boolean).join(' · '));
         document.body.classList.add('showing');
-        // Replace the hidden browsing context so stale resize events cannot mask the new graph.
-        const previous=el('result'),frame=previous.cloneNode(false);
-        frame.style.height='';frame.hidden=false;frame.srcdoc=v.html;previous.replaceWith(frame);
+        showGraph(v.html,false);
         if(matchMedia('(max-width:760px)').matches)el('right').scrollIntoView({block:'start'});
       }
     }
@@ -145,7 +169,11 @@ el('custom').oninput=refresh;el('key').oninput=ready;el('confirm').onchange=read
 post('/settings',{}).then(r=>r.json()).then(v=>{
  methods=v.methods;
  for(const [id,label] of v.sources)el('name').add(new Option(label,id));
- for(const m of methods)el('methodId').add(new Option(m.label+' · '+m.id,m.id));
+ for(const domain of new Set(methods.map(m=>m.domain))){
+   const group=document.createElement('optgroup');group.label=domain;
+   for(const m of methods.filter(m=>m.domain===domain))group.append(new Option(m.label+' · '+m.id,m.id));
+   el('methodId').append(group);
+ }
  for(const m of v.models)el('model').add(new Option(m,m));
  el('model').value=v.defaultModel;
  envKey=v.hasKey;if(envKey)el('key').placeholder='已配置环境变量，可留空';refresh();

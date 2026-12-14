@@ -26,10 +26,10 @@ assert.equal(A.assemble(job,bad,issues).findings.length,2);assert.equal(issues.l
 bad.fNodes[1].refs=['S4'];assert.throws(()=>A.assemble(job,bad));
 const {compile}=require('./layout.cjs');
 const {catalog}=require('./methods.cjs');
-assert.equal(catalog.length,10);
+assert.equal(catalog.length,40);
 for(const m of catalog){
  const j=R.prepare('custom',true,'qwen/qwen4-max',true,undefined,{text,relations:true,methodId:m.id});
- assert.deepEqual(JSON.parse(j.body.messages[1].content).methods.map(c=>c.id),[m.id]);
+ assert.equal(JSON.parse(j.body.messages[1].content).locked,m.id);
  const test=A.assemble(j,{...proposal,cMethod:m.id,fNodes:m.steps.map((_,i)=>proposal.fNodes[i%3])});
  const map=compile(test);
  assert.equal(map.nodes.length,m.steps.length);
@@ -40,7 +40,7 @@ for(const m of catalog){
    assert(Math.abs(a.x-b.x)>=(a.width+b.width)/2||Math.abs(a.y-b.y)>=(a.height+b.height)/2);
  if(m.id!=='P8')assert.throws(()=>A.assemble(j,proposal));
 }
-assert.equal(job.body.response_format.json_schema.schema.properties.fNodes.maxItems,4);
+assert.equal(job.body.response_format.json_schema.schema.properties.fNodes.maxItems,3);
 const schema=job.body.response_format.json_schema.schema.properties;
 assert.equal(schema.fNodes.items.properties.text.maxLength,undefined);
 assert.equal(schema.bGoal.maxLength,undefined);
