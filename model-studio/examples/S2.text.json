@@ -1,0 +1,89 @@
+{
+  "format": "visiontree.text/1",
+  "method": "S2",
+  "name": "注册原型 · 方案评审模型",
+  "question": "先试哪个方案",
+  "goal": "判断「注册原型」的两套方案是否可比，区分完成率、偏好和工期对试点选择的影响。",
+  "why": "两组各 20 人，A 组多 4 人完成任务。受访者更喜欢 B 的视觉设计。留存效果仍未知。",
+  "center": {
+    "key": "core",
+    "label": "评审主张",
+    "role": "明确在何种标准下可以偏向某个方案，或为什么现有证据还不足以选择。",
+    "insight": "按完成率看，优先试点 A",
+    "meaning": "两组各 20 人，A 组多 4 人完成任务。受访者更喜欢 B 的视觉设计。留存效果仍未知。",
+    "editLabel": ""
+  },
+  "parts": [
+    {
+      "key": "behavior",
+      "label": "行为表现",
+      "role": "用同一任务中的可观察表现检验设计，分清完成人数和完成率。",
+      "insight": "A 组完成率比 B 组高 20 个百分点",
+      "meaning": "A 组完成率 90%，B 组完成率 70%。比较限定在本次任务和样本内。",
+      "signal": "A 18/20   B 14/20",
+      "state": "inference",
+      "statusLabel": "判断",
+      "relation": "supports",
+      "relationLabel": "支撑",
+      "metrics": [
+        {
+          "label": "A 组",
+          "detail": "18 / 20 人",
+          "display": "90%",
+          "ratio": 0.9
+        },
+        {
+          "label": "B 组",
+          "detail": "14 / 20 人",
+          "display": "70%",
+          "ratio": 0.7
+        }
+      ],
+      "editLabel": ""
+    },
+    {
+      "key": "preference",
+      "label": "主观偏好",
+      "role": "说明用户表达的意愿。偏好和实际表现可能指向不同方案。",
+      "insight": "受访者更喜欢 B",
+      "meaning": "用户的表达解释了主观感受，不能代替任务完成情况。",
+      "signal": "视觉偏好",
+      "state": "inference",
+      "statusLabel": "判断",
+      "relation": "qualifies",
+      "relationLabel": "补充",
+      "metrics": [],
+      "editLabel": ""
+    },
+    {
+      "key": "cost",
+      "label": "实施代价",
+      "role": "呈现工期和成本约束，估算与已经发生的费用有不同的可信度。",
+      "insight": "A 的预计工期更短",
+      "meaning": "估算可以解释资源取舍，不能当成实际交付记录。",
+      "signal": "A 3 天　 B 5 天",
+      "state": "inference",
+      "statusLabel": "判断",
+      "relation": "limits",
+      "relationLabel": "限定",
+      "metrics": [],
+      "editLabel": ""
+    },
+    {
+      "key": "boundary",
+      "label": "可比条件",
+      "role": "对照任务、样本、分母和经验是否相当，决定哪些比较可以成立。",
+      "insight": "两组可以直接比较",
+      "meaning": "两组可以直接比较。本次测试还不能说明上线后的留存效果。",
+      "signal": "任务相同，经验相当",
+      "state": "inference",
+      "statusLabel": "判断",
+      "relation": "limits",
+      "relationLabel": "限定",
+      "metrics": [],
+      "editLabel": ""
+    }
+  ],
+  "citation": "S2  /  先把每页的判断写成一句话，再给它找证据  ·  Craft of Scientific Communication · Michael Alley 主编",
+  "material": "BFDE2D8E"
+}

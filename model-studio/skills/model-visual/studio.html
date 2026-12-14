@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src https://openrouter.ai; base-uri 'none'; form-action 'none'">
+<title>VisionTree · 模型工作室</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 7v4m-7 5v-3q0-2 2-2h10q2 0 2 2v3"/><circle cx="12" cy="4.5" r="2.4"/><circle cx="5" cy="18.5" r="2.4"/><circle cx="19" cy="18.5" r="2.4"/></svg>VisionTree <span>模型工作室</span></div>
+ <div class="row"><button id="mode">本地规则</button><button id="test">运行检查</button><button id="editScene" aria-expanded="false" aria-controls="inputs">编辑情景</button><button id="export" class="dark">导出 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v3q0 1 1 1h10q1 0 1-1v-3"/></svg></button></div>
+</header>
+<main>
+ <aside id="inputs">
+  <div class="row spread"><h2>经验方法</h2><button id="import" class="link">导入方法卡</button></div>
+  <nav id="methods" aria-label="方法"><button data-code="W2">网站开发</button><button data-code="P2">论文写作</button><button data-code="S2">方案汇报</button></nav>
+  <button id="card"><span id="source"></span><b id="method"></b><span id="meta"></span></button>
+  <div class="row spread"><label for="preset">情景与材料</label><button id="custom" class="link">自填对话</button></div>
+  <select id="preset" aria-label="预设情景"></select>
+  <div class="editor"><textarea id="input" maxlength="16000" placeholder="粘贴你的材料或对话。每位说话人另起一行，保留我、同事、助手等称呼。" aria-label="对话与素材"></textarea><div class="row spread"><button id="reset">还原示例</button><small id="size"></small></div></div>
+  <button id="go" class="primary">生成模型</button>
+  <button id="stop" hidden>取消请求</button>
+  <div class="row spread asideFoot"><small id="stats"></small><button id="closeScene">返回模型图</button></div>
+ </aside>
+ <section id="work">
+  <div id="bar" class="row spread"><nav id="tabs" aria-label="模型视图"><button data-tab="graph">模型图</button><button data-tab="notes">模型文本</button><button data-tab="extract">对话提取</button><button data-tab="basis">方法依据</button><button data-tab="json">JSON</button></nav>
+  <button id="focus" title="切换专注视图" aria-pressed="false" aria-label="切换专注视图"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2.5"/><path d="M7 3v14"/></svg></button></div>
+  <div id="status" role="status" hidden></div>
+  <div id="body">
+   <div id="empty" hidden><h1>从一段对话开始</h1><p>输入情景与材料，或选择一个示例，再点击「生成模型」。</p></div>
+   <div id="intro" hidden>
+    <div class="row spread"><small id="label"></small><button id="jump" class="link"></button></div>
+    <h1 id="name"></h1>
+    <p id="goal"></p><p id="why"></p>
+   </div>
+   <div id="graph">
+    <div id="frame"><div id="map"></div></div>
+    <div class="row spread canvasHead"><div class="guide"><span>点选图中内容，查看依据或编辑</span><button id="trace" class="link"></button></div><div class="row zoom"><button id="minus" aria-label="缩小">−</button><button id="zoom" title="重置缩放">100%</button><button id="plus" aria-label="放大">＋</button></div></div>
+    <div id="explain" aria-live="polite"></div>
+   </div>
+   <div id="notes" hidden></div><div id="extract" hidden></div><div id="basis" hidden></div><pre id="json" hidden></pre>
+  </div>
+ </section>
+</main>
+<dialog id="dialog" aria-labelledby="title"><div class="row spread"><h2 id="title"></h2><button id="close" aria-label="关闭">✕</button></div><div id="content"></div></dialog>
+<script type="application/json" id="bundle">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

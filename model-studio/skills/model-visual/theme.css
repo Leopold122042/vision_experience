@@ -1,0 +1,117 @@
+/* One light, offline type and colour system shared by Studio, SVG and standalone HTML. */
+:root,
+.vt {
+  --sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --mono: 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --ink: #202123;
+  --muted: #62676f;
+  --rule: #e4e5e8;
+  --paper: #fff;
+  --soft: #f7f7f8;
+  --accent: #345fc2;
+  --focus: #f2f6ff;
+  --warn: #904814;
+  --title: 28px;
+  --heading: 17px;
+  --body: 14px;
+  --note: 13px;
+  --caption: 12px;
+}
+.vt {
+  display: block;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  color: var(--ink);
+  text-rendering: geometricPrecision;
+}
+.vt .title {
+  font-size: var(--title);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+.vt .measure {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+.vt .lead {
+  font-size: var(--heading);
+  font-weight: 600;
+}
+.vt .body {
+  font-size: var(--body);
+  font-weight: 400;
+}
+.vt .small {
+  font-size: var(--note);
+  font-weight: 450;
+}
+.vt .micro {
+  font-size: var(--caption);
+  font-weight: 450;
+}
+.vt .muted {
+  fill: var(--muted);
+}
+.vt .focus {
+  fill: var(--accent);
+}
+.vt .warning {
+  fill: var(--warn);
+}
+.vt .medium {
+  font-weight: 600;
+}
+.vt .line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.vt .branch {
+  fill: none;
+  stroke: #b8bec7;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.vt .joint {
+  fill: var(--paper);
+  stroke: #9099a5;
+  stroke-width: 1.35;
+}
+.vt .track {
+  fill: #eceef1;
+}
+.vt .bar {
+  fill: var(--accent);
+}
+.vt .paper {
+  fill: var(--paper);
+}
+.vt .target {
+  fill: transparent;
+}
+.vt [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.vt [role='button']:hover .target {
+  fill: var(--soft);
+}
+.vt [role='button']:focus-visible .target {
+  fill: var(--focus);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.vt [aria-pressed='true'] .target {
+  fill: var(--focus);
+}
+.vt.compact {
+  --title: 23px;
+  --heading: 16px;
+}
+.vt.compact .measure {
+  font-size: 22px;
+}

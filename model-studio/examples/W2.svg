@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="vt" role="img" aria-label="拾光笔记 · 官网范围模型，首屏突出「免费试用」" width="940" height="542" viewBox="0 0 940 542"><style>/* One light, offline type and colour system shared by Studio, SVG and standalone HTML. */
+:root,
+.vt {
+  --sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --mono: 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --ink: #202123;
+  --muted: #62676f;
+  --rule: #e4e5e8;
+  --paper: #fff;
+  --soft: #f7f7f8;
+  --accent: #345fc2;
+  --focus: #f2f6ff;
+  --warn: #904814;
+  --title: 28px;
+  --heading: 17px;
+  --body: 14px;
+  --note: 13px;
+  --caption: 12px;
+}
+.vt {
+  display: block;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  color: var(--ink);
+  text-rendering: geometricPrecision;
+}
+.vt .title {
+  font-size: var(--title);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+.vt .measure {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+.vt .lead {
+  font-size: var(--heading);
+  font-weight: 600;
+}
+.vt .body {
+  font-size: var(--body);
+  font-weight: 400;
+}
+.vt .small {
+  font-size: var(--note);
+  font-weight: 450;
+}
+.vt .micro {
+  font-size: var(--caption);
+  font-weight: 450;
+}
+.vt .muted {
+  fill: var(--muted);
+}
+.vt .focus {
+  fill: var(--accent);
+}
+.vt .warning {
+  fill: var(--warn);
+}
+.vt .medium {
+  font-weight: 600;
+}
+.vt .line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.vt .branch {
+  fill: none;
+  stroke: #b8bec7;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.vt .joint {
+  fill: var(--paper);
+  stroke: #9099a5;
+  stroke-width: 1.35;
+}
+.vt .track {
+  fill: #eceef1;
+}
+.vt .bar {
+  fill: var(--accent);
+}
+.vt .paper {
+  fill: var(--paper);
+}
+.vt .target {
+  fill: transparent;
+}
+.vt [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.vt [role='button']:hover .target {
+  fill: var(--soft);
+}
+.vt [role='button']:focus-visible .target {
+  fill: var(--focus);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.vt [aria-pressed='true'] .target {
+  fill: var(--focus);
+}
+.vt.compact {
+  --title: 23px;
+  --heading: 16px;
+}
+.vt.compact .measure {
+  font-size: 22px;
+}
+</style><rect class="paper" x="0" y="0" width="940" height="542" rx="0"/><text x="44" y="49" text-anchor="start" class="small muted">拾光笔记 · 官网范围模型</text><g data-id="core" aria-label="页面定位，首屏突出「免费试用」"><title>页面定位，首屏突出「免费试用」</title><text x="44" y="92" text-anchor="start" class="title">首屏突出「免费试用」</text></g><text x="44" y="126" text-anchor="start" class="body muted">上线期限是周五。面向整理访谈的研究生，只保留影响访客决定是否免费试用的信息。部分材料不能公开。</text><path class="branch" d="M470 157v14M180 186v-8q0-7 7-7H753q7 0 7 7v8M470 171v15"/><circle class="joint" cx="470" cy="157" r="3.25"/><circle class="joint" cx="180" cy="186" r="3.25"/><circle class="joint" cx="470" cy="186" r="3.25"/><circle class="joint" cx="760" cy="186" r="3.25"/><g data-id="audience" aria-label="核心访客，整理访谈的研究生"><title>核心访客，整理访谈的研究生</title><text x="180" y="216" text-anchor="middle" class="small muted">核心访客</text><text x="180" y="246" text-anchor="middle" class="lead">整理访谈的研究生</text></g><g data-id="value" aria-label="核心承诺，把访谈录音转成可检索的文字"><title>核心承诺，把访谈录音转成可检索的文字</title><text x="470" y="216" text-anchor="middle" class="small muted">核心承诺</text><text x="470" y="246" text-anchor="middle" class="lead">把访谈录音转成可检索的文字</text></g><g data-id="action" aria-label="主要入口，免费试用"><title>主要入口，免费试用</title><text x="760" y="216" text-anchor="middle" class="small muted">主要入口</text><text x="760" y="246" text-anchor="middle" class="lead">免费试用</text></g><path class="line" d="M44 284.5H896"/><g data-id="proof" aria-label="可信素材，转写界面截图 · 试用链接"><title>可信素材，转写界面截图 · 试用链接</title><text x="44" y="319" text-anchor="start" class="small muted">可信素材</text><text x="222" y="321" text-anchor="start" class="lead">转写界面截图 · 试用链接</text><text x="896" y="319" text-anchor="end" class="body muted">受公开权限约束</text></g><path class="line" d="M44 346.5H896"/><g data-id="scope" aria-label="取舍边界，排除定价页和博客、真实访谈录音"><title>取舍边界，排除定价页和博客、真实访谈录音</title><text x="44" y="381" text-anchor="start" class="small muted">取舍边界</text><text x="222" y="383" text-anchor="start" class="lead">排除定价页和博客、真实访谈录音</text><text x="896" y="381" text-anchor="end" class="body muted">发布权限未定</text></g><path class="line" d="M44 408.5H896"/><g data-id="check" aria-label="成效信号，首次访问能进入试用页"><title>成效信号，首次访问能进入试用页</title><text x="44" y="443" text-anchor="start" class="small muted">成效信号</text><text x="222" y="445" text-anchor="start" class="lead">首次访问能进入试用页</text><text x="896" y="443" text-anchor="end" class="body muted">上线后观察</text></g><path class="line" d="M44 470.5H896"/><text x="44" y="506" text-anchor="start" class="micro muted">W2  /  三天做一个官网，先定下哪些内容不做  ·  Matt Meazey · Webflow  /  55E39346</text></svg>

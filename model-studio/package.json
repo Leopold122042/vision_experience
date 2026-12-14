@@ -1,0 +1,20 @@
+{
+  "name": "visiontree-model-studio",
+  "version": "5.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node run.cjs --open",
+    "test": "node run.cjs --test && node tests/contract.cjs",
+    "test:ui": "node tests/ui.cjs",
+    "verify": "node tests/verify.cjs",
+    "text": "node skills/model-text/generate.cjs",
+    "render": "node skills/model-visual/render.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
+  }
+}

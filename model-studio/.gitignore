@@ -1,0 +1,9 @@
+node_modules/
+verification.json
+.env*
+*.log
+
+/tests/results.json
+/private/
+/discovery/private/
+/discovery/runs/

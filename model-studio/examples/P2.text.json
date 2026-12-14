@@ -1,0 +1,76 @@
+{
+  "format": "visiontree.text/1",
+  "method": "P2",
+  "name": "AI 辅助编程与初学者表现 · 论文贡献模型",
+  "question": "结果支持什么结论",
+  "goal": "判断「AI 辅助编程与初学者表现」的现有结果能支持怎样的贡献，以及哪些解释仍缺证据。",
+  "why": "与对照组相比，AI 组完成任务用时更短，独立调试得分却更低。",
+  "center": {
+    "key": "core",
+    "label": "候选贡献",
+    "role": "概括多条发现共同回答的研究问题，区分可支持的观察与更强的解释。",
+    "insight": "速度优势未延伸到独立调试",
+    "meaning": "与对照组相比，AI 组完成任务用时更短，独立调试得分却更低。",
+    "editLabel": ""
+  },
+  "parts": [
+    {
+      "key": "effect",
+      "label": "主要发现",
+      "role": "把图表里的变化解释成一个可以被检验的发现，区分方向、幅度与比较条件。",
+      "insight": "任务耗时缩短",
+      "meaning": "任务耗时缩短（−32%）。这些观察限定了论文能够主张的结果范围。",
+      "signal": "−32%",
+      "state": "inference",
+      "statusLabel": "判断",
+      "relation": "supports",
+      "relationLabel": "支撑",
+      "metrics": [],
+      "editLabel": ""
+    },
+    {
+      "key": "counter",
+      "label": "限定性发现",
+      "role": "保留反向、未显著或相互冲突的结果，限制主张适用的维度。",
+      "insight": "独立调试得分降低",
+      "meaning": "独立调试得分降低（−15%）。这限制了从主要发现向其他维度推广的范围。",
+      "signal": "−15%",
+      "state": "inference",
+      "statusLabel": "判断",
+      "relation": "limits",
+      "relationLabel": "限定",
+      "metrics": [],
+      "editLabel": ""
+    },
+    {
+      "key": "account",
+      "label": "可能解释",
+      "role": "把访谈和自述放在解释层。它们能提示机制，但单独不足以证明因果关系。",
+      "insight": "学生可能依赖提示",
+      "meaning": "访谈给出了一种解释，但还不能据此判断因果关系。",
+      "signal": "访谈自述",
+      "state": "inference",
+      "statusLabel": "判断",
+      "relation": "explains",
+      "relationLabel": "解释",
+      "metrics": [],
+      "editLabel": ""
+    },
+    {
+      "key": "boundary",
+      "label": "研究边界",
+      "role": "指出样本、实验设计或控制条件限制了哪些推广和因果解释。",
+      "insight": "长期效果未知",
+      "meaning": "长期效果未知。结论应限制在已观测的对象和时间范围内。",
+      "signal": "样本量 60 人",
+      "state": "inference",
+      "statusLabel": "判断",
+      "relation": "limits",
+      "relationLabel": "限定",
+      "metrics": [],
+      "editLabel": ""
+    }
+  ],
+  "citation": "P2  /  用一个核心贡献组织全文  ·  Brett Mensh、Konrad Kording（2017） · PLOS Computational Biology",
+  "material": "7AD825AF"
+}

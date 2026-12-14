@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "why": {
+      "type": "string"
+    },
+    "thesis": {
+      "type": "string"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "effect",
+              "counter",
+              "account",
+              "boundary"
+            ]
+          },
+          "insight": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "signal": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "suggestion",
+              "inference",
+              "missing",
+              "conflict"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "insight",
+          "meaning",
+          "signal",
+          "refs",
+          "state"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "goal",
+    "why",
+    "thesis",
+    "parts"
+  ]
+}

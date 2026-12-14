@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="vt" role="img" aria-label="AI 辅助编程与初学者表现 · 论文贡献模型，速度优势未延伸到独立调试" width="940" height="515" viewBox="0 0 940 515"><style>/* One light, offline type and colour system shared by Studio, SVG and standalone HTML. */
+:root,
+.vt {
+  --sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --mono: 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --ink: #202123;
+  --muted: #62676f;
+  --rule: #e4e5e8;
+  --paper: #fff;
+  --soft: #f7f7f8;
+  --accent: #345fc2;
+  --focus: #f2f6ff;
+  --warn: #904814;
+  --title: 28px;
+  --heading: 17px;
+  --body: 14px;
+  --note: 13px;
+  --caption: 12px;
+}
+.vt {
+  display: block;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  color: var(--ink);
+  text-rendering: geometricPrecision;
+}
+.vt .title {
+  font-size: var(--title);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+.vt .measure {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+.vt .lead {
+  font-size: var(--heading);
+  font-weight: 600;
+}
+.vt .body {
+  font-size: var(--body);
+  font-weight: 400;
+}
+.vt .small {
+  font-size: var(--note);
+  font-weight: 450;
+}
+.vt .micro {
+  font-size: var(--caption);
+  font-weight: 450;
+}
+.vt .muted {
+  fill: var(--muted);
+}
+.vt .focus {
+  fill: var(--accent);
+}
+.vt .warning {
+  fill: var(--warn);
+}
+.vt .medium {
+  font-weight: 600;
+}
+.vt .line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.vt .branch {
+  fill: none;
+  stroke: #b8bec7;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.vt .joint {
+  fill: var(--paper);
+  stroke: #9099a5;
+  stroke-width: 1.35;
+}
+.vt .track {
+  fill: #eceef1;
+}
+.vt .bar {
+  fill: var(--accent);
+}
+.vt .paper {
+  fill: var(--paper);
+}
+.vt .target {
+  fill: transparent;
+}
+.vt [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.vt [role='button']:hover .target {
+  fill: var(--soft);
+}
+.vt [role='button']:focus-visible .target {
+  fill: var(--focus);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.vt [aria-pressed='true'] .target {
+  fill: var(--focus);
+}
+.vt.compact {
+  --title: 23px;
+  --heading: 16px;
+}
+.vt.compact .measure {
+  font-size: 22px;
+}
+</style><rect class="paper" x="0" y="0" width="940" height="515" rx="0"/><text x="44" y="49" text-anchor="start" class="small muted">AI 辅助编程与初学者表现 · 论文贡献模型</text><g data-id="core" aria-label="候选贡献，速度优势未延伸到独立调试"><title>候选贡献，速度优势未延伸到独立调试</title><text x="44" y="92" text-anchor="start" class="title">速度优势未延伸到独立调试</text></g><text x="44" y="126" text-anchor="start" class="body muted">与对照组相比，AI 组完成任务用时更短，独立调试得分却更低。</text><path class="branch" d="M470 157v14M252.5 186v-8q0-7 7-7H680.5q7 0 7 7v8"/><circle class="joint" cx="470" cy="157" r="3.25"/><circle class="joint" cx="252.5" cy="186" r="3.25"/><circle class="joint" cx="687.5" cy="186" r="3.25"/><g data-id="effect" aria-label="主要发现，任务耗时缩短"><title>主要发现，任务耗时缩短</title><text x="252.5" y="216" text-anchor="middle" class="small muted">主要发现</text><text x="252.5" y="246" text-anchor="middle" class="lead">任务耗时缩短</text><text x="252.5" y="285" text-anchor="middle" class="measure">−32%</text></g><g data-id="counter" aria-label="限定性发现，独立调试得分降低"><title>限定性发现，独立调试得分降低</title><text x="687.5" y="216" text-anchor="middle" class="small muted">限定性发现</text><text x="687.5" y="246" text-anchor="middle" class="lead">独立调试得分降低</text><text x="687.5" y="285" text-anchor="middle" class="measure">−15%</text></g><path class="line" d="M44 319.5H896"/><g data-id="account" aria-label="可能解释，学生可能依赖提示"><title>可能解释，学生可能依赖提示</title><text x="44" y="354" text-anchor="start" class="small muted">可能解释</text><text x="222" y="356" text-anchor="start" class="lead">学生可能依赖提示</text><text x="896" y="354" text-anchor="end" class="body muted">访谈自述</text></g><path class="line" d="M44 381.5H896"/><g data-id="boundary" aria-label="研究边界，长期效果未知"><title>研究边界，长期效果未知</title><text x="44" y="416" text-anchor="start" class="small muted">研究边界</text><text x="222" y="418" text-anchor="start" class="lead">长期效果未知</text><text x="896" y="416" text-anchor="end" class="body muted">样本量 60 人</text></g><path class="line" d="M44 443.5H896"/><text x="44" y="479" text-anchor="start" class="micro muted">P2  /  用一个核心贡献组织全文  ·  Brett Mensh、Konrad Kording（2017） · PLOS Computational Biology  /  7AD825AF</text></svg>

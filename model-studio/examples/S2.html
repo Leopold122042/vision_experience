@@ -1,0 +1,475 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'"><title>注册原型 · 方案评审模型</title><style>/* One light, offline type and colour system shared by Studio, SVG and standalone HTML. */
+:root,
+.vt {
+  --sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --mono: 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --ink: #202123;
+  --muted: #62676f;
+  --rule: #e4e5e8;
+  --paper: #fff;
+  --soft: #f7f7f8;
+  --accent: #345fc2;
+  --focus: #f2f6ff;
+  --warn: #904814;
+  --title: 28px;
+  --heading: 17px;
+  --body: 14px;
+  --note: 13px;
+  --caption: 12px;
+}
+.vt {
+  display: block;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  color: var(--ink);
+  text-rendering: geometricPrecision;
+}
+.vt .title {
+  font-size: var(--title);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+.vt .measure {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+.vt .lead {
+  font-size: var(--heading);
+  font-weight: 600;
+}
+.vt .body {
+  font-size: var(--body);
+  font-weight: 400;
+}
+.vt .small {
+  font-size: var(--note);
+  font-weight: 450;
+}
+.vt .micro {
+  font-size: var(--caption);
+  font-weight: 450;
+}
+.vt .muted {
+  fill: var(--muted);
+}
+.vt .focus {
+  fill: var(--accent);
+}
+.vt .warning {
+  fill: var(--warn);
+}
+.vt .medium {
+  font-weight: 600;
+}
+.vt .line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.vt .branch {
+  fill: none;
+  stroke: #b8bec7;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.vt .joint {
+  fill: var(--paper);
+  stroke: #9099a5;
+  stroke-width: 1.35;
+}
+.vt .track {
+  fill: #eceef1;
+}
+.vt .bar {
+  fill: var(--accent);
+}
+.vt .paper {
+  fill: var(--paper);
+}
+.vt .target {
+  fill: transparent;
+}
+.vt [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.vt [role='button']:hover .target {
+  fill: var(--soft);
+}
+.vt [role='button']:focus-visible .target {
+  fill: var(--focus);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.vt [aria-pressed='true'] .target {
+  fill: var(--focus);
+}
+.vt.compact {
+  --title: 23px;
+  --heading: 16px;
+}
+.vt.compact .measure {
+  font-size: 22px;
+}
+
+   body{margin:auto;max-width:940px;color:var(--ink);font:var(--body)/1.75 var(--sans)}
+   svg.vt{width:100%;height:auto}.phone,.tablet{display:none}section{padding:0 44px 40px}details{border-top:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-weight:550}p{color:var(--muted);overflow-wrap:anywhere}summary{overflow-wrap:anywhere}
+   @media(max-width:800px){.wide{display:none}.tablet{display:block}section{padding:0 6% 30px}}
+   @media(max-width:590px){.tablet{display:none}.phone{display:block}section{padding:0 4.5% 30px}}
+   @media print{.phone,.tablet,section{display:none}.wide{display:block}}
+   </style></head><body><main><div class="wide"><svg xmlns="http://www.w3.org/2000/svg" class="vt" role="img" aria-label="注册原型 · 方案评审模型，按完成率看，优先试点 A" width="940" height="575" viewBox="0 0 940 575"><style>/* One light, offline type and colour system shared by Studio, SVG and standalone HTML. */
+:root,
+.vt {
+  --sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --mono: 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --ink: #202123;
+  --muted: #62676f;
+  --rule: #e4e5e8;
+  --paper: #fff;
+  --soft: #f7f7f8;
+  --accent: #345fc2;
+  --focus: #f2f6ff;
+  --warn: #904814;
+  --title: 28px;
+  --heading: 17px;
+  --body: 14px;
+  --note: 13px;
+  --caption: 12px;
+}
+.vt {
+  display: block;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  color: var(--ink);
+  text-rendering: geometricPrecision;
+}
+.vt .title {
+  font-size: var(--title);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+.vt .measure {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+.vt .lead {
+  font-size: var(--heading);
+  font-weight: 600;
+}
+.vt .body {
+  font-size: var(--body);
+  font-weight: 400;
+}
+.vt .small {
+  font-size: var(--note);
+  font-weight: 450;
+}
+.vt .micro {
+  font-size: var(--caption);
+  font-weight: 450;
+}
+.vt .muted {
+  fill: var(--muted);
+}
+.vt .focus {
+  fill: var(--accent);
+}
+.vt .warning {
+  fill: var(--warn);
+}
+.vt .medium {
+  font-weight: 600;
+}
+.vt .line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.vt .branch {
+  fill: none;
+  stroke: #b8bec7;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.vt .joint {
+  fill: var(--paper);
+  stroke: #9099a5;
+  stroke-width: 1.35;
+}
+.vt .track {
+  fill: #eceef1;
+}
+.vt .bar {
+  fill: var(--accent);
+}
+.vt .paper {
+  fill: var(--paper);
+}
+.vt .target {
+  fill: transparent;
+}
+.vt [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.vt [role='button']:hover .target {
+  fill: var(--soft);
+}
+.vt [role='button']:focus-visible .target {
+  fill: var(--focus);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.vt [aria-pressed='true'] .target {
+  fill: var(--focus);
+}
+.vt.compact {
+  --title: 23px;
+  --heading: 16px;
+}
+.vt.compact .measure {
+  font-size: 22px;
+}
+</style><rect class="paper" x="0" y="0" width="940" height="575" rx="0"/><text x="44" y="49" text-anchor="start" class="small muted">注册原型 · 方案评审模型</text><g data-id="core" aria-label="评审主张，按完成率看，优先试点 A"><title>评审主张，按完成率看，优先试点 A</title><text x="44" y="92" text-anchor="start" class="title">按完成率看，优先试点 A</text></g><text x="44" y="126" text-anchor="start" class="body muted">两组各 20 人，A 组多 4 人完成任务。受访者更喜欢 B 的视觉设计。留存效果仍未知。</text><path class="line" d="M44 157.5H896"/><g data-id="behavior" aria-label="行为表现，A 组完成率比 B 组高 20 个百分点"><title>行为表现，A 组完成率比 B 组高 20 个百分点</title><text x="44" y="189" text-anchor="start" class="small muted">行为表现</text><text x="44" y="219" text-anchor="start" class="lead">A 组完成率比 B 组高 20 个百分点</text><text x="44" y="255" text-anchor="start" class="body medium">A 组</text><text x="896" y="254" text-anchor="end" class="lead">90%</text><text x="784" y="254" text-anchor="end" class="small muted">18 / 20 人</text><rect class="track" x="120" y="246" width="504" height="9" rx="4.5"/><rect class="bar" x="120" y="246" width="453.6" height="9" rx="4.5"/><text x="44" y="291" text-anchor="start" class="body medium">B 组</text><text x="896" y="290" text-anchor="end" class="lead">70%</text><text x="784" y="290" text-anchor="end" class="small muted">14 / 20 人</text><rect class="track" x="120" y="282" width="504" height="9" rx="4.5"/><rect class="bar" x="120" y="282" width="352.8" height="9" rx="4.5"/></g><path class="line" d="M44 317.5H896"/><g data-id="preference" aria-label="主观偏好，受访者更喜欢 B"><title>主观偏好，受访者更喜欢 B</title><text x="44" y="352" text-anchor="start" class="small muted">主观偏好</text><text x="222" y="354" text-anchor="start" class="lead">受访者更喜欢 B</text><text x="896" y="352" text-anchor="end" class="body muted">视觉偏好</text></g><path class="line" d="M44 379.5H896"/><g data-id="cost" aria-label="实施代价，A 的预计工期更短"><title>实施代价，A 的预计工期更短</title><text x="44" y="414" text-anchor="start" class="small muted">实施代价</text><text x="222" y="416" text-anchor="start" class="lead">A 的预计工期更短</text><text x="896" y="414" text-anchor="end" class="body muted">A 3 天　 B 5 天</text></g><path class="line" d="M44 441.5H896"/><g data-id="boundary" aria-label="可比条件，两组可以直接比较"><title>可比条件，两组可以直接比较</title><text x="44" y="476" text-anchor="start" class="small muted">可比条件</text><text x="222" y="478" text-anchor="start" class="lead">两组可以直接比较</text><text x="896" y="476" text-anchor="end" class="body muted">任务相同，经验相当</text></g><path class="line" d="M44 503.5H896"/><text x="44" y="539" text-anchor="start" class="micro muted">S2  /  先把每页的判断写成一句话，再给它找证据  ·  Craft of Scientific Communication · Michael Alley 主编  /  BFDE2D8E</text></svg></div><div class="tablet"><svg xmlns="http://www.w3.org/2000/svg" class="vt" role="img" aria-label="注册原型 · 方案评审模型，按完成率看，优先试点 A" width="680" height="631" viewBox="0 0 680 631"><style>/* One light, offline type and colour system shared by Studio, SVG and standalone HTML. */
+:root,
+.vt {
+  --sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --mono: 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --ink: #202123;
+  --muted: #62676f;
+  --rule: #e4e5e8;
+  --paper: #fff;
+  --soft: #f7f7f8;
+  --accent: #345fc2;
+  --focus: #f2f6ff;
+  --warn: #904814;
+  --title: 28px;
+  --heading: 17px;
+  --body: 14px;
+  --note: 13px;
+  --caption: 12px;
+}
+.vt {
+  display: block;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  color: var(--ink);
+  text-rendering: geometricPrecision;
+}
+.vt .title {
+  font-size: var(--title);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+.vt .measure {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+.vt .lead {
+  font-size: var(--heading);
+  font-weight: 600;
+}
+.vt .body {
+  font-size: var(--body);
+  font-weight: 400;
+}
+.vt .small {
+  font-size: var(--note);
+  font-weight: 450;
+}
+.vt .micro {
+  font-size: var(--caption);
+  font-weight: 450;
+}
+.vt .muted {
+  fill: var(--muted);
+}
+.vt .focus {
+  fill: var(--accent);
+}
+.vt .warning {
+  fill: var(--warn);
+}
+.vt .medium {
+  font-weight: 600;
+}
+.vt .line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.vt .branch {
+  fill: none;
+  stroke: #b8bec7;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.vt .joint {
+  fill: var(--paper);
+  stroke: #9099a5;
+  stroke-width: 1.35;
+}
+.vt .track {
+  fill: #eceef1;
+}
+.vt .bar {
+  fill: var(--accent);
+}
+.vt .paper {
+  fill: var(--paper);
+}
+.vt .target {
+  fill: transparent;
+}
+.vt [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.vt [role='button']:hover .target {
+  fill: var(--soft);
+}
+.vt [role='button']:focus-visible .target {
+  fill: var(--focus);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.vt [aria-pressed='true'] .target {
+  fill: var(--focus);
+}
+.vt.compact {
+  --title: 23px;
+  --heading: 16px;
+}
+.vt.compact .measure {
+  font-size: 22px;
+}
+</style><rect class="paper" x="0" y="0" width="680" height="631" rx="0"/><text x="44" y="49" text-anchor="start" class="small muted">注册原型 · 方案评审模型</text><g data-id="core" aria-label="评审主张，按完成率看，优先试点 A"><title>评审主张，按完成率看，优先试点 A</title><text x="44" y="92" text-anchor="start" class="title">按完成率看，优先试点 A</text></g><text x="44" y="126" text-anchor="start" class="body muted">两组各 20 人，A 组多 4 人完成任务。受访者更喜欢 B 的视觉设计。留存效果仍未知。</text><path class="line" d="M44 157.5H636"/><g data-id="behavior" aria-label="行为表现，A 组完成率比 B 组高 20 个百分点"><title>行为表现，A 组完成率比 B 组高 20 个百分点</title><text x="44" y="189" text-anchor="start" class="small muted">行为表现</text><text x="44" y="219" text-anchor="start" class="lead">A 组完成率比 B 组高 20 个百分点</text><text x="44" y="255" text-anchor="start" class="body medium">A 组</text><text x="636" y="254" text-anchor="end" class="lead">90%</text><text x="44" y="277" text-anchor="start" class="small muted">18 / 20 人</text><rect class="track" x="106" y="246" width="452" height="9" rx="4.5"/><rect class="bar" x="106" y="246" width="406.8" height="9" rx="4.5"/><text x="44" y="309" text-anchor="start" class="body medium">B 组</text><text x="636" y="308" text-anchor="end" class="lead">70%</text><text x="44" y="331" text-anchor="start" class="small muted">14 / 20 人</text><rect class="track" x="106" y="300" width="452" height="9" rx="4.5"/><rect class="bar" x="106" y="300" width="316.4" height="9" rx="4.5"/></g><path class="line" d="M44 353.5H636"/><g data-id="preference" aria-label="主观偏好，受访者更喜欢 B"><title>主观偏好，受访者更喜欢 B</title><text x="44" y="388" text-anchor="start" class="small muted">主观偏好</text><text x="180" y="390" text-anchor="start" class="lead">受访者更喜欢 B</text><text x="636" y="388" text-anchor="end" class="body muted">视觉偏好</text></g><path class="line" d="M44 415.5H636"/><g data-id="cost" aria-label="实施代价，A 的预计工期更短"><title>实施代价，A 的预计工期更短</title><text x="44" y="450" text-anchor="start" class="small muted">实施代价</text><text x="180" y="452" text-anchor="start" class="lead">A 的预计工期更短</text><text x="636" y="450" text-anchor="end" class="body muted">A 3 天　 B 5 天</text></g><path class="line" d="M44 477.5H636"/><g data-id="boundary" aria-label="可比条件，两组可以直接比较"><title>可比条件，两组可以直接比较</title><text x="44" y="512" text-anchor="start" class="small muted">可比条件</text><text x="180" y="514" text-anchor="start" class="lead">两组可以直接比较</text><text x="636" y="512" text-anchor="end" class="body muted">任务相同，经验相当</text></g><path class="line" d="M44 539.5H636"/><text x="44" y="575" text-anchor="start" class="micro muted">S2  /  先把每页的判断写成一句话，再给它找证据  ·  Craft of Scientific Communication ·</text><text x="44" y="595" text-anchor="start" class="micro muted">Michael Alley 主编  /  BFDE2D8E</text></svg></div><div class="phone"><svg xmlns="http://www.w3.org/2000/svg" class="vt compact" role="img" aria-label="注册原型 · 方案评审模型，按完成率看，优先试点 A" width="390" height="750" viewBox="0 0 390 750"><style>/* One light, offline type and colour system shared by Studio, SVG and standalone HTML. */
+:root,
+.vt {
+  --sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --mono: 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --ink: #202123;
+  --muted: #62676f;
+  --rule: #e4e5e8;
+  --paper: #fff;
+  --soft: #f7f7f8;
+  --accent: #345fc2;
+  --focus: #f2f6ff;
+  --warn: #904814;
+  --title: 28px;
+  --heading: 17px;
+  --body: 14px;
+  --note: 13px;
+  --caption: 12px;
+}
+.vt {
+  display: block;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+  color: var(--ink);
+  text-rendering: geometricPrecision;
+}
+.vt .title {
+  font-size: var(--title);
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+.vt .measure {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+.vt .lead {
+  font-size: var(--heading);
+  font-weight: 600;
+}
+.vt .body {
+  font-size: var(--body);
+  font-weight: 400;
+}
+.vt .small {
+  font-size: var(--note);
+  font-weight: 450;
+}
+.vt .micro {
+  font-size: var(--caption);
+  font-weight: 450;
+}
+.vt .muted {
+  fill: var(--muted);
+}
+.vt .focus {
+  fill: var(--accent);
+}
+.vt .warning {
+  fill: var(--warn);
+}
+.vt .medium {
+  font-weight: 600;
+}
+.vt .line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.vt .branch {
+  fill: none;
+  stroke: #b8bec7;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+.vt .joint {
+  fill: var(--paper);
+  stroke: #9099a5;
+  stroke-width: 1.35;
+}
+.vt .track {
+  fill: #eceef1;
+}
+.vt .bar {
+  fill: var(--accent);
+}
+.vt .paper {
+  fill: var(--paper);
+}
+.vt .target {
+  fill: transparent;
+}
+.vt [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.vt [role='button']:hover .target {
+  fill: var(--soft);
+}
+.vt [role='button']:focus-visible .target {
+  fill: var(--focus);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.vt [aria-pressed='true'] .target {
+  fill: var(--focus);
+}
+.vt.compact {
+  --title: 23px;
+  --heading: 16px;
+}
+.vt.compact .measure {
+  font-size: 22px;
+}
+</style><rect class="paper" x="0" y="0" width="390" height="750" rx="0"/><text x="17" y="37" text-anchor="start" class="small muted">注册原型 · 方案评审模型</text><g data-id="core" aria-label="评审主张，按完成率看，优先试点 A"><title>评审主张，按完成率看，优先试点 A</title><text x="17" y="75" text-anchor="start" class="title">按完成率看，优先试点 A</text></g><text x="17" y="108" text-anchor="start" class="body muted">两组各 20 人，A 组多 4 人完成任务。受访者更喜欢 B</text><text x="17" y="131" text-anchor="start" class="body muted">的视觉设计。留存效果仍未知。</text><path class="line" d="M17 157.5H373"/><g data-id="behavior" aria-label="行为表现，A 组完成率比 B 组高 20 个百分点"><title>行为表现，A 组完成率比 B 组高 20 个百分点</title><text x="17" y="189" text-anchor="start" class="small muted">行为表现</text><text x="17" y="218" text-anchor="start" class="lead">A 组完成率比 B 组高 20 个百分点</text><text x="17" y="253" text-anchor="start" class="body medium">A 组</text><text x="373" y="251" text-anchor="end" class="lead">90%</text><text x="17" y="275" text-anchor="start" class="small muted">18 / 20 人</text><rect class="track" x="79" y="244" width="216" height="9" rx="4.5"/><rect class="bar" x="79" y="244" width="194.4" height="9" rx="4.5"/><text x="17" y="307" text-anchor="start" class="body medium">B 组</text><text x="373" y="305" text-anchor="end" class="lead">70%</text><text x="17" y="329" text-anchor="start" class="small muted">14 / 20 人</text><rect class="track" x="79" y="298" width="216" height="9" rx="4.5"/><rect class="bar" x="79" y="298" width="151.2" height="9" rx="4.5"/></g><path class="line" d="M17 351.5H373"/><g data-id="preference" aria-label="主观偏好，受访者更喜欢 B"><title>主观偏好，受访者更喜欢 B</title><text x="17" y="379" text-anchor="start" class="small muted">主观偏好</text><text x="17" y="406" text-anchor="start" class="lead">受访者更喜欢 B</text><text x="17" y="430" text-anchor="start" class="small muted">视觉偏好</text></g><path class="line" d="M17 450.5H373"/><g data-id="cost" aria-label="实施代价，A 的预计工期更短"><title>实施代价，A 的预计工期更短</title><text x="17" y="478" text-anchor="start" class="small muted">实施代价</text><text x="17" y="505" text-anchor="start" class="lead">A 的预计工期更短</text><text x="17" y="529" text-anchor="start" class="small muted">A 3 天　 B 5 天</text></g><path class="line" d="M17 549.5H373"/><g data-id="boundary" aria-label="可比条件，两组可以直接比较"><title>可比条件，两组可以直接比较</title><text x="17" y="577" text-anchor="start" class="small muted">可比条件</text><text x="17" y="604" text-anchor="start" class="lead">两组可以直接比较</text><text x="17" y="628" text-anchor="start" class="small muted">任务相同，经验相当</text></g><path class="line" d="M17 648.5H373"/><text x="17" y="684" text-anchor="start" class="micro muted">S2  /  先把每页的判断写成一句话，再给它找证据  ·  Craft</text><text x="17" y="704" text-anchor="start" class="micro muted">of Scientific Communication · Michael Alley 主编  /</text><text x="17" y="724" text-anchor="start" class="micro muted">BFDE2D8E</text></svg></div><section><details><summary>先试哪个方案</summary><p>判断「注册原型」的两套方案是否可比，区分完成率、偏好和工期对试点选择的影响。</p></details><details><summary>行为表现　A 组完成率比 B 组高 20 个百分点</summary><p>A 组完成率 90%，B 组完成率 70%。比较限定在本次任务和样本内。</p></details><details><summary>主观偏好　受访者更喜欢 B</summary><p>用户的表达解释了主观感受，不能代替任务完成情况。</p></details><details><summary>实施代价　A 的预计工期更短</summary><p>估算可以解释资源取舍，不能当成实际交付记录。</p></details><details><summary>可比条件　两组可以直接比较</summary><p>两组可以直接比较。本次测试还不能说明上线后的留存效果。</p></details></section></main></body></html>

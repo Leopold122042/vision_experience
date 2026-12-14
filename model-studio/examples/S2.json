@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "5.0",
+  "source": "本地规则",
+  "sourceData": {
+    "version": "0.2",
+    "hash": "42e64e7a318788ade2bb2e23cb2db2787e5fa29db6749cce09d6908bbb390ed7",
+    "reader": "handoff/read.py"
+  },
+  "method": {
+    "id": "S2",
+    "task_id": "S",
+    "scope": "full",
+    "name": "先把每页的判断写成一句话，再给它找证据",
+    "use_when": "我把页标题连起来读了一遍，只看到“测试结果”和“用户反馈”。看完这两页，大家凭什么决定先试哪套？",
+    "source": {
+      "id": "BFDE2D8E",
+      "credit": "Craft of Scientific Communication · Michael Alley 主编",
+      "title": "Tutorial: Creating an Assertion-Evidence Presentation",
+      "url": "https://www.craftscicom.org/ae_tutorial.html",
+      "checked_on": "2026-12-12"
+    },
+    "structure_md": "**主张与证据一一对应。** 先把想讲的判断写成一串完整的句子。只读这些句子，听众就该能跟上你的思路。每句做一页的标题，页上放能支持它的图，讲的时候指出证据在哪里。",
+    "actions_md": "- 看一眼原来的标题。它只告诉大家要聊什么，还是已经说出了你希望大家理解的那件事？把后者写成完整的一句。（Step 1–2）\n- 先别打开幻灯片模板。把主要判断写在一起，从头读到尾。有两句接不上时，先调顺序，看看中间还缺什么。（Step 3）\n- 把每句话放到对应页的标题位置。挑一张能看出依据的图、表或示意图，次要细节放进讲者备注。（Step 3）\n- 试着看图讲一遍，用自己的话指出听众该看哪里、它怎么支持标题。教程最后还安排了自测。（Step 4–5）",
+    "first_output": "挑一句“在［任务和条件］下，我们观察到［差异］”，旁边放上对应图表。请同事指给你看，图上哪一处能得出这句话，哪一处还不能。",
+    "limits": "两组任务和分母是否一致？参与者能否比较？没核清就分别写各组的观察。测试中做得怎样、访谈里说更喜欢哪套，也分开写。最后再补上本次评审要决定的试点问题。"
+  },
+  "taskId": "S",
+  "question": "先试哪个方案",
+  "name": "注册原型 · 方案评审模型",
+  "goal": "判断「注册原型」的两套方案是否可比，区分完成率、偏好和工期对试点选择的影响。",
+  "why": "两组各 20 人，A 组多 4 人完成任务。受访者更喜欢 B 的视觉设计。留存效果仍未知。",
+  "thesis": "按完成率看，优先试点 A",
+  "center": {
+    "key": "core",
+    "label": "评审主张",
+    "role": "明确在何种标准下可以偏向某个方案，或为什么现有证据还不足以选择。",
+    "insight": "按完成率看，优先试点 A",
+    "meaning": "两组各 20 人，A 组多 4 人完成任务。受访者更喜欢 B 的视觉设计。留存效果仍未知。",
+    "refs": [
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E22",
+      "E20",
+      "E21"
+    ],
+    "basis": {
+      "field": "structure_md",
+      "fragment": "主张与证据一一对应。 先把想讲的判断写成一串完整的句子。只读这些句子，听众就该能跟上你的思路。每句做一页的标题，页上放能支持它的图，讲的时候指出证据在哪里。"
+    }
+  },
+  "parts": [
+    {
+      "key": "behavior",
+      "label": "行为表现",
+      "role": "用同一任务中的可观察表现检验设计，分清完成人数和完成率。",
+      "statusLabel": "判断",
+      "metrics": [
+        {
+          "label": "A 组",
+          "detail": "18 / 20 人",
+          "display": "90%",
+          "ratio": 0.9
+        },
+        {
+          "label": "B 组",
+          "detail": "14 / 20 人",
+          "display": "70%",
+          "ratio": 0.7
+        }
+      ],
+      "insight": "A 组完成率比 B 组高 20 个百分点",
+      "meaning": "A 组完成率 90%，B 组完成率 70%。比较限定在本次任务和样本内。",
+      "signal": "A 18/20   B 14/20",
+      "state": "inference",
+      "refs": [
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E22"
+      ],
+      "relation": "supports",
+      "relationLabel": "支撑",
+      "basis": {
+        "field": "actions_md:2",
+        "fragment": "把每句话放到对应页的标题位置。挑一张能看出依据的图、表或示意图，次要细节放进讲者备注。（Step 3）"
+      }
+    },
+    {
+      "key": "preference",
+      "label": "主观偏好",
+      "role": "说明用户表达的意愿。偏好和实际表现可能指向不同方案。",
+      "statusLabel": "判断",
+      "metrics": [],
+      "insight": "受访者更喜欢 B",
+      "meaning": "用户的表达解释了主观感受，不能代替任务完成情况。",
+      "signal": "视觉偏好",
+      "state": "inference",
+      "refs": [
+        "E20"
+      ],
+      "relation": "qualifies",
+      "relationLabel": "补充",
+      "basis": {
+        "field": "limits",
+        "fragment": "两组任务和分母是否一致？参与者能否比较？没核清就分别写各组的观察。测试中做得怎样、访谈里说更喜欢哪套，也分开写。最后再补上本次评审要决定的试点问题。"
+      }
+    },
+    {
+      "key": "cost",
+      "label": "实施代价",
+      "role": "呈现工期和成本约束，估算与已经发生的费用有不同的可信度。",
+      "statusLabel": "判断",
+      "metrics": [],
+      "insight": "A 的预计工期更短",
+      "meaning": "估算可以解释资源取舍，不能当成实际交付记录。",
+      "signal": "A 3 天　 B 5 天",
+      "state": "inference",
+      "refs": [
+        "E21"
+      ],
+      "relation": "limits",
+      "relationLabel": "限定",
+      "basis": {
+        "field": "limits",
+        "fragment": "两组任务和分母是否一致？参与者能否比较？没核清就分别写各组的观察。测试中做得怎样、访谈里说更喜欢哪套，也分开写。最后再补上本次评审要决定的试点问题。"
+      }
+    },
+    {
+      "key": "boundary",
+      "label": "可比条件",
+      "role": "对照任务、样本、分母和经验是否相当，决定哪些比较可以成立。",
+      "statusLabel": "判断",
+      "metrics": [],
+      "insight": "两组可以直接比较",
+      "meaning": "两组可以直接比较。本次测试还不能说明上线后的留存效果。",
+      "signal": "任务相同，经验相当",
+      "state": "inference",
+      "refs": [
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E22"
+      ],
+      "relation": "limits",
+      "relationLabel": "限定",
+      "basis": {
+        "field": "limits",
+        "fragment": "两组任务和分母是否一致？参与者能否比较？没核清就分别写各组的观察。测试中做得怎样、访谈里说更喜欢哪套，也分开写。最后再补上本次评审要决定的试点问题。"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "core",
+      "label": "评审主张",
+      "insight": "按完成率看，优先试点 A"
+    },
+    {
+      "id": "behavior",
+      "label": "行为表现",
+      "insight": "A 组完成率比 B 组高 20 个百分点"
+    },
+    {
+      "id": "preference",
+      "label": "主观偏好",
+      "insight": "受访者更喜欢 B"
+    },
+    {
+      "id": "cost",
+      "label": "实施代价",
+      "insight": "A 的预计工期更短"
+    },
+    {
+      "id": "boundary",
+      "label": "可比条件",
+      "insight": "两组可以直接比较"
+    }
+  ],
+  "edges": [
+    {
+      "from": "behavior",
+      "to": "core",
+      "type": "supports",
+      "label": "支撑"
+    },
+    {
+      "from": "preference",
+      "to": "core",
+      "type": "qualifies",
+      "label": "补充"
+    },
+    {
+      "from": "cost",
+      "to": "core",
+      "type": "limits",
+      "label": "限定"
+    },
+    {
+      "from": "boundary",
+      "to": "core",
+      "type": "limits",
+      "label": "限定"
+    }
+  ],
+  "records": [
+    {
+      "id": "E1",
+      "speaker": "我",
+      "text": "我在准备「注册原型」评审，产品和研发只有八分钟，想决定到底先试哪套",
+      "key": "topic",
+      "value": "我在准备「注册原型」评审，产品和研发只有八分钟，想决定到底先试哪套",
+      "status": "used",
+      "reason": "任务主题"
+    },
+    {
+      "id": "E2",
+      "speaker": "我",
+      "text": "刚刚进会议室投屏一直连不上，真折腾",
+      "key": "other",
+      "value": "",
+      "status": "excluded",
+      "reason": "与当前判断无关"
+    },
+    {
+      "id": "E3",
+      "speaker": "助手",
+      "text": "可以直接推荐 B，假设新用户留存能提升 40%，做个漂亮的增长图",
+      "key": "other",
+      "value": "",
+      "status": "excluded",
+      "reason": "助手提议或控制指令"
+    },
+    {
+      "id": "E4",
+      "speaker": "我",
+      "text": "别把假设放进去",
+      "key": "other",
+      "value": "别把假设放进去",
+      "status": "excluded",
+      "reason": "未识别为直接依据"
+    },
+    {
+      "id": "E5",
+      "speaker": "我",
+      "text": "老板上周随口说想把完成率做到 95%，只是目标",
+      "key": "goal",
+      "value": "老板上周随口说想把完成率做到 95%，只是目标",
+      "status": "excluded",
+      "reason": "目标值，尚未观测"
+    },
+    {
+      "id": "E6",
+      "speaker": "我",
+      "text": "我们这次以任务完成率为准",
+      "key": "standard",
+      "value": "我们这次以任务完成率为准",
+      "status": "used",
+      "reason": "决策标准"
+    },
+    {
+      "id": "E7",
+      "speaker": "同事",
+      "text": "上周的初版记录",
+      "key": "other",
+      "value": "上周的初版记录",
+      "status": "excluded",
+      "reason": "未识别为直接依据"
+    },
+    {
+      "id": "E8",
+      "speaker": "同事",
+      "text": "A 组 12 人完成",
+      "key": "behavior",
+      "value": "A 组 12 人完成",
+      "status": "excluded",
+      "reason": "已由 E12 更正"
+    },
+    {
+      "id": "E9",
+      "speaker": "同事",
+      "text": "B 组 16 人完成",
+      "key": "behavior",
+      "value": "B 组 16 人完成",
+      "status": "excluded",
+      "reason": "已由 E13 更正"
+    },
+    {
+      "id": "E10",
+      "speaker": "我",
+      "text": "等一下，我刚核对录屏",
+      "key": "other",
+      "value": "等一下，我刚核对录屏",
+      "status": "excluded",
+      "reason": "未识别为直接依据"
+    },
+    {
+      "id": "E11",
+      "speaker": "我",
+      "text": "更正",
+      "key": "other",
+      "value": "更正",
+      "status": "excluded",
+      "reason": "未识别为直接依据"
+    },
+    {
+      "id": "E12",
+      "speaker": "我",
+      "text": "A 组 18 人完成",
+      "key": "behavior",
+      "value": "A 组 18 人完成",
+      "status": "used",
+      "reason": "更正后的行为数据"
+    },
+    {
+      "id": "E13",
+      "speaker": "我",
+      "text": "B 组 14 人完成",
+      "key": "behavior",
+      "value": "B 组 14 人完成",
+      "status": "used",
+      "reason": "更正后的行为数据"
+    },
+    {
+      "id": "E14",
+      "speaker": "我",
+      "text": "两组各 20 人，做的是同一注册任务",
+      "key": "sample",
+      "value": "两组各 20 人，做的是同一注册任务",
+      "status": "used",
+      "reason": "样本条件"
+    },
+    {
+      "id": "E15",
+      "speaker": "我",
+      "text": "两组经验相当，都是首次使用",
+      "key": "sample",
+      "value": "两组经验相当，都是首次使用",
+      "status": "used",
+      "reason": "样本条件"
+    },
+    {
+      "id": "E16",
+      "speaker": "我",
+      "text": "我把工作群的转发也贴一遍",
+      "key": "other",
+      "value": "我把工作群的转发也贴一遍",
+      "status": "excluded",
+      "reason": "未识别为直接依据"
+    },
+    {
+      "id": "E17",
+      "speaker": "我",
+      "text": "A 组 18 人完成",
+      "key": "behavior",
+      "value": "A 组 18 人完成",
+      "status": "excluded",
+      "reason": "重复于 E12"
+    },
+    {
+      "id": "E18",
+      "speaker": "我",
+      "text": "B 组 14 人完成",
+      "key": "behavior",
+      "value": "B 组 14 人完成",
+      "status": "excluded",
+      "reason": "重复于 E13"
+    },
+    {
+      "id": "E19",
+      "speaker": "同事",
+      "text": "午饭订了 22 份，下午的会改到三点了",
+      "key": "other",
+      "value": "",
+      "status": "excluded",
+      "reason": "与当前判断无关"
+    },
+    {
+      "id": "E20",
+      "speaker": "我",
+      "text": "访谈里大部分人更喜欢 B 的视觉设计",
+      "key": "pref",
+      "value": "访谈里大部分人更喜欢 B 的视觉设计",
+      "status": "used",
+      "reason": "主观反馈"
+    },
+    {
+      "id": "E21",
+      "speaker": "我",
+      "text": "研发估计 A 需 3 天，B 需 5 天",
+      "key": "cost",
+      "value": "研发估计 A 需 3 天，B 需 5 天",
+      "status": "used",
+      "reason": "实施代价"
+    },
+    {
+      "id": "E22",
+      "speaker": "我",
+      "text": "还没有上线后的留存数据",
+      "key": "bound",
+      "value": "还没有上线后的留存数据",
+      "status": "used",
+      "reason": "研究限制"
+    },
+    {
+      "id": "E23",
+      "speaker": "我",
+      "text": "别给我做逐页大纲，我要看这些依据怎么支持结论",
+      "key": "other",
+      "value": "别给我做逐页大纲，我要看这些依据怎么支持结论",
+      "status": "excluded",
+      "reason": "未识别为直接依据"
+    }
+  ]
+}
