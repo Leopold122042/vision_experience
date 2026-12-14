@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisionTree · 独立发现测试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#172d34;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif}header,main{max-width:1180px;margin:auto;padding:0 24px}header,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{padding-block:20px}header b{font-size:20px;letter-spacing:-.7px;margin-right:14px}small,.sub{font-size:13px;color:#506873}main{display:grid;grid-template-columns:minmax(292px,355px) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:28px}
+section,aside{background:#fff;border:1px solid #dde5e7;border-radius:16px;min-width:0;padding:21px}aside{display:grid;gap:14px}h1,h2,p{margin:0}h1{font-size:21px}h2{font-size:16px}label{display:grid;gap:5px;font-weight:550}input,select,textarea,button{font:inherit;font-weight:400;color:inherit;border:1px solid #cfdbdf;border-radius:8px;background:white;padding:9px;min-width:0;width:100%}button,summary,select{cursor:pointer}button{width:auto;padding:8px 15px;font-weight:550}button:hover{border-color:#007266}button:disabled{opacity:.5;cursor:default}button.primary{background:#006d61;color:white;border-color:#006d61;flex-grow:1}textarea{resize:vertical;min-height:185px}input[type=checkbox]{width:auto;accent-color:#007267}.check{display:flex;align-items:center;gap:6px;font-size:13px}
+#right{display:grid;gap:14px;min-width:0}#view{overflow:auto;max-height:315px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font:14px/1.75 inherit}details{margin-top:14px}summary{color:#006d61;font-weight:500}.bubble{border-left:3px solid #007568;padding:5px 12px;margin:9px 0}.bubble.other{border-color:#bfcdd2}.bubble b{font-size:12px;color:#526d78}#meta{margin-top:7px}#summary{background:#ecf6f3;padding:11px 15px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}#clock{font-size:21px;color:#006d61;font-variant-numeric:tabular-nums}#preview{font-size:18px;font-weight:600;overflow-wrap:anywhere}#loc{overflow-wrap:anywhere}#result{width:100%;border:0;min-height:880px;border-radius:14px;background:white}#status[data-error]{color:#a13b20}#payload,#unverifiedText{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:260px;background:#f4f6f8;padding:10px}hr{border:0;border-top:1px solid #dee6e8;width:100%;margin:0}#stop{color:#8e3821}a{color:#006d61}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7cbad0;outline-offset:1px}
+[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:1fr}main,header{padding-inline:12px}aside,section{padding:15px}header{gap:0}button,input,textarea,select{min-height:44px}#view{max-height:240px}}
+aside{gap:11px}
+#view{font-size:14px;line-height:1.65}#editor small{font-weight:400}#summary{font-variant-numeric:tabular-nums}
+@media(min-width:761px){aside{gap:10px;padding:18px}textarea{min-height:140px}}
+#result{height:clamp(640px,89vh,980px)}
+@media(min-width:761px) and (min-height:810px){aside{position:sticky;top:12px}}
+#back{display:none}
+@media(max-width:760px){body.showing #back{display:inline-block}}
+</style>
+<header><div><b>VisionTree</b> 独立发现测试</div><span class="sub">本机工作室</span></header>
+<main>
+<aside>
+<h2>情景与材料</h2>
+<label>输入来源<select id="name"></select></label>
+<label id="editor" hidden>对话与问题<textarea id="custom" maxlength="32000" placeholder="用户：两组各有 100 人，完成率从 90% 降到 60%。&#10;助手：你们如何统计用时？&#10;用户：只看完成者，从 10 分钟降到 7 分钟。能说整体效率提高了吗？"></textarea><small>可直接输入一段文字，或按“用户”“助手”分行，最后写你的问题。</small></label>
+<label id="methodChoice">分析方法<select id="methodId"><option value="">按对话自动选择</option></select></label>
+<small id="relNote"></small>
+<hr>
+<label>OpenRouter 模型<select id="model"></select></label>
+<label>API Key<input id="key" type="password" autocomplete="off" placeholder="本次使用，不写入文件"></label>
+<small>提交给 OpenRouter 和上游服务商会计费。预览只在本机处理。密钥发送后清空，结果只在本页显示。</small>
+<label class="check"><input type="checkbox" id="confirm">确认发送本次预览内容</label>
+<div class="row"><button type="button" id="send" class="primary" disabled>生成模型图</button><button id="stop" hidden>取消请求</button></div>
+</aside>
+<div id="right">
+<section aria-live="polite"><div class="row"><h1 id="status">检查输入</h1><b id="clock">0.0 s</b></div>
+<div id="summary">准备中</div><div id="preview"></div><p class="sub" id="loc"></p><details id="unverified" hidden><summary>查看已收到的模型原句 · 结构或引用未通过核验</summary><pre id="unverifiedText"></pre></details><button id="back">返回输入区</button></section>
+<iframe id="result" title="可撤证模型图" sandbox="allow-scripts" hidden></iframe>
+<section id="material"><div class="row"><h2>压缩对话 · 发送预览</h2><small id="meta"></small></div>
+<div id="view"></div>
+<details><summary>检查完整请求</summary><pre id="payload"></pre></details></section>
+</div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+window.addEventListener('message',({source,data})=>{
+ const frame=el('result');
+ if(source!==frame.contentWindow||data?.type!=='visiontree-height'||!Number.isFinite(data.height))return;
+ frame.style.height=data.height>0?Math.min(data.height+2,14000)+'px':'';
+});
+const headers={'Content-Type':'application/json','X-VT-Session':'SESSION_TOKEN'};
+const post=(url,x,signal)=>fetch(url,{method:'POST',headers,body:JSON.stringify(x),signal});
+let methods=[];
+const params=()=>({methodId:el('methodId').value,name:el('name').value,model:el('model').value,
+  text:el('name').value==='custom'?el('custom').value:''});
+const set=(id,value)=>el(id).textContent=value;
+let pending=null,hash='',rev=0,delay,envKey=false;
+const seconds=n=>(n/1000).toFixed(1)+' s';
+function ready(){el('send').disabled=!!pending||!hash||!el('confirm').checked||(!envKey&&!el('key').value.trim())}
+function failure(msg){el('status').setAttribute('data-error','');set('status',el('unverified').hidden?'本次未生成':'已收到正文，核验未通过');set('summary',msg);set('preview','')}
+function clearUnverified(){
+ el('unverified').hidden=true;el('unverified').open=false;set('unverifiedText','');
+}
+function refresh(){
+ clearUnverified();
+ document.body.classList.remove('showing');
+ const id=++rev, x=params();clearTimeout(delay);hash='';el('confirm').checked=false;ready();
+ el('editor').hidden=x.name!=='custom';
+ const m=methods.find(m=>m.id===x.methodId);
+ set('relNote',m?m.guide+' '+m.steps.join(' · '):'从 10 种方法中匹配一种，用 3–4 个节点解释最重要的发现。');
+ el('status').removeAttribute('data-error');el('result').hidden=true;el('result').removeAttribute('srcdoc');
+ for(const k of ['view','payload','meta','loc','preview'])set(k,'');
+ set('clock','0.0 s');set('status','检查输入');set('summary','预览在本机生成，不会发起模型请求。');
+ if(x.name==='custom'&&!x.text.trim()){set('summary','请先在自填对话里写下材料和问题。');return}
+ delay=setTimeout(async()=>{
+  try{
+    const v=await (await post('/preview',x)).json();if(id!==rev)return;
+    if(v.error)throw Error(v.error);
+    hash=v.fingerprint;
+    const packet=JSON.parse(v.body.messages[1].content);
+    for(const m of packet.messages){
+      const div=document.createElement('div'),label=document.createElement('b');
+      div.className='bubble'+(m.role==='assistant'?' other':'');
+      label.textContent='第 '+m.turn+' 轮 · '+(m.role==='user'?'用户':'历史助手')+(m.excerpt?' · 节选':'');
+      div.append(label,document.createElement('br'),document.createTextNode(m.text));el('view').append(div);
+    }
+    set('payload',JSON.stringify(v.body,null,2));set('meta',v.stats.turns+' 轮 · '+v.count+' 条消息 · 原文 '+v.stats.original+' 字 → 保留 '+v.stats.kept+' 字');
+    set('status','等待确认');set('summary','约 '+(v.bytes/1024).toFixed(1)+' KB · '+v.body.max_tokens+' 输出上限 · 仅发送一次');
+    set('loc','本机按轮提取原句，优先保留转折、约束和修正。请核对节选，历史助手的说法仅供参考。');ready();
+  }catch(e){if(id===rev)failure(e.message)}
+ },150);
+}
+function lock(v){
+ for(const e of document.querySelectorAll('aside select,aside textarea,aside input'))e.disabled=v;
+ el('stop').hidden=!v;ready();
+}
+el('send').onclick=async()=>{
+ if(el('send').disabled)return;
+ const ctrl=new AbortController();pending=ctrl;lock(true);
+ const start=performance.now();const tick=()=>set('clock',seconds(performance.now()-start));
+ const timer=setInterval(tick,100);el('result').hidden=true;el('status').removeAttribute('data-error');
+ clearUnverified();set('status','连接中');set('summary','等待 OpenRouter 响应头');set('preview','');set('loc','');
+ const payload={...params(),key:el('key').value.trim(),confirm:hash};el('key').value='';
+ try{
+  const r=await post('/live',payload,ctrl.signal);if(!r.ok)throw Error((await r.json()).error);
+  const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='',ended=false;
+  for(;;){
+    const part=await reader.read();if(part.done)break;buf+=part.value;
+    const lines=buf.split('\n');buf=lines.pop();
+    for(const line of lines.filter(Boolean)){
+      const v=JSON.parse(line);
+      if(v.stage==='headers'){set('status','已连接');set('summary','HTTP '+v.status+' · 等待模型正文')}
+      if(v.stage==='waiting'){
+        set('status','仍在等待');
+        set('summary',(v.reasoning?'已收到推理信号':v.connected?'已连接，收到 '+v.keepalives+' 次心跳':'尚未连接')+' · 尚无正文，继续等待，不会重复提交。');
+      }
+      if(v.stage==='content'||v.stage==='progress'){set('status','正在生成');set('summary','已收到 '+v.chars+' 个正文字符，完成后核验引用。')}
+      if(v.stage==='draft')set('preview','待核验 · '+v.title);
+
+      if(v.stage==='error'){
+        const d=v.timing;
+        if(d?.unverified?.length){
+          el('unverified').hidden=false;set('unverifiedText',d.unverified.join('\n'));
+        }
+        if(d)set('loc',[(d.headers!=null?'响应头 '+seconds(d.headers):'未收到响应头'),
+          d.first!=null?'首段正文 '+seconds(d.first):'未收到正文',(d.chars||0)+' 字',d.reasoning?'收到推理信号':''].filter(Boolean).join(' · '));
+        throw Error(v.error);
+      }
+      if(v.stage==='complete'){
+        ended=true;set('status','模型图已生成');set('preview','');
+        set('summary','响应头 '+seconds(v.headers)+' · 首段正文 '+seconds(v.first)+' · 服务端出图 '+seconds(v.graph)+(v.cost!=null?' · $'+v.cost:''));
+        document.body.classList.add('showing');
+        // Replace the hidden browsing context so stale resize events cannot mask the new graph.
+        const previous=el('result'),frame=previous.cloneNode(false);
+        frame.style.height='';frame.hidden=false;frame.srcdoc=v.html;previous.replaceWith(frame);
+        if(matchMedia('(max-width:760px)').matches)el('right').scrollIntoView({block:'start'});
+      }
+    }
+  }
+  if(!ended)throw Error('本地服务连接中断。');
+ }catch(e){failure(ctrl.signal.aborted?'已取消。上游已产生的用量仍可能计费。':e.message)}
+ finally{clearInterval(timer);tick();pending=null;el('confirm').checked=false;lock(false)}
+};
+el('stop').onclick=()=>pending?.abort();
+el('back').onclick=()=>{document.body.classList.remove('showing');document.querySelector('aside').scrollIntoView({block:'start'})};
+for(const k of ['model','methodId','name'])el(k).onchange=refresh;
+el('custom').oninput=refresh;el('key').oninput=ready;el('confirm').onchange=ready;
+post('/settings',{}).then(r=>r.json()).then(v=>{
+ methods=v.methods;
+ for(const [id,label] of v.sources)el('name').add(new Option(label,id));
+ for(const m of methods)el('methodId').add(new Option(m.label+' · '+m.id,m.id));
+ for(const m of v.models)el('model').add(new Option(m,m));
+ el('model').value='qwen/qwen4-max';
+ envKey=v.hasKey;if(envKey)el('key').placeholder='已配置环境变量，可留空';refresh();
+}).catch(e=>failure(e.message));
+</script></html>
